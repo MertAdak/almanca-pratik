@@ -81,8 +81,10 @@ Veri: `Word.v` içinde `pt` (Präteritum 3sg), `p2` (Partizip II), `pf` (Perfekt
 ## Teknik borç ve iyileştirmeler
 
 - [ ] İlerlemeyi `localStorage`'dan SQLite'a taşı (`tauri-plugin-sql`), `KV` arayüzünü koruyarak; tek seferlik geçiş
-- [ ] API anahtarını macOS Keychain'de sakla (Rust tarafında küçük bir komut)
+- [x] API anahtarını macOS Keychain'de sakla (Rust tarafında küçük bir komut)
+- [x] Production CSP; günlük açılan TR→DE kartı sayısı `newPerDay` ile sınırlı
 - [ ] `vocab.json`'u ayrı chunk olarak yükle (şu an ana bundle ~2,5 MB)
 - [ ] Kart arkasında "anlamı düzelt" butonu: kullanıcı düzeltmeleri ayrı bir override tablosunda tutulur
 - [ ] Veri kalitesi: B2/C1 için örnek cümleler (Tatoeba, CC BY), Wiktionary (kaikki.org) ile Türkçe anlam ve haben/sein doğrulaması
-- [ ] Varsayılan Tauri `greet` komutu ve `tauri-plugin-opener` kullanılmıyor; temizlenebilir
+- [x] Varsayılan Tauri `greet` komutu silindi
+- [ ] `tauri-plugin-opener` kullanılmıyor; temizlenebilir

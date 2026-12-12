@@ -15,7 +15,7 @@ Almanca Pratik: Türkçe konuşan bir öğrencinin (Mert) A1–C1 Almanca kelime
 
 | Katman | Seçim |
 | --- | --- |
-| Masaüstü kabuğu | Tauri 2 (`src-tauri/`, Rust tarafı şimdilik scaffold'dan ibaret) |
+| Masaüstü kabuğu | Tauri 2 (`src-tauri/`); Rust tarafında sadece API anahtarı komutları (`get_api_key`, `set_api_key`, `keyring` crate) |
 | Arayüz | React 19 + TypeScript + Vite, düz CSS (`src/App.css`) |
 | Aralıklı tekrar | `ts-fsrs` (FSRS v6), sarmalayıcı `src/lib/srs.ts` |
 | Kalıcı veri | Webview `localStorage`, `src/lib/storage.ts` içindeki `KV` arayüzü üzerinden (ileride SQLite'a taşınacak, bkz. PLAN.md) |
@@ -33,9 +33,10 @@ src/
   lib/srs.ts              kuyruk kurma, puanlama, ilerleme, seri
   lib/claude.ts           cümle kontrolü (structured output, zod şeması)
   lib/storage.ts          ayarlar, KV soyutlaması, yedekleme
+  lib/secret.ts           API anahtarı: uygulamada Anahtar Zinciri, tarayıcıda localStorage
   lib/store.ts            React state hook'u, gönderim geçmişi
 scripts/prepare_vocab.py  ham veri setini kompakt JSON'a çevirir
-src-tauri/                Tauri yapılandırması (tauri.conf.json)
+src-tauri/                Tauri yapılandırması (tauri.conf.json, CSP), src/lib.rs (anahtar komutları)
 ```
 
 ## Çalıştırma (macOS)
@@ -71,7 +72,8 @@ Bir değişikliği bitirmeden önce `npm test` ve `npx tsc --noEmit` temiz geçm
 ## Lisans ve gizlilik
 
 - **Repo private kalmalı.** Goethe listesinden türetilen içerik herkese açık dağıtılamaz.
-- API anahtarı yalnızca kullanıcının bilgisayarında (`localStorage`) saklanır ve sadece Anthropic'e gönderilir. Anahtarı asla koda, loglara veya repoya yazma.
+- API anahtarı macOS Anahtar Zinciri'nde saklanır (`src/lib/secret.ts` → Rust `get_api_key`/`set_api_key`); ayarlara ve yedeğe yazılmaz, sadece Anthropic'e gönderilir. Sadece tarayıcıda (`npm run dev`) çalışırken `localStorage`'a düşer. Anahtarı asla koda, loglara veya repoya yazma.
+- Production CSP `tauri.conf.json` içinde: dışarıya sadece `https://api.anthropic.com`. Yeni bir dış adres gerekirse `connect-src`'a ekle.
 
 ## Claude API kullanımı
 
