@@ -1,0 +1,89 @@
+# CLAUDE.md
+
+Bu dosya, bu repoda çalışan Claude oturumları için proje bağlamıdır. Yol haritası ve sıradaki işler [PLAN.md](PLAN.md) içinde.
+
+## Proje
+
+Almanca Pratik: Türkçe konuşan bir öğrencinin (Mert) A1–C1 Almanca kelime, fiil zamanları, gramer ve konuşma çalışması için kişisel masaüstü uygulaması. Önce macOS masaüstü, ileride telefon.
+
+- Kullanıcıyla **Türkçe** konuş. Arayüz metinleri ve kod yorumları Türkçe; tanımlayıcılar (değişken, fonksiyon adları) İngilizce.
+- Kullanıcı data engineer, teknik açıdan güçlü. Kısa ve net açıklama yeterli.
+- Kullanıcının seviyesi B2, ama uygulama seviye seçimine izin vermeli; hiçbir şeyi tek seviyeye kilitleme.
+- Uygulama sıkmadan çalışmayı hedefliyor: kısa oturumlar, oyunlar, ilerleme göstergeleri.
+
+## Stack
+
+| Katman | Seçim |
+| --- | --- |
+| Masaüstü kabuğu | Tauri 2 (`src-tauri/`, Rust tarafı şimdilik scaffold'dan ibaret) |
+| Arayüz | React 19 + TypeScript + Vite, düz CSS (`src/App.css`) |
+| Aralıklı tekrar | `ts-fsrs` (FSRS v6), sarmalayıcı `src/lib/srs.ts` |
+| Kalıcı veri | Webview `localStorage`, `src/lib/storage.ts` içindeki `KV` arayüzü üzerinden (ileride SQLite'a taşınacak, bkz. PLAN.md) |
+| Yapay zekâ | `@anthropic-ai/sdk`, `src/lib/claude.ts`; tarayıcıdan `dangerouslyAllowBrowser: true` ile çağrılıyor |
+| Test | Vitest (`src/lib/__tests__/`) |
+
+## Klasör yapısı
+
+```
+src/
+  App.tsx, App.css        sekmeler: Ana sayfa, Kartlar, Cümle yaz, Ayarlar
+  components/             Home, Review (kartlar), Writing (cümle yazma), SettingsView, WordDetails
+  data/vocab.json         10.510 kelime (A1–C1), scripts/prepare_vocab.py ile üretilir
+  data/vocab.ts           Word tipi, LEVELS, WORDS, WORDS_BY_ID
+  lib/srs.ts              kuyruk kurma, puanlama, ilerleme, seri
+  lib/claude.ts           cümle kontrolü (structured output, zod şeması)
+  lib/storage.ts          ayarlar, KV soyutlaması, yedekleme
+  lib/store.ts            React state hook'u, gönderim geçmişi
+scripts/prepare_vocab.py  ham veri setini kompakt JSON'a çevirir
+src-tauri/                Tauri yapılandırması (tauri.conf.json)
+```
+
+## Çalıştırma (macOS)
+
+Bir kerelik:
+
+```bash
+xcode-select --install
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh    # Rust (rustup)
+brew install node                                                 # Node 20+
+```
+
+Sonra:
+
+```bash
+npm install
+npm run tauri dev      # masaüstü uygulaması, hot reload
+npm run dev            # sadece tarayıcı: http://localhost:1420
+npm test               # vitest
+npx tsc --noEmit       # tip kontrolü
+npm run tauri build    # .app/.dmg: src-tauri/target/release/bundle/
+```
+
+Bir değişikliği bitirmeden önce `npm test` ve `npx tsc --noEmit` temiz geçmeli.
+
+## Kelime verisi
+
+- Kayıt şeması (`src/data/vocab.ts` → `Word`): `id`, `l` (lemma), `lv` (A1..C1), `p` (noun|verb|other), `tr[]` (Türkçe anlamlar), `a` (artikel), `pl` (çoğul), `v` (fiil formları: `pr` Präsens 3sg, `pt` Präteritum 3sg, `p2` Partizip II, `pf` Perfekt 3sg, `aux` haben/sein, `g` yardımcı fiil tahmini mi), `ex[]` (örnek cümle `de`/`en`), `u` (Türkçe anlam doğrulanmamış).
+- Kısa alan adları dosya boyutunu küçük tutmak için; yeni alan eklerken aynı stili koru ve `prepare_vocab.py` ile `Word` tipini birlikte güncelle.
+- Kaynaklar: Goethe A1/A2/B1 Wortliste, FreeDict deu-tur (GPL), german-nouns ve german-verbs-dict (CC BY-SA), FrequencyWords (CC BY-SA). B2/C1 seviyeleri frekansa göre **tahmin** (Goethe B2/C1 listesi yayınlamıyor).
+- Bilinen eksikler: B2/C1'de örnek cümle yok; 525 Türkçe anlam doğrulanmamış (`u`); 2.078 fiilde haben/sein kuralla tahmin edildi (`v.g`); FreeDict anlamları bazen hatalı.
+
+## Lisans ve gizlilik
+
+- **Repo private kalmalı.** Goethe listesinden türetilen içerik herkese açık dağıtılamaz.
+- API anahtarı yalnızca kullanıcının bilgisayarında (`localStorage`) saklanır ve sadece Anthropic'e gönderilir. Anahtarı asla koda, loglara veya repoya yazma.
+
+## Claude API kullanımı
+
+- Yapay zekâ özellikleri **isteğe bağlı**: anahtar yoksa uygulama tam çalışmalı (kartlar, oyunlar, fiil alıştırmaları API'siz). Yeni bir AI özelliği eklerken anahtarsız bir geri dönüş yolu da ekle.
+- Kullanıcı maliyete duyarlı ve API'yi kendisi ödüyor. Model ayarlardan seçiliyor (`claude-opus-5-5` varsayılan, `claude-haiku-5-5` ucuz seçenek); model adını sabit kodlama, `settings.model` kullan.
+- Kontrol tarzı işler için `output_config.effort: "low"`, yapılandırılmış çıktı (`messages.parse` + `zodOutputFormat`), sabit sistem prompt'u `cache_control` ile önbellekte.
+- Tekrar kullanılabilecek üretilmiş içerik (örnek cümle, gramer sorusu) bir kez üretilip saklanmalı, her açılışta yeniden istenmemeli.
+- Hataları `ClaudeError` ile Türkçe, kullanıcıya gösterilebilir mesaja çevir; `stop_reason === "refusal"` durumunu ele al.
+
+## Kurallar
+
+- Arayüz Türkçe; Almanca içerik olduğu gibi gösterilir. İsimlerde artikel rengi: der mavi, die kırmızı, das yeşil (`.art-der/.art-die/.art-das`).
+- SRS kart anahtarı `${wordId}|${direction}`; yeni kart tipleri (fiil formu, gramer) aynı `SrsState.cards` içinde ayrı bir yön/tip son ekiyle tutulmalı.
+- `localStorage` anahtarları `ap.v1.` önekli. Şema değişirse sürümü artır ve geçiş kodu yaz; kullanıcının ilerlemesini kaybetme.
+- Mevcut ilerleme verisini silen veya sıfırlayan bir değişiklik yapmadan önce kullanıcıya sor.

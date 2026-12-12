@@ -1,0 +1,88 @@
+# Yol haritası
+
+Son güncelleme: 2026-12-12. Tasarım dokümanı: https://claude.ai/artifact/LP1LR6v7hidkKuK3rEwK4b
+
+Her faz tek başına kullanılabilir bir uygulama bırakır. Bir faz bitince kullanıcı en az birkaç gün kullanıp geri bildirim verir, sonra sonraki faza geçilir.
+
+| Faz | İçerik | Durum |
+| --- | --- | --- |
+| 0 | Kelime veri seti (A1–C1, Türkçe anlamlı) | Bitti (v0.1, 10.510 kelime) |
+| 1 | MVP: seviye seçimi, kartlar + FSRS, cümle yazma + Claude kontrolü | Bitti |
+| 2 | Oyunlar + Präteritum/Perfekt alıştırmaları | **Sıradaki** |
+| 3 | Konuşma pratiği (önce yazılı, sonra sesli) | Bekliyor |
+| 4 | Gramer modülü | Bekliyor |
+| 5 | Telefon (Tauri mobil) + cihazlar arası senkron | Bekliyor |
+
+## Faz 1: MVP (bitti)
+
+- [x] Tauri 2 + React + TypeScript iskeleti
+- [x] `scripts/prepare_vocab.py` ile kompakt `vocab.json`
+- [x] Ana sayfada çoklu seviye seçimi, seviye ilerleme çubukları, seri, bugünkü tekrar/yeni sayısı
+- [x] FSRS kartları: DE→TR, öğrenildikten sonraki gün TR→DE (yazarak); klavye kısayolları (Boşluk, 1–4)
+- [x] Cümle yazma: rastgele görev (Perfekt, yan cümle, soru…), Claude ile yapılandırılmış düzeltme, anahtarsız mod
+- [x] Ayarlar: günlük yeni kelime, API anahtarı, model seçimi, yedekle/geri yükle
+- [x] Vitest testleri (SRS kuyruğu, puanlama, prompt)
+
+Kullanıcı geri bildirimi bekleniyor: ilk Mac çalıştırması (`npm run tauri dev`) henüz yapılmadı.
+
+## Faz 2: Oyunlar ve fiil zamanları (sıradaki)
+
+Ortak kural: her oyun 2–5 dakikalık bir tur, seçili seviyelerden kelime çeker, API kullanmaz. Oyunda yanlış yapılan kelime SRS'te öne alınır (ilgili kartın `due` değeri şimdiye çekilir ya da `Again` ile puanlanır, hangisi daha az bozucuysa).
+
+### 2a. Altyapı
+
+- [ ] Yeni sekme "Oyunlar": oyun seçim ekranı, her oyunun en iyi skoru
+- [ ] `src/games/` klasörü; ortak `useGameRound` hook'u (kelime seçimi, süre, skor, bitiş ekranı)
+- [ ] Kelime seçimi önceliği: bugün/son günlerde çalışılan ve zorlanılan kelimeler, sonra seçili seviyeden rastgele
+- [ ] Yanlışları SRS'e geri bildiren `markWeak(wordId)` fonksiyonu (`src/lib/srs.ts`) + testi
+- [ ] Günlük XP: kart, cümle ve oyunlardan puan; ana sayfada gösterim
+
+### 2b. Oyunlar (öncelik sırasıyla)
+
+- [ ] **Eşleştirme:** 6 Almanca + 6 Türkçe kutu, süreye karşı eşleştir. Yanlış eşleşme kısa kırmızı yanıp sönme.
+- [ ] **Artikel yağmuru:** İsimler yukarıdan düşer, ←/↓/→ tuşları der/die/das. Hız giderek artar, 3 can. Sadece `a` alanı olan isimler.
+- [ ] **Boşluk doldurma:** Örnek cümlede hedef kelime boş, 4 şıktan seç (çeldiriciler aynı seviye ve aynı türden). Sadece `ex` olan kelimeler (A1–B1).
+- [ ] **Cümle dizme:** Örnek cümlenin kelimeleri karışık, tıklayarak doğru sıraya diz. V2 ve yan cümlede fiil sonda pratiği.
+- [ ] Sonra (isteğe bağlı): harf karıştırma, dinle-yaz (Web Speech API `speechSynthesis` ile `de-DE` sesi), hayatta kalma modu.
+
+### 2c. Präteritum ve Perfekt
+
+Veri: `Word.v` içinde `pt` (Präteritum 3sg), `p2` (Partizip II), `pf` (Perfekt 3sg), `aux`, `g` (tahmin). Düzensiz fiil tespiti: `pt` kuralla üretilen `-te` biçimiyle uyuşmuyorsa düzensiz say ya da `prepare_vocab.py`'a `conjugation` alanını (`schwach` / `stark/gemischt`) ekle.
+
+- [ ] Yeni sekme "Fiiller"; seviye ve "sadece düzensizler" filtresi
+- [ ] **Üçlü form kartı:** Infinitiv gösterilir, kullanıcı Präteritum ve Perfekt'i yazar (`ging`, `ist gegangen`). Her alan ayrı kontrol; boşluk ve büyük/küçük harf toleranslı.
+- [ ] Fiil formları SRS'te ayrı kart: anahtar `${wordId}|verb-forms`; FSRS aynı `SrsState` içinde.
+- [ ] **haben mi sein mi?** Hızlı iki seçenekli tur. Yanlışta kısa kural hatırlatması (hareket/durum değişikliği → sein). `g` (tahmin) olan fiillerde küçük uyarı işareti.
+- [ ] **Desen grupları:** Aynı ünlü değişimine sahip düzensiz fiiller birlikte (finden–fand–gefunden, trinken–trank–getrunken). Grupları `pt`/`p2` kökünden otomatik çıkar.
+- [ ] **Präteritum çekim tablosu:** ich/du/er/wir/ihr/sie için boşluk doldurma (kuralla üretim: düzenli fiillerde -te ekleri, düzensizlerde kök + ekler; ilk sürüm sadece 3sg verisi olan fiillerde kural tabanlı).
+- [ ] **Cümle dönüştürme (API'li, isteğe bağlı):** Präsens cümle → Perfekt'e çevir; mevcut `checkSentence` hattıyla, görev metni değişerek.
+- [ ] Testler: form karşılaştırma, kart anahtarları, desen gruplama.
+
+## Faz 3: Konuşma pratiği
+
+- [ ] Sohbet ekranı: solda Almanca sohbet, sağda her mesaj için düzeltme paneli (düzeltilmiş hali, hata türü, Türkçe açıklama, "kart olarak kaydet")
+- [ ] Senaryolar: serbest sohbet, rol yapma (doktor, Bürgeramt, kafe, ev sahibi), iş Almancası (data engineer olarak proje anlatma), Goethe B1/B2 Sprechen provası, haftanın kelimelerini kullandıran mod
+- [ ] Seans sonu özeti: en sık 3 hata, kullanılan yeni kelimeler, öneri
+- [ ] Maliyet: sabit sistem prompt'u önbellekte, uzun sohbetlerde eski mesajları özetle; ayarlarda tahmini maliyet göstergesi
+- [ ] Sesli mod: bas-konuş → konuşma tanıma (önce macOS/Web Speech API, gerekirse yerel faster-whisper sidecar) → Claude → `speechSynthesis` ile sesli cevap. Telaffuz puanlaması kapsam dışı.
+
+## Faz 4: Gramer
+
+- [ ] CEFR'e göre konu ağacı (A1: artikel, Akkusativ, modal fiiller, V2… C1: Konjunktiv I, Nominalisierung, Funktionsverbgefüge)
+- [ ] Her konu: tek ekranlık anlatım (Türkçe, tablo + 3 örnek) → 10 kontrollü soru (API'siz) → 2–3 serbest cümle (API'li, isteğe bağlı) → yanlışlar SRS'e
+- [ ] Sorular bir kez Claude Batch API ile üretilip `src/data/grammar.json` olarak repoya eklenir (çalışma anında üretim yok)
+- [ ] Cümle yazma hatalarının istatistiğinden "önerilen konu" (ör. son 30 cümlede 7 Dativ hatası)
+
+## Faz 5: Telefon
+
+- [ ] Tauri mobil (iOS) derlemesi, dokunmatik uyumlu düzen
+- [ ] Cihazlar arası senkron için küçük bulut depo (Turso/libSQL veya Supabase), o zaman seçilecek
+
+## Teknik borç ve iyileştirmeler
+
+- [ ] İlerlemeyi `localStorage`'dan SQLite'a taşı (`tauri-plugin-sql`), `KV` arayüzünü koruyarak; tek seferlik geçiş
+- [ ] API anahtarını macOS Keychain'de sakla (Rust tarafında küçük bir komut)
+- [ ] `vocab.json`'u ayrı chunk olarak yükle (şu an ana bundle ~2,5 MB)
+- [ ] Kart arkasında "anlamı düzelt" butonu: kullanıcı düzeltmeleri ayrı bir override tablosunda tutulur
+- [ ] Veri kalitesi: B2/C1 için örnek cümleler (Tatoeba, CC BY), Wiktionary (kaikki.org) ile Türkçe anlam ve haben/sein doğrulaması
+- [ ] Varsayılan Tauri `greet` komutu ve `tauri-plugin-opener` kullanılmıyor; temizlenebilir
