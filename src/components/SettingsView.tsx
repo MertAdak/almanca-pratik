@@ -1,18 +1,32 @@
 import { useState } from "react";
 import { MODEL_LABELS } from "../lib/claude";
-import { browserKV, exportAll, save, type ClaudeModel, type Settings } from "../lib/storage";
+import { browserKV, exportAll, importAll, type ClaudeModel, type Settings } from "../lib/storage";
 
-export function SettingsView(props: { settings: Settings; setSettings: (s: Settings) => void }) {
+export function SettingsView(props: {
+  settings: Settings;
+  setSettings: (s: Settings) => void;
+  apiKey: string;
+  setApiKey: (k: string) => Promise<void>;
+  apiKeyError: string | null;
+}) {
   const [s, setS] = useState(props.settings);
+  // null: alana dokunulmadı. Anahtar açılışta geç yüklenebilir; dokunulmadıysa kayıtlı anahtar korunur.
+  const [keyDraft, setKeyDraft] = useState<string | null>(null);
   const [msg, setMsg] = useState("");
 
-  function persist() {
+  async function persist() {
     props.setSettings(s);
-    setMsg("Kaydedildi.");
+    try {
+      if (keyDraft !== null) await props.setApiKey(keyDraft);
+      setKeyDraft(null);
+      setMsg("Kaydedildi.");
+    } catch (e) {
+      setMsg(`Ayarlar kaydedildi ama API anahtarı kaydedilemedi: ${e}`);
+    }
   }
 
   function backup() {
-    const blob = new Blob([exportAll(browserKV, ["settings", "srs", "submissions"])], { type: "application/json" });
+    const blob = new Blob([exportAll(browserKV)], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = `almanca-pratik-yedek-${new Date().toISOString().slice(0, 10)}.json`;
@@ -21,8 +35,9 @@ export function SettingsView(props: { settings: Settings; setSettings: (s: Setti
 
   async function restore(file: File) {
     try {
-      const data = JSON.parse(await file.text());
-      for (const k of ["settings", "srs", "submissions"]) if (data[k]) save(browserKV, k, data[k]);
+      const backupKey = importAll(browserKV, await file.text());
+      // Eski yedekteki anahtar yalnızca bu bilgisayarda anahtar yoksa kullanılır.
+      if (backupKey && !props.apiKey) await props.setApiKey(backupKey).catch(() => {});
       location.reload();
     } catch {
       setMsg("Yedek dosyası okunamadı.");
@@ -41,12 +56,14 @@ export function SettingsView(props: { settings: Settings; setSettings: (s: Setti
       <h3>Claude (isteğe bağlı)</h3>
       <p className="small muted">
         Cümle kontrolü için bir Anthropic API anahtarı gerekir. API, claude.ai aboneliğinden ayrı ve kullandıkça
-        ücretlendirilir. Anahtar yalnızca bu bilgisayarda saklanır ve sadece Anthropic'e gönderilir.
+        ücretlendirilir. Anahtar bu bilgisayarın Anahtar Zinciri'nde saklanır, yedeğe yazılmaz ve sadece
+        Anthropic'e gönderilir.
       </p>
+      {props.apiKeyError ? <div className="bad small">{props.apiKeyError}</div> : null}
       <label className="field">
         API anahtarı
-        <input type="password" placeholder="sk-ant-..." value={s.apiKey}
-          onChange={(e) => setS({ ...s, apiKey: e.target.value.trim() })} />
+        <input type="password" placeholder="sk-ant-..." value={keyDraft ?? props.apiKey}
+          onChange={(e) => setKeyDraft(e.target.value.trim())} />
       </label>
       <label className="field">
         Model

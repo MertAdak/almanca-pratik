@@ -11,9 +11,9 @@ A1–C1 Almanca kelime çalışması için masaüstü uygulaması (Tauri 2 + Rea
 - **Klavye:** Boşluk cevabı gösterir, 1–4 puanlar (Tekrar / Zor / İyi / Kolay).
 - **Cümle yazma:** Kelimeyle cümle kurarsın. API anahtarı varsa Claude düzeltir (hata türü, Türkçe kısa açıklama, daha doğal alternatif). Anahtar yoksa örnek cümlelerle kendin karşılaştırırsın.
 - **Ana sayfa:** Bugünkü tekrar ve yeni kelime sayısı, seri, seviye ilerleme çubukları, en sık hata türlerin.
-- **Yedek:** Ayarlar'dan tüm ilerlemeyi JSON olarak dışa/içe aktarabilirsin.
+- **Yedek:** Ayarlar'dan tüm ilerlemeyi JSON olarak dışa/içe aktarabilirsin. API anahtarı yedeğe yazılmaz.
 
-İlerleme uygulamanın kendi yerel deposunda (webview localStorage) tutulur. İleride SQLite'a taşınacak.
+İlerleme uygulamanın kendi yerel deposunda (webview localStorage) tutulur; API anahtarı hariç. İleride SQLite'a taşınacak.
 
 ## Mac'te çalıştırma
 
@@ -40,7 +40,7 @@ Sadece tarayıcıda denemek istersen: `npm run dev` ve http://localhost:1420.
 1. https://console.anthropic.com adresinden bir API anahtarı al ve kredi yükle. API, claude.ai aboneliğinden ayrı ve kullandıkça ücretlendirilir.
 2. Uygulamada Ayarlar → API anahtarı alanına yapıştır, modeli seç, Kaydet.
 
-Model seçenekleri (yaklaşık maliyet, cümle başına): Claude Opus 5.5 yaklaşık 1 sent, Claude Haiku 5.5 yaklaşık 0,03 sent. Anahtar yalnızca bu bilgisayarda saklanır ve istekler doğrudan Anthropic'e gider.
+Model seçenekleri (yaklaşık maliyet, cümle başına): Claude Opus 5.5 yaklaşık 1 sent, Claude Haiku 5.5 yaklaşık 0,03 sent. Anahtar macOS Anahtar Zinciri'nde saklanır ("app.almancapratik.desktop" kaydı), yedeğe yazılmaz ve istekler doğrudan Anthropic'e gider. Eski sürümde ayarlara kaydedilmiş anahtar ilk açılışta oraya taşınır. Sadece tarayıcıda (`npm run dev`) çalışırken anahtar localStorage'da durur.
 
 ## Kelime verisini güncelleme
 

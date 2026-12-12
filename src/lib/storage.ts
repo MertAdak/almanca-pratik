@@ -5,14 +5,12 @@ export type ClaudeModel = "claude-opus-5-5" | "claude-haiku-5-5";
 export interface Settings {
   levels: Level[];
   newPerDay: number;
-  apiKey: string;
   model: ClaudeModel;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
   levels: ["B2"],
   newPerDay: 10,
-  apiKey: "",
   model: "claude-opus-5-5",
 };
 
@@ -48,13 +46,50 @@ export function save<T>(kv: KV, key: string, value: T): void {
   kv.set(PREFIX + key, JSON.stringify(value));
 }
 
+/** Eski sürümler API anahtarını ayarların içinde (düz metin) tutuyordu. */
+type StoredSettings = Partial<Settings> & { apiKey?: string };
+
 export function loadSettings(kv: KV): Settings {
-  return { ...DEFAULT_SETTINGS, ...load<Partial<Settings>>(kv, "settings", {}) };
+  const { apiKey: _legacy, ...rest } = load<StoredSettings>(kv, "settings", {});
+  return { ...DEFAULT_SETTINGS, ...rest };
 }
 
-/** Tüm ilerlemeyi tek JSON olarak dışa aktarır (yedek için). */
-export function exportAll(kv: KV, keys: string[]): string {
+/** Ayarlarda kalmış eski API anahtarı (yoksa boş). */
+export function legacyApiKey(kv: KV): string {
+  return load<StoredSettings>(kv, "settings", {}).apiKey ?? "";
+}
+
+/** Eski anahtarı ayarlardan siler. Anahtar güvenli depoya yazıldıktan sonra çağrılmalı. */
+export function dropLegacyApiKey(kv: KV): void {
+  save(kv, "settings", loadSettings(kv));
+}
+
+const BACKUP_KEYS = ["settings", "srs", "submissions"];
+
+/** Tüm ilerlemeyi tek JSON olarak dışa aktarır (yedek için). API anahtarı yedeğe yazılmaz. */
+export function exportAll(kv: KV): string {
   const out: Record<string, unknown> = {};
-  for (const k of keys) out[k] = load(kv, k, null);
+  for (const k of BACKUP_KEYS) out[k] = load(kv, k, null);
+  if (out.settings) out.settings = { ...(out.settings as StoredSettings), apiKey: undefined };
   return JSON.stringify(out, null, 2);
+}
+
+/**
+ * Yedeği geri yükler; anahtar ayarlara yazılmaz. Eski yedeklerde API anahtarı olabilir:
+ * onu döner (yoksa boş), güvenli depoya yazıp yazmamak çağıranın işi. JSON bozuksa hata fırlatır.
+ */
+export function importAll(kv: KV, json: string): string {
+  const data = JSON.parse(json);
+  let backupKey = "";
+  for (const k of BACKUP_KEYS) {
+    if (!data[k]) continue;
+    if (k === "settings") {
+      const { apiKey, ...rest } = data[k] as StoredSettings;
+      backupKey = apiKey ?? "";
+      save(kv, k, rest);
+    } else {
+      save(kv, k, data[k]);
+    }
+  }
+  return backupKey;
 }

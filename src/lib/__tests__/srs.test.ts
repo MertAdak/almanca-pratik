@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildQueue, cardKey, EMPTY_STATE, grade, levelProgress, Rating, streak } from "../srs";
+import { buildQueue, cardKey, dayKey, EMPTY_STATE, grade, levelProgress, Rating, streak } from "../srs";
 import { WORDS, type Word } from "../../data/vocab";
 import { buildUserMessage } from "../claude";
 
@@ -39,10 +39,23 @@ describe("buildQueue", () => {
     const later = new Date(due + 1000);
     const q = buildQueue(s, ["A1"], 0, later, words);
     expect(q.some((i) => i.word.id === "w1" && i.dir === "de-tr")).toBe(true);
-    // DE→TR öğrenildikten sonra TR→DE kartı açılır
-    expect(q.some((i) => i.word.id === "w1" && i.dir === "tr-de")).toBe(true);
+    // DE→TR öğrenildikten sonra TR→DE kartı açılır, ama günlük limit 0 ise açılmaz
+    expect(q.some((i) => i.dir === "tr-de")).toBe(false);
+    expect(buildQueue(s, ["A1"], 1, later, words).some((i) => i.word.id === "w1" && i.dir === "tr-de")).toBe(true);
     s = grade(s, "w1", "tr-de", Rating.Good, later);
     expect(s.newIntroduced["2026-12-12"]).toBe(1);
+  });
+
+  it("günde en fazla newPerDay TR→DE kartı açar", () => {
+    let s = EMPTY_STATE;
+    for (const id of ["w1", "w2"]) s = grade(s, id, "de-tr", Rating.Easy, now);
+    const later = new Date(Math.max(...Object.values(s.cards).map((c) => c.due)) + 1000);
+    const reverse = (st: typeof s) =>
+      buildQueue(st, ["A1"], 1, later, words).filter((i) => i.dir === "tr-de" && i.isNew);
+    expect(reverse(s).length).toBe(1);
+    s = grade(s, reverse(s)[0].word.id, "tr-de", Rating.Good, later);
+    expect(s.reverseIntroduced?.[dayKey(later)]).toBe(1);
+    expect(reverse(s).length).toBe(0);
   });
 
   it("ilerleme ve seri", () => {

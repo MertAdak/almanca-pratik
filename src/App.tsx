@@ -32,8 +32,11 @@ export default function App() {
       <main key={nonce}>
         {tab === "home" && <Home settings={app.settings} setSettings={app.setSettings} srs={app.srs} subs={app.subs} go={go} />}
         {tab === "review" && <Review settings={app.settings} srs={app.srs} setSrs={app.setSrs} onDone={() => go("home")} />}
-        {tab === "write" && <Writing settings={app.settings} srs={app.srs} subs={app.subs} addSubmission={app.addSubmission} />}
-        {tab === "settings" && <SettingsView settings={app.settings} setSettings={app.setSettings} />}
+        {tab === "write" && <Writing settings={app.settings} apiKey={app.apiKey} srs={app.srs} subs={app.subs} addSubmission={app.addSubmission} />}
+        {tab === "settings" && (
+          <SettingsView settings={app.settings} setSettings={app.setSettings}
+            apiKey={app.apiKey} setApiKey={app.setApiKey} apiKeyError={app.apiKeyError} />
+        )}
       </main>
     </div>
   );

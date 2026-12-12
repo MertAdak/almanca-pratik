@@ -1,5 +1,6 @@
-import { useCallback, useState } from "react";
-import { browserKV, load, loadSettings, save, type Settings } from "./storage";
+import { useCallback, useEffect, useState } from "react";
+import { browserKV, dropLegacyApiKey, legacyApiKey, load, loadSettings, save, type Settings } from "./storage";
+import { readApiKey, writeApiKey } from "./secret";
 import { loadSrs, saveSrs, type SrsState } from "./srs";
 import type { SentenceCheck } from "./claude";
 
@@ -16,10 +17,35 @@ export function useAppState() {
   const [settings, setSettingsState] = useState<Settings>(() => loadSettings(browserKV));
   const [srs, setSrsState] = useState<SrsState>(() => loadSrs(browserKV));
   const [subs, setSubsState] = useState<Submission[]>(() => load(browserKV, "submissions", []));
+  const [apiKey, setApiKeyState] = useState("");
+  const [apiKeyError, setApiKeyError] = useState<string | null>(null);
+
+  // Açılışta anahtarı güvenli depodan oku; eski sürümden kalan düz metin anahtarı oraya taşı.
+  useEffect(() => {
+    let live = true;
+    (async () => {
+      const legacy = legacyApiKey(browserKV);
+      if (legacy) {
+        await writeApiKey(legacy);
+        dropLegacyApiKey(browserKV);
+      }
+      const k = await readApiKey();
+      if (live) setApiKeyState(k);
+    })().catch((e) => live && setApiKeyError(`API anahtarı okunamadı: ${e}`));
+    return () => { live = false; };
+  }, []);
 
   const setSettings = useCallback((s: Settings) => {
-    save(browserKV, "settings", s);
+    // Taşıma başarısız olduysa eski anahtar kaybolmasın diye ayarlarda bırakılır.
+    const legacy = legacyApiKey(browserKV);
+    save(browserKV, "settings", legacy ? { ...s, apiKey: legacy } : s);
     setSettingsState(s);
+  }, []);
+  /** Hata olursa fırlatır. */
+  const setApiKey = useCallback(async (k: string) => {
+    await writeApiKey(k);
+    setApiKeyState(k);
+    setApiKeyError(null);
   }, []);
   const setSrs = useCallback((s: SrsState) => {
     saveSrs(browserKV, s);
@@ -33,7 +59,7 @@ export function useAppState() {
     });
   }, []);
 
-  return { settings, setSettings, srs, setSrs, subs, addSubmission };
+  return { settings, setSettings, srs, setSrs, subs, addSubmission, apiKey, setApiKey, apiKeyError };
 }
 
 /** Son N gönderimde en sık görülen hata türleri. */

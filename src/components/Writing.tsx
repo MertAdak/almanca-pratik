@@ -23,7 +23,7 @@ export function pickWord(srs: SrsState, levels: string[], exclude?: string): Wor
   return src[Math.floor(Math.random() * src.length)] ?? WORDS[0];
 }
 
-export function Writing(props: { settings: Settings; srs: SrsState; addSubmission: (s: Submission) => void; subs: Submission[] }) {
+export function Writing(props: { settings: Settings; apiKey: string; srs: SrsState; addSubmission: (s: Submission) => void; subs: Submission[] }) {
   const { settings, srs } = props;
   const [word, setWord] = useState<Word>(() => pickWord(srs, settings.levels));
   const [context, setContext] = useState<string | undefined>(undefined);
@@ -32,7 +32,7 @@ export function Writing(props: { settings: Settings; srs: SrsState; addSubmissio
   const [result, setResult] = useState<SentenceCheck | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [showHelp, setShowHelp] = useState(false);
-  const hasKey = settings.apiKey.trim().length > 0;
+  const hasKey = props.apiKey.trim().length > 0;
 
   const history = useMemo(
     () => props.subs.filter((s) => s.wordId === word.id).slice(-3).reverse(),
@@ -59,7 +59,7 @@ export function Writing(props: { settings: Settings; srs: SrsState; addSubmissio
     setError(null);
     try {
       const r = await checkSentence({
-        apiKey: settings.apiKey,
+        apiKey: props.apiKey,
         model: settings.model,
         word,
         sentence: text,

@@ -23,6 +23,8 @@ export interface SrsState {
   cards: Record<string, StoredCard>; // anahtar: `${wordId}|${direction}`
   /** YYYY-MM-DD -> o gün tanıtılan yeni kart sayısı */
   newIntroduced: Record<string, number>;
+  /** YYYY-MM-DD -> o gün açılan TR→DE kartı sayısı (eski kayıtlarda yok) */
+  reverseIntroduced?: Record<string, number>;
   reviewsByDay: Record<string, number>;
 }
 
@@ -71,7 +73,8 @@ export interface QueueItem {
 /**
  * Bugünkü kuyruk: seçili seviyelerde vadesi gelen kartlar (en eskisi önce),
  * ardından günlük limite kadar yeni kelimeler. Yeni kelime önce DE→TR yönüyle gelir;
- * TR→DE kartı, DE→TR kartı öğrenildikten (Review aşaması) sonraki bir günde açılır.
+ * TR→DE kartı, DE→TR kartı öğrenildikten (Review aşaması) sonraki bir günde açılır;
+ * günde en fazla `newPerDay` TR→DE kartı açılır, yığılma olmasın diye.
  */
 export function buildQueue(
   state: SrsState,
@@ -86,6 +89,7 @@ export function buildQueue(
 
   const due: { item: QueueItem; due: number }[] = [];
   const fresh: QueueItem[] = [];
+  const unlock: { item: QueueItem; due: number }[] = [];
   for (const w of pool) {
     const de = state.cards[cardKey(w.id, "de-tr")];
     const tr = state.cards[cardKey(w.id, "tr-de")];
@@ -101,13 +105,16 @@ export function buildQueue(
       de.last_review != null &&
       dayKey(new Date(de.last_review)) !== dayKey(now)
     ) {
-      due.push({ item: { word: w, dir: "tr-de", isNew: true }, due: de.last_review ?? 0 });
+      unlock.push({ item: { word: w, dir: "tr-de", isNew: true }, due: de.last_review });
     }
   }
+  const today = dayKey(now);
+  const unlockLeft = Math.max(0, newPerDay - (state.reverseIntroduced?.[today] ?? 0));
+  unlock.sort((a, b) => a.due - b.due);
+  due.push(...unlock.slice(0, unlockLeft));
   due.sort((a, b) => a.due - b.due);
 
-  const already = state.newIntroduced[dayKey(now)] ?? 0;
-  const remaining = Math.max(0, newPerDay - already);
+  const remaining = Math.max(0, newPerDay - (state.newIntroduced[today] ?? 0));
   return [...due.map((d) => d.item), ...fresh.slice(0, remaining)];
 }
 
@@ -125,10 +132,13 @@ export function grade(
   const { card: next } = scheduler.next(card, now, rating);
   const day = dayKey(now);
   const newIntroduced = { ...state.newIntroduced };
+  const reverseIntroduced = { ...state.reverseIntroduced };
   if (!existing && dir === "de-tr") newIntroduced[day] = (newIntroduced[day] ?? 0) + 1;
+  if (!existing && dir === "tr-de") reverseIntroduced[day] = (reverseIntroduced[day] ?? 0) + 1;
   return {
     cards: { ...state.cards, [key]: fromCard(next) },
     newIntroduced,
+    reverseIntroduced,
     reviewsByDay: { ...state.reviewsByDay, [day]: (state.reviewsByDay[day] ?? 0) + 1 },
   };
 }
