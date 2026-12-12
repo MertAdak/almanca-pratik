@@ -5,7 +5,7 @@ import {
   type QueueItem, type SrsState,
 } from "../lib/srs";
 import type { Settings } from "../lib/storage";
-import { displayLemma, type Word } from "../data/vocab";
+import { judgeAnswer } from "../lib/answer";
 import { Lemma, WordDetails } from "./WordDetails";
 
 const BUTTONS: { r: Grade; label: string; key: string }[] = [
@@ -18,27 +18,12 @@ const EXTRA_NEW = 5;
 /** Bu sayıdan az kart puanlamış kullanıcıya puanların anlamı gösterilir. */
 const HINT_UNTIL = 30;
 
-function normalize(s: string) {
-  return s.trim().toLowerCase().replace(/\s+/g, " ");
-}
-
-/** Yazılı cevabı değerlendirir; artikel hatasını ayrıca söyler. */
-function judge(typed: string, w: Word): { ok: boolean; msg: string } {
-  const t = normalize(typed);
-  if (t === normalize(displayLemma(w))) return { ok: true, msg: "Doğru" };
-  if (w.p === "noun" && w.a) {
-    const bare = t.replace(/^(der|die|das)\s+/, "");
-    if (bare === normalize(w.l)) return { ok: false, msg: t === bare ? `Artikel eksik: ${w.a}` : `Artikel yanlış: ${w.a}` };
-  }
-  return { ok: false, msg: `Senin cevabın: ${typed.trim()}` };
-}
-
 /** Kısayollar, odak bir form alanında ya da düğmedeyse devreye girmez. */
 function isInteractive(el: EventTarget | null) {
   return el instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT|BUTTON|A)$/.test(el.tagName);
 }
 
-interface Snapshot { srs: SrsState; queue: QueueItem[]; done: number }
+interface Snapshot { srs: SrsState; queue: QueueItem[]; done: number; typed: string }
 
 export function Review(props: {
   settings: Settings;
@@ -62,7 +47,7 @@ export function Review(props: {
 
   function answer(r: Grade) {
     if (!item) return;
-    setPrev({ srs, queue, done });
+    setPrev({ srs, queue, done, typed });
     setSrs(grade(srs, item.word.id, item.dir, r));
     setQueue((q) => (r === Rating.Again ? [...q.slice(1), { ...q[0], isNew: false }] : q.slice(1)));
     setFlipped(false);
@@ -75,14 +60,20 @@ export function Review(props: {
     setSrs(prev.srs);
     setQueue(prev.queue);
     setDone(prev.done);
+    setTyped(prev.typed);
     setFlipped(true);
     setPrev(null);
   }
 
+  /** Sadece yeni DE→TR kelime ekler; günlük TR→DE sınırını büyütmez. */
   function moreNew() {
     const n = extra + EXTRA_NEW;
     setExtra(n);
-    setQueue(buildQueue(srs, settings.levels, settings.newPerDay + n));
+    const base = buildQueue(srs, settings.levels, settings.newPerDay);
+    const has = new Set(base.map((q) => `${q.word.id}|${q.dir}`));
+    const fresh = buildQueue(srs, settings.levels, settings.newPerDay + n)
+      .filter((q) => q.isNew && q.dir === "de-tr" && !has.has(`${q.word.id}|${q.dir}`));
+    setQueue([...base, ...fresh]);
   }
 
   useEffect(() => {
@@ -139,7 +130,7 @@ export function Review(props: {
   }
 
   const w = item.word;
-  const verdict = typed ? judge(typed, w) : null;
+  const verdict = typed.trim() ? judgeAnswer(typed, w) : null;
   return (
     <div className="panel">
       <div className="progress" role="progressbar" aria-label="Oturum ilerlemesi"

@@ -35,6 +35,7 @@ export function SettingsView(props: {
     a.href = URL.createObjectURL(blob);
     a.download = `almanca-pratik-yedek-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     setBackupMsg("Yedek indirildi.");
   }
 

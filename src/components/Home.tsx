@@ -69,7 +69,7 @@ export function Home(props: {
         <>
           <h3>Son cümlelerdeki en sık hataların</h3>
           <ul className="small">
-            {errs.slice(0, 3).map(([t, n]) => <li key={t}>{t.replace("_", " ")}: {n}</li>)}
+            {errs.slice(0, 3).map(([t, n]) => <li key={t}>{t.replace(/_/g, " ")}: {n}</li>)}
           </ul>
         </>
       ) : null}

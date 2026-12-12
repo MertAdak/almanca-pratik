@@ -137,7 +137,7 @@ export function Writing(props: { settings: Settings; apiKey: string; srs: SrsSta
             {!ok ? <div className="corrected">{result.corrected}</div> : null}
             {result.errors.map((e, i) => (
               <div key={i} className="err">
-                <span className="tag">{e.type.replace("_", " ")}</span> <s>{e.wrong}</s> → <b>{e.fix}</b>
+                <span className="tag">{e.type.replace(/_/g, " ")}</span> <s>{e.wrong}</s> → <b>{e.fix}</b>
                 <div className="small">{e.explanation_tr}</div>
               </div>
             ))}

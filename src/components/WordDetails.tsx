@@ -1,7 +1,10 @@
 import { displayLemma, type Word } from "../data/vocab";
+import { articlesOf } from "../lib/answer";
 
+/** Tek artikelli isimlere renk verir; "der/das" gibi çiftler renksiz kalır. */
 export function articleClass(w: Word): string {
-  return w.p === "noun" && w.a ? `art-${w.a}` : "";
+  const arts = articlesOf(w);
+  return arts.length === 1 ? `art-${arts[0]}` : "";
 }
 
 export function Lemma({ word }: { word: Word }) {
