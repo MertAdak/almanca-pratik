@@ -1,0 +1,40 @@
+import { useState } from "react";
+import "./App.css";
+import { Home } from "./components/Home";
+import { Review } from "./components/Review";
+import { Writing } from "./components/Writing";
+import { SettingsView } from "./components/SettingsView";
+import { useAppState } from "./lib/store";
+
+type Tab = "home" | "review" | "write" | "settings";
+const TABS: [Tab, string][] = [
+  ["home", "Ana sayfa"],
+  ["review", "Kartlar"],
+  ["write", "Cümle yaz"],
+  ["settings", "Ayarlar"],
+];
+
+export default function App() {
+  const app = useAppState();
+  const [tab, setTab] = useState<Tab>("home");
+  // Her sekme açılışında bileşeni sıfırlamak için anahtar
+  const [nonce, setNonce] = useState(0);
+  const go = (t: Tab) => { setTab(t); setNonce((n) => n + 1); };
+
+  return (
+    <div className="app">
+      <nav>
+        <span className="brand">Almanca Pratik</span>
+        {TABS.map(([t, label]) => (
+          <button key={t} className={tab === t ? "active" : ""} onClick={() => go(t)}>{label}</button>
+        ))}
+      </nav>
+      <main key={nonce}>
+        {tab === "home" && <Home settings={app.settings} setSettings={app.setSettings} srs={app.srs} subs={app.subs} go={go} />}
+        {tab === "review" && <Review settings={app.settings} srs={app.srs} setSrs={app.setSrs} onDone={() => go("home")} />}
+        {tab === "write" && <Writing settings={app.settings} srs={app.srs} subs={app.subs} addSubmission={app.addSubmission} />}
+        {tab === "settings" && <SettingsView settings={app.settings} setSettings={app.setSettings} />}
+      </main>
+    </div>
+  );
+}

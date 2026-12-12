@@ -1,0 +1,60 @@
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  font-size: 16px; color: #1d1d1f; background: #f5f5f7;
+  --der: #2563eb; --die: #dc2626; --das: #16a34a; --accent: #111827;
+}
+@media (prefers-color-scheme: dark) {
+  :root { color: #f5f5f7; background: #1c1c1e; --accent: #f5f5f7; }
+  .card, .panel { background: #2c2c2e !important; }
+  button { background: #3a3a3c; color: #f5f5f7; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.app { max-width: 760px; margin: 0 auto; padding: 16px; }
+nav { display: flex; gap: 6px; align-items: center; margin-bottom: 16px; }
+.brand { font-weight: 700; margin-right: auto; }
+nav button.active { background: var(--accent); color: white; }
+@media (prefers-color-scheme: dark) { nav button.active { color: #111; } }
+button, .button { border: 0; border-radius: 8px; padding: 8px 14px; background: #e5e5ea; cursor: pointer; font: inherit; }
+button:disabled { opacity: .5; cursor: default; }
+button.primary { background: var(--accent); color: white; }
+@media (prefers-color-scheme: dark) { button.primary { color: #111; } }
+button.link { background: none; text-decoration: underline; padding: 0; }
+button.wide { width: 100%; margin-top: 12px; padding: 12px; }
+.panel { background: white; border-radius: 14px; padding: 20px; }
+.panel.center { text-align: center; }
+.card { background: white; border-radius: 12px; padding: 24px; min-height: 220px; display: flex; flex-direction: column; gap: 10px; align-items: center; text-align: center; }
+.card input, .card textarea { width: 100%; font: inherit; padding: 10px; border-radius: 8px; border: 1px solid #c7c7cc; }
+.card hr { width: 100%; border: 0; border-top: 1px solid #e5e5ea; }
+.lemma { font-size: 2rem; font-weight: 700; }
+.art-der { color: var(--der); } .art-die { color: var(--die); } .art-das { color: var(--das); }
+.meaning { font-size: 1.15rem; } .meaning.big { font-size: 1.6rem; font-weight: 600; }
+.verb { font-family: ui-monospace, monospace; }
+.examples { list-style: none; padding: 0; margin: 0; text-align: left; width: 100%; }
+.examples li { padding: 6px 0; border-top: 1px dashed #e5e5ea; }
+.muted { opacity: .65; } .small { font-size: .85rem; }
+.badge { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 6px; background: #fde68a; color: #111; font-size: .75rem; }
+.badge.new { background: #bfdbfe; }
+.topline { display: flex; gap: 10px; margin-bottom: 10px; align-items: center; }
+.spacer { flex: 1; }
+.grades { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+.grade { display: flex; flex-direction: column; padding: 10px; }
+.g1 { background: #fecaca; color: #111; } .g2 { background: #fde68a; color: #111; } .g3 { background: #bbf7d0; color: #111; } .g4 { background: #bfdbfe; color: #111; }
+.ok { color: #16a34a; } .bad { color: #dc2626; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.stats div { display: flex; flex-direction: column; align-items: center; padding: 10px; border-radius: 10px; background: rgba(127,127,127,.1); }
+.stats b { font-size: 1.6rem; }
+.levels { display: flex; flex-direction: column; gap: 6px; }
+.level { display: grid; grid-template-columns: 24px 36px 1fr 90px; align-items: center; gap: 8px; cursor: pointer; }
+.level .lv { font-weight: 700; }
+.bar { height: 8px; background: rgba(127,127,127,.2); border-radius: 4px; overflow: hidden; }
+.bar span { display: block; height: 100%; background: #16a34a; }
+.row { display: flex; gap: 8px; margin-top: 12px; align-items: center; flex-wrap: wrap; justify-content: center; }
+.task { padding: 6px 10px; border-radius: 8px; background: #ede9fe; color: #111; font-size: .9rem; }
+.result { width: 100%; text-align: left; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 6px; }
+.ok-box { background: rgba(22,163,74,.12); } .bad-box { background: rgba(220,38,38,.10); }
+.headline { font-weight: 700; } .corrected { font-size: 1.1rem; font-weight: 600; }
+.tag { font-size: .75rem; padding: 1px 6px; border-radius: 6px; background: rgba(127,127,127,.2); }
+.field { display: flex; flex-direction: column; gap: 4px; margin: 10px 0; }
+.field input, .field select { font: inherit; padding: 8px; border-radius: 8px; border: 1px solid #c7c7cc; }
+.history { width: 100%; text-align: left; }

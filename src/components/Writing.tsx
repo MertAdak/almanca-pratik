@@ -1,0 +1,144 @@
+import { useMemo, useState } from "react";
+import { WORDS, type Word } from "../data/vocab";
+import { checkSentence, ClaudeError, type SentenceCheck } from "../lib/claude";
+import { cardKey, type SrsState } from "../lib/srs";
+import type { Settings } from "../lib/storage";
+import type { Submission } from "../lib/store";
+import { Lemma, WordDetails } from "./WordDetails";
+
+const CONTEXTS = [
+  undefined,
+  "Cümleyi Perfekt (geçmiş zaman) ile kur.",
+  "Bir yan cümle (weil, dass, wenn, obwohl...) kullan.",
+  "Soru cümlesi kur.",
+  "Bir e-postadan alınmış gibi resmi bir cümle kur.",
+  "Modal fiil (können, müssen, wollen...) kullan.",
+];
+
+/** Önce çalışılmış kelimelerden, yoksa seçili seviyelerden rastgele kelime seçer. */
+export function pickWord(srs: SrsState, levels: string[], exclude?: string): Word {
+  const pool = WORDS.filter((w) => levels.includes(w.lv) && w.id !== exclude);
+  const studied = pool.filter((w) => srs.cards[cardKey(w.id, "de-tr")]);
+  const src = studied.length >= 5 && Math.random() < 0.8 ? studied : pool;
+  return src[Math.floor(Math.random() * src.length)] ?? WORDS[0];
+}
+
+export function Writing(props: { settings: Settings; srs: SrsState; addSubmission: (s: Submission) => void; subs: Submission[] }) {
+  const { settings, srs } = props;
+  const [word, setWord] = useState<Word>(() => pickWord(srs, settings.levels));
+  const [context, setContext] = useState<string | undefined>(undefined);
+  const [text, setText] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [result, setResult] = useState<SentenceCheck | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [showHelp, setShowHelp] = useState(false);
+  const hasKey = settings.apiKey.trim().length > 0;
+
+  const history = useMemo(
+    () => props.subs.filter((s) => s.wordId === word.id).slice(-3).reverse(),
+    [props.subs, word.id],
+  );
+
+  function next() {
+    setWord(pickWord(srs, settings.levels, word.id));
+    setContext(CONTEXTS[Math.floor(Math.random() * CONTEXTS.length)]);
+    setText("");
+    setResult(null);
+    setError(null);
+    setShowHelp(false);
+  }
+
+  async function submit() {
+    if (!text.trim()) return;
+    if (!hasKey) {
+      props.addSubmission({ at: Date.now(), wordId: word.id, sentence: text });
+      setShowHelp(true);
+      return;
+    }
+    setBusy(true);
+    setError(null);
+    try {
+      const r = await checkSentence({
+        apiKey: settings.apiKey,
+        model: settings.model,
+        word,
+        sentence: text,
+        level: word.lv,
+        context,
+      });
+      setResult(r);
+      props.addSubmission({ at: Date.now(), wordId: word.id, sentence: text, result: r });
+    } catch (e) {
+      setError(e instanceof ClaudeError ? e.message : String(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const ok = result && result.correct && result.errors.length === 0;
+  return (
+    <div className="panel">
+      <div className="topline muted small">
+        <span>{word.lv}</span>
+        <span>Cümle yazma</span>
+        <span className="spacer" />
+        <button className="link" onClick={next}>Başka kelime</button>
+      </div>
+      <div className="card">
+        <Lemma word={word} />
+        <div className="meaning">{word.tr.slice(0, 3).join(", ")}</div>
+        {context ? <div className="task">{context}</div> : null}
+        <textarea
+          autoFocus
+          rows={3}
+          placeholder="Bu kelimeyle Almanca bir cümle yaz. Göndermek için Cmd+Enter."
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) submit();
+          }}
+        />
+        <div className="row">
+          <button className="primary" disabled={busy || !text.trim()} onClick={submit}>
+            {busy ? "Kontrol ediliyor…" : hasKey ? "Kontrol et" : "Gönder"}
+          </button>
+          {result && !ok ? (
+            <button onClick={() => { setResult(null); }}>Düzeltip tekrar dene</button>
+          ) : null}
+          {(result || showHelp) ? <button onClick={next}>Sonraki kelime</button> : null}
+        </div>
+        {!hasKey ? (
+          <div className="muted small">
+            Claude kontrolü kapalı: Ayarlar'dan API anahtarı girersen cümlelerin kontrol edilir. Şimdilik örnek
+            cümlelerle kendin karşılaştırabilirsin.
+          </div>
+        ) : null}
+        {error ? <div className="bad">{error}</div> : null}
+        {result ? (
+          <div className={`result ${ok ? "ok-box" : "bad-box"}`}>
+            <div className="headline">{ok ? "Doğru!" : result.used_target_word ? "Küçük düzeltmeler var" : "Hedef kelimeyi kullanmadın"}</div>
+            {!ok ? <div className="corrected">{result.corrected}</div> : null}
+            {result.errors.map((e, i) => (
+              <div key={i} className="err">
+                <span className="tag">{e.type.replace("_", " ")}</span> <s>{e.wrong}</s> → <b>{e.fix}</b>
+                <div className="small">{e.explanation_tr}</div>
+              </div>
+            ))}
+            {result.natural_alternative && result.natural_alternative !== result.corrected ? (
+              <div className="small">Daha doğal: <i>{result.natural_alternative}</i></div>
+            ) : null}
+            {result.tip_tr ? <div className="small muted">İpucu: {result.tip_tr}</div> : null}
+          </div>
+        ) : null}
+        {showHelp ? <WordDetails word={word} /> : null}
+        {history.length ? (
+          <div className="history small muted">
+            Bu kelimeyle önceki cümlelerin:
+            <ul>{history.map((h) => <li key={h.at}>{h.sentence}</li>)}</ul>
+          </div>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+

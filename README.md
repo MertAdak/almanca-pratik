@@ -1,0 +1,62 @@
+# Almanca Pratik
+
+A1–C1 Almanca kelime çalışması için masaüstü uygulaması (Tauri 2 + React + TypeScript).
+
+**Bu repo private kalmalı:** kelime verisi Goethe-Institut listelerinden türetilmiş içerik barındırıyor, kişisel kullanım içindir.
+
+## Neler var (MVP, v0.1)
+
+- **Seviye seçimi:** A1, A2, B1, B2, C1 (10.510 kelime). Birden fazla seviye aynı anda seçilebilir.
+- **Kartlar + aralıklı tekrar:** [FSRS](https://github.com/open-spaced-repetition/ts-fsrs) ile. Almanca → Türkçe kartı önce gelir; kelime öğrenildikten sonraki bir günde Türkçe → Almanca (yazarak) kartı açılır. İsimler artikel rengine göre: der mavi, die kırmızı, das yeşil.
+- **Klavye:** Boşluk cevabı gösterir, 1–4 puanlar (Tekrar / Zor / İyi / Kolay).
+- **Cümle yazma:** Kelimeyle cümle kurarsın. API anahtarı varsa Claude düzeltir (hata türü, Türkçe kısa açıklama, daha doğal alternatif). Anahtar yoksa örnek cümlelerle kendin karşılaştırırsın.
+- **Ana sayfa:** Bugünkü tekrar ve yeni kelime sayısı, seri, seviye ilerleme çubukları, en sık hata türlerin.
+- **Yedek:** Ayarlar'dan tüm ilerlemeyi JSON olarak dışa/içe aktarabilirsin.
+
+İlerleme uygulamanın kendi yerel deposunda (webview localStorage) tutulur. İleride SQLite'a taşınacak.
+
+## Mac'te çalıştırma
+
+Bir kerelik kurulum:
+
+```bash
+xcode-select --install                                    # Xcode komut satırı araçları
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh   # Rust
+brew install node                                         # Node.js 20+ (yoksa)
+```
+
+Sonra repo klasöründe:
+
+```bash
+npm install
+npm run tauri dev       # geliştirme modunda açar
+npm run tauri build     # .app / .dmg üretir: src-tauri/target/release/bundle/
+```
+
+Sadece tarayıcıda denemek istersen: `npm run dev` ve http://localhost:1420.
+
+## Claude ile cümle kontrolü (isteğe bağlı)
+
+1. https://console.anthropic.com adresinden bir API anahtarı al ve kredi yükle. API, claude.ai aboneliğinden ayrı ve kullandıkça ücretlendirilir.
+2. Uygulamada Ayarlar → API anahtarı alanına yapıştır, modeli seç, Kaydet.
+
+Model seçenekleri (yaklaşık maliyet, cümle başına): Claude Opus 5.5 yaklaşık 1 sent, Claude Haiku 5.5 yaklaşık 0,03 sent. Anahtar yalnızca bu bilgisayarda saklanır ve istekler doğrudan Anthropic'e gider.
+
+## Kelime verisini güncelleme
+
+Veri seti `src/data/vocab.json` içinde. Ham veri setinden yeniden üretmek için:
+
+```bash
+npm run vocab -- /yol/vocab_de_tr.json src/data/vocab.json
+```
+
+Bilinen eksikler: B2/C1 kelimelerinde örnek cümle yok; bazı Türkçe anlamlar (sarı `?` işareti) otomatik üretildi; bazı fiillerde haben/sein kuralla tahmin edildi (yine `?`).
+
+## Geliştirme
+
+```bash
+npm test        # vitest
+npx tsc --noEmit
+```
+
+Yol haritası: Faz 2 oyunlar (eşleştirme, artikel yağmuru, boşluk doldurma, cümle dizme) ve Präteritum/Perfekt alıştırmaları; Faz 3 konuşma pratiği; Faz 4 gramer; Faz 5 telefon.
