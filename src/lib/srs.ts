@@ -143,18 +143,32 @@ export function grade(
   };
 }
 
+/** Seçili seviyelerde gelecekteki en yakın vade (yoksa null). */
+export function nextDue(state: SrsState, levels: Level[], now: Date = new Date(), words: Word[] = WORDS): number | null {
+  const levelSet = new Set(levels);
+  const ids = new Set(words.filter((w) => levelSet.has(w.lv)).map((w) => w.id));
+  let min: number | null = null;
+  for (const [key, c] of Object.entries(state.cards)) {
+    if (c.due > now.getTime() && ids.has(key.split("|")[0]) && (min == null || c.due < min)) min = c.due;
+  }
+  return min;
+}
+
+/** "10 dk", "3 sa", "3 g", "2 ay" */
+export function formatSpan(ms: number): string {
+  const mins = Math.round(ms / 60000);
+  if (mins < 60) return `${Math.max(1, mins)} dk`;
+  if (mins < 60 * 24) return `${Math.round(mins / 60)} sa`;
+  const days = Math.round(mins / 1440);
+  return days < 30 ? `${days} g` : `${Math.round(days / 30)} ay`;
+}
+
 /** Puan butonlarının altında gösterilecek aralıklar ("10 dk", "3 g"). */
 export function previewIntervals(state: SrsState, wordId: string, dir: Direction, now = new Date()) {
   const existing = state.cards[cardKey(wordId, dir)];
   const card = existing ? toCard(existing) : createEmptyCard(now);
   const p = scheduler.repeat(card, now);
-  const fmt = (d: Date) => {
-    const mins = Math.round((d.getTime() - now.getTime()) / 60000);
-    if (mins < 60) return `${Math.max(1, mins)} dk`;
-    if (mins < 60 * 24) return `${Math.round(mins / 60)} sa`;
-    const days = Math.round(mins / 1440);
-    return days < 30 ? `${days} g` : `${Math.round(days / 30)} ay`;
-  };
+  const fmt = (d: Date) => formatSpan(d.getTime() - now.getTime());
   return {
     [Rating.Again]: fmt(p[Rating.Again].card.due),
     [Rating.Hard]: fmt(p[Rating.Hard].card.due),

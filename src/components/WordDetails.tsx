@@ -8,32 +8,33 @@ export function Lemma({ word }: { word: Word }) {
   return <span className={`lemma ${articleClass(word)}`}>{displayLemma(word)}</span>;
 }
 
-export function WordDetails({ word }: { word: Word }) {
+/** `showMeaning` false: anlam zaten soru olarak gösterildiyse tekrar yazılmaz. */
+export function WordDetails({ word, showMeaning = true }: { word: Word; showMeaning?: boolean }) {
   return (
     <div className="details">
-      <div className="meaning">
-        {word.tr.join(", ")}
-        {word.u ? <span className="badge" title="Türkçe anlam otomatik üretildi, doğrulanmadı">?</span> : null}
-      </div>
+      {showMeaning ? (
+        <div className="meaning">
+          {word.tr.join(", ")}
+          {word.u ? <span className="badge">doğrulanmadı</span> : null}
+        </div>
+      ) : null}
       {word.pl ? <div className="muted">Çoğul: die {word.pl}</div> : null}
       {word.v ? (
         <div className="verb">
           <span>{word.v.pr}</span> · <span>{word.v.pt}</span> · <span>{word.v.pf}</span>
-          {word.v.g ? <span className="badge" title="haben/sein kuralla tahmin edildi">?</span> : null}
+          {word.v.g ? <span className="badge">haben/sein tahmini</span> : null}
         </div>
       ) : null}
       {word.ex?.length ? (
         <ul className="examples">
           {word.ex.map((e) => (
             <li key={e.de}>
-              <div>{e.de}</div>
-              {e.en ? <div className="muted small">{e.en}</div> : null}
+              <div lang="de">{e.de}</div>
+              {e.en ? <div className="muted small" lang="en">EN: {e.en}</div> : null}
             </li>
           ))}
         </ul>
-      ) : (
-        <div className="muted small">Bu kelime için henüz örnek cümle yok.</div>
-      )}
+      ) : null}
     </div>
   );
 }

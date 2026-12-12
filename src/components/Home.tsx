@@ -13,7 +13,7 @@ export function Home(props: {
 }) {
   const { settings, srs } = props;
   const queue = useMemo(() => buildQueue(srs, settings.levels, settings.newPerDay), [srs, settings]);
-  const nNew = queue.filter((q) => q.isNew && q.dir === "de-tr").length;
+  const nNew = queue.filter((q) => q.isNew).length;
   const nDue = queue.length - nNew;
   const progress = useMemo(() => levelProgress(srs), [srs]);
   const errs = topErrors(props.subs);
@@ -30,32 +30,39 @@ export function Home(props: {
       <h2>Bugün</h2>
       <div className="stats">
         <div><b>{nDue}</b><span>tekrar</span></div>
-        <div><b>{nNew}</b><span>yeni kelime</span></div>
-        <div><b>{today}</b><span>bugün çalışılan</span></div>
+        <div><b>{nNew}</b><span>yeni kart</span></div>
+        <div><b>{today}</b><span>bugünkü cevap</span></div>
         <div><b>{streak(srs)}</b><span>gün seri</span></div>
+      </div>
+
+      <div className="row">
+        {queue.length ? (
+          <button className="primary" onClick={() => props.go("review")}>
+            Kartlara başla ({queue.length})
+          </button>
+        ) : (
+          <span className="muted">Bugünlük kart kalmadı.</span>
+        )}
+        <button onClick={() => props.go("write")}>Cümle yaz</button>
       </div>
 
       <h3>Çalışacağın seviyeler</h3>
       <div className="levels">
         {LEVELS.map((lv) => {
           const p = progress[lv] ?? { total: 0, learned: 0 };
-          const pct = p.total ? Math.round((100 * p.learned) / p.total) : 0;
+          const pct = p.total ? (100 * p.learned) / p.total : 0;
+          const on = settings.levels.includes(lv);
+          const onlyOne = on && settings.levels.length === 1;
           return (
-            <label key={lv} className={`level ${settings.levels.includes(lv) ? "on" : ""}`}>
-              <input type="checkbox" checked={settings.levels.includes(lv)} onChange={() => toggleLevel(lv)} />
+            <label key={lv} className={`level ${on ? "on" : ""}`} title={onlyOne ? "En az bir seviye seçili olmalı" : undefined}>
+              <input type="checkbox" aria-label={lv} checked={on} disabled={onlyOne} onChange={() => toggleLevel(lv)} />
               <span className="lv">{lv}</span>
-              <span className="bar"><span style={{ width: `${pct}%` }} /></span>
+              {/* Az ilerleme de görünsün diye en az 4px. */}
+              <span className="bar"><span style={{ width: p.learned ? `max(4px, ${pct}%)` : 0 }} /></span>
               <span className="small muted">{p.learned}/{p.total}</span>
             </label>
           );
         })}
-      </div>
-
-      <div className="row">
-        <button className="primary" onClick={() => props.go("review")} disabled={!queue.length}>
-          Kartlara başla ({queue.length})
-        </button>
-        <button onClick={() => props.go("write")}>Cümle yaz</button>
       </div>
 
       {errs.length ? (

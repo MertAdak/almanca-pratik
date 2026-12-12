@@ -50,7 +50,7 @@ Veri seti `src/data/vocab.json` içinde. Ham veri setinden yeniden üretmek içi
 npm run vocab -- /yol/vocab_de_tr.json src/data/vocab.json
 ```
 
-Bilinen eksikler: B2/C1 kelimelerinde örnek cümle yok; bazı Türkçe anlamlar (sarı `?` işareti) otomatik üretildi; bazı fiillerde haben/sein kuralla tahmin edildi (yine `?`).
+Bilinen eksikler: B2/C1 kelimelerinde örnek cümle yok; bazı Türkçe anlamlar otomatik üretildi (sarı "doğrulanmadı" rozeti); bazı fiillerde haben/sein kuralla tahmin edildi ("haben/sein tahmini" rozeti).
 
 ## Geliştirme
 

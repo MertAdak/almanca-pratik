@@ -23,15 +23,19 @@ export function pickWord(srs: SrsState, levels: string[], exclude?: string): Wor
   return src[Math.floor(Math.random() * src.length)] ?? WORDS[0];
 }
 
+const pickContext = () => CONTEXTS[Math.floor(Math.random() * CONTEXTS.length)];
+
 export function Writing(props: { settings: Settings; apiKey: string; srs: SrsState; addSubmission: (s: Submission) => void; subs: Submission[] }) {
   const { settings, srs } = props;
   const [word, setWord] = useState<Word>(() => pickWord(srs, settings.levels));
-  const [context, setContext] = useState<string | undefined>(undefined);
+  const [context, setContext] = useState<string | undefined>(pickContext);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<SentenceCheck | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [showHelp, setShowHelp] = useState(false);
+  // Aynı metin iki kez gönderilmesin.
+  const [sent, setSent] = useState<string | null>(null);
   const hasKey = props.apiKey.trim().length > 0;
 
   const history = useMemo(
@@ -41,16 +45,18 @@ export function Writing(props: { settings: Settings; apiKey: string; srs: SrsSta
 
   function next() {
     setWord(pickWord(srs, settings.levels, word.id));
-    setContext(CONTEXTS[Math.floor(Math.random() * CONTEXTS.length)]);
+    setContext(pickContext());
     setText("");
     setResult(null);
     setError(null);
     setShowHelp(false);
+    setSent(null);
   }
 
   async function submit() {
-    if (!text.trim()) return;
+    if (!text.trim() || busy || text === sent) return;
     if (!hasKey) {
+      setSent(text);
       props.addSubmission({ at: Date.now(), wordId: word.id, sentence: text });
       setShowHelp(true);
       return;
@@ -67,6 +73,7 @@ export function Writing(props: { settings: Settings; apiKey: string; srs: SrsSta
         context,
       });
       setResult(r);
+      setSent(text);
       props.addSubmission({ at: Date.now(), wordId: word.id, sentence: text, result: r });
     } catch (e) {
       setError(e instanceof ClaudeError ? e.message : String(e));
@@ -81,8 +88,6 @@ export function Writing(props: { settings: Settings; apiKey: string; srs: SrsSta
       <div className="topline muted small">
         <span>{word.lv}</span>
         <span>Cümle yazma</span>
-        <span className="spacer" />
-        <button className="link" onClick={next}>Başka kelime</button>
       </div>
       <div className="card">
         <Lemma word={word} />
@@ -91,7 +96,9 @@ export function Writing(props: { settings: Settings; apiKey: string; srs: SrsSta
         <textarea
           autoFocus
           rows={3}
-          placeholder="Bu kelimeyle Almanca bir cümle yaz. Göndermek için Cmd+Enter."
+          aria-label="Cümlen"
+          lang="de"
+          placeholder="Bu kelimeyle Almanca bir cümle yaz."
           value={text}
           onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => {
@@ -99,21 +106,31 @@ export function Writing(props: { settings: Settings; apiKey: string; srs: SrsSta
           }}
         />
         <div className="row">
-          <button className="primary" disabled={busy || !text.trim()} onClick={submit}>
-            {busy ? "Kontrol ediliyor…" : hasKey ? "Kontrol et" : "Gönder"}
+          <button className="primary" disabled={busy || !text.trim() || text === sent} onClick={submit}>
+            {busy ? "Kontrol ediliyor…" : hasKey ? "Kontrol et" : "Kaydet"} <kbd>⌘↵</kbd>
           </button>
           {result && !ok ? (
             <button onClick={() => { setResult(null); }}>Düzeltip tekrar dene</button>
           ) : null}
-          {(result || showHelp) ? <button onClick={next}>Sonraki kelime</button> : null}
+          <button onClick={next}>{result || showHelp ? "Sonraki kelime" : "Başka kelime"}</button>
         </div>
-        {!hasKey ? (
-          <div className="muted small">
-            Claude kontrolü kapalı: Ayarlar'dan API anahtarı girersen cümlelerin kontrol edilir. Şimdilik örnek
-            cümlelerle kendin karşılaştırabilirsin.
+        {error ? <div className="bad" role="alert">{error}</div> : null}
+        {!hasKey && !showHelp ? (
+          <p className="muted small">
+            Claude kontrolü kapalı. Ayarlar'dan API anahtarı girersen cümlelerin kontrol edilir; şimdilik cümlen
+            kaydedilir{word.ex?.length ? " ve örnek cümlelerle karşılaştırabilirsin" : ""}.
+          </p>
+        ) : null}
+        {showHelp ? (
+          <div className="result" role="status">
+            <div className="headline">Cümlen kaydedildi.</div>
+            <div className="small">
+              {word.ex?.length
+                ? "Aşağıdaki örneklerle karşılaştır: artikel, fiil çekimi ve kelime sırası aynı mı?"
+                : "Bu kelime için örnek cümle yok. Artikeli, fiil çekimini ve fiilin yerini (V2) kendin kontrol et."}
+            </div>
           </div>
         ) : null}
-        {error ? <div className="bad">{error}</div> : null}
         {result ? (
           <div className={`result ${ok ? "ok-box" : "bad-box"}`}>
             <div className="headline">{ok ? "Doğru!" : result.used_target_word ? "Küçük düzeltmeler var" : "Hedef kelimeyi kullanmadın"}</div>
@@ -130,7 +147,7 @@ export function Writing(props: { settings: Settings; apiKey: string; srs: SrsSta
             {result.tip_tr ? <div className="small muted">İpucu: {result.tip_tr}</div> : null}
           </div>
         ) : null}
-        {showHelp ? <WordDetails word={word} /> : null}
+        {showHelp ? <WordDetails word={word} showMeaning={false} /> : null}
         {history.length ? (
           <div className="history small muted">
             Bu kelimeyle önceki cümlelerin:
