@@ -1,0 +1,556 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T11:30:43.653Z",
+  "title": "Design System: Almanca Pratik",
+  "extensions": {
+    "colorMeta": {
+      "cover": {
+        "role": "primary",
+        "displayName": "Kaplık turkuazı",
+        "canonical": "#0a7f8b",
+        "dark": "#0b3a40",
+        "cssVar": "--cover",
+        "tonalRamp": [
+          "#040d0e",
+          "#002b30",
+          "#004b53",
+          "#0c6e78",
+          "#2c929e",
+          "#5eb4c0",
+          "#a4d3da",
+          "#e3f2f4"
+        ]
+      },
+      "cover-ink": {
+        "role": "primary",
+        "displayName": "Kaplık yazısı",
+        "canonical": "#ffffff",
+        "dark": "#d8f3f5",
+        "cssVar": "--cover-ink",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "cover-deep": {
+        "role": "primary",
+        "displayName": "Derin turkuaz",
+        "canonical": "#0a6f79",
+        "dark": "#5fd0da",
+        "cssVar": "--cover-deep",
+        "tonalRamp": [
+          "#050d0e",
+          "#002b30",
+          "#084b52",
+          "#086e78",
+          "#3b909b",
+          "#67b3bd",
+          "#a8d2d8",
+          "#e5f1f3"
+        ]
+      },
+      "page": {
+        "role": "neutral",
+        "displayName": "Sayfa",
+        "canonical": "#ffffff",
+        "dark": "#121c33",
+        "cssVar": "--page",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Tükenmez",
+        "canonical": "#1c2a6b",
+        "dark": "#e3e8fb",
+        "cssVar": "--ink",
+        "tonalRamp": [
+          "#080b13",
+          "#192343",
+          "#2c3c7a",
+          "#475ca2",
+          "#677ec7",
+          "#8aa2e8",
+          "#b9c8f3",
+          "#e9eefc"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Soluk tükenmez",
+        "canonical": "#4b5790",
+        "dark": "#a3aed6",
+        "cssVar": "--ink-2",
+        "tonalRamp": [
+          "#090b12",
+          "#1d233e",
+          "#343d70",
+          "#505d96",
+          "#707eba",
+          "#93a2dc",
+          "#bec8eb",
+          "#ebeef9"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Satır çizgisi",
+        "canonical": "#d9e3f2",
+        "dark": "#2a3658",
+        "cssVar": "--line",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#21252b",
+          "#3b424e",
+          "#59626f",
+          "#7a8391",
+          "#9da6b3",
+          "#c4cad2",
+          "#edeef1"
+        ]
+      },
+      "wash": {
+        "role": "neutral",
+        "displayName": "Hafif zemin",
+        "canonical": "#f1f5fb",
+        "dark": "#18233f",
+        "cssVar": "--wash",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242527",
+          "#3f4247",
+          "#5e6166",
+          "#7f8388",
+          "#a2a5aa",
+          "#c7c9cc",
+          "#eeeeef"
+        ]
+      },
+      "margin": {
+        "role": "neutral",
+        "displayName": "Kenar çizgisi",
+        "canonical": "#f2b3ae",
+        "dark": "#6b2f3a",
+        "cssVar": "--margin",
+        "tonalRamp": [
+          "#100909",
+          "#361d1b",
+          "#623230",
+          "#87504c",
+          "#ab716d",
+          "#cd9590",
+          "#e3bfbc",
+          "#f7ebea"
+        ]
+      },
+      "pen": {
+        "role": "tertiary",
+        "displayName": "Öğretmenin kalemi",
+        "canonical": "#d92d20",
+        "dark": "#ff7a6b",
+        "cssVar": "--pen",
+        "tonalRamp": [
+          "#170504",
+          "#4d0000",
+          "#800200",
+          "#b70802",
+          "#e43a2b",
+          "#fd7664",
+          "#feb4a7",
+          "#ffe9e5"
+        ]
+      },
+      "pen-wash": {
+        "role": "tertiary",
+        "displayName": "Kalem lekesi",
+        "canonical": "#fdecea",
+        "dark": "#3a1f2b",
+        "cssVar": "--pen-wash",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#2a2322",
+          "#4b3f3d",
+          "#6c5d5c",
+          "#8d7e7d",
+          "#b0a19f",
+          "#d0c7c6",
+          "#f0eeed"
+        ]
+      },
+      "now": {
+        "role": "tertiary",
+        "displayName": "Sıradaki adım amberi",
+        "canonical": "#f2a900",
+        "dark": "#f5b82e",
+        "cssVar": "--now",
+        "tonalRamp": [
+          "#110901",
+          "#342100",
+          "#583c03",
+          "#80590b",
+          "#ab770c",
+          "#d79712",
+          "#eac286",
+          "#f9eddb"
+        ]
+      },
+      "now-ink": {
+        "role": "tertiary",
+        "displayName": "Amber mürekkebi",
+        "canonical": "#3a2a00",
+        "dark": "#2a1d00",
+        "cssVar": "--now-ink",
+        "tonalRamp": [
+          "#0d0b07",
+          "#2c2411",
+          "#4f401c",
+          "#705f38",
+          "#928058",
+          "#b5a37d",
+          "#d3c8b1",
+          "#f1eee7"
+        ]
+      },
+      "stamp": {
+        "role": "tertiary",
+        "displayName": "Istampa moru",
+        "canonical": "#6a3fb0",
+        "dark": "#b693ff",
+        "cssVar": "--stamp",
+        "tonalRamp": [
+          "#0c0816",
+          "#2b174c",
+          "#4e238a",
+          "#6e43b5",
+          "#8f67db",
+          "#b08dfc",
+          "#cfbdfd",
+          "#f0ecfd"
+        ]
+      },
+      "ok": {
+        "role": "tertiary",
+        "displayName": "Doğru",
+        "canonical": "#0a6f79",
+        "dark": "#5fd0da",
+        "cssVar": "--ok",
+        "tonalRamp": [
+          "#050d0e",
+          "#002b30",
+          "#084b52",
+          "#086e78",
+          "#3b909b",
+          "#67b3bd",
+          "#a8d2d8",
+          "#e5f1f3"
+        ]
+      },
+      "der": {
+        "role": "article",
+        "displayName": "der mavisi",
+        "canonical": "#2563eb",
+        "dark": "#7aa7ff",
+        "cssVar": "--der",
+        "tonalRamp": [
+          "#040b1a",
+          "#031d5d",
+          "#0031a4",
+          "#1451d8",
+          "#3978fe",
+          "#76a3fc",
+          "#afcafd",
+          "#e7effd"
+        ]
+      },
+      "die": {
+        "role": "article",
+        "displayName": "die pembe-kırmızısı",
+        "canonical": "#c2185b",
+        "dark": "#ff6fa5",
+        "cssVar": "--die",
+        "tonalRamp": [
+          "#160509",
+          "#4a001d",
+          "#7d0036",
+          "#b30351",
+          "#dd3a71",
+          "#ff6c94",
+          "#fdb1c0",
+          "#fee8ec"
+        ]
+      },
+      "das": {
+        "role": "article",
+        "displayName": "das yeşili",
+        "canonical": "#15803d",
+        "dark": "#5fd38a",
+        "cssVar": "--das",
+        "tonalRamp": [
+          "#050e06",
+          "#022e11",
+          "#035022",
+          "#097535",
+          "#379954",
+          "#65bb7a",
+          "#a7d8b0",
+          "#e4f3e7"
+        ]
+      },
+      "focus": {
+        "role": "tertiary",
+        "displayName": "Odak",
+        "canonical": "#0a6f79",
+        "dark": "#d8f3f5",
+        "cssVar": "--focus",
+        "tonalRamp": [
+          "#050d0e",
+          "#002b30",
+          "#084b52",
+          "#086e78",
+          "#3b909b",
+          "#67b3bd",
+          "#a8d2d8",
+          "#e5f1f3"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "brand": {
+        "displayName": "Brand",
+        "purpose": "Raydaki uygulama adı."
+      },
+      "lemma": {
+        "displayName": "Lemma",
+        "purpose": "Kart yüzündeki Almanca kelime; artikel rengini taşır."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Sayfa başlığı, büyük anlam ve özet sayıları."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Plan adımı başlığı."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Paragraflar, en çok 65ch."
+      },
+      "sentence": {
+        "displayName": "Sentence",
+        "purpose": "Kırmızı kalemli cümle; yüksek satır aralığı düzeltmeye yer açar."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Kutu başlıkları (h3), soluk tükenmez."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Ayrıntı, ipucu, üst satır."
+      },
+      "tag": {
+        "displayName": "Tag",
+        "purpose": "Rozetler ve hata türü etiketleri."
+      },
+      "hand": {
+        "displayName": "Hand",
+        "purpose": "Tarih ve kırmızı kalem düzeltmesi. Caveat, uygulamaya gömülü (SIL OFL); yedek Bradley Hand."
+      },
+      "stamp": {
+        "displayName": "Stamp",
+        "purpose": "Aferin damgası."
+      }
+    },
+    "shadows": [
+      {
+        "name": "now-glow",
+        "value": "0 3px 8px color-mix(in srgb, var(--now) 35%, transparent)",
+        "purpose": "Yalnızca plandaki sıradaki adım (.step.now)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-settle",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Tüm hareketlerin eğrisi: damga inişi ve ilerleme çubuğu."
+      },
+      {
+        "name": "stamp-land",
+        "value": "420ms ease-settle; rotate(-12deg) scale(1.6)→scale(1), opacity 0→.95",
+        "purpose": "Aferin damgasının basılması; yalnızca prefers-reduced-motion: no-preference."
+      },
+      {
+        "name": "progress-width",
+        "value": "width 300ms ease-settle",
+        "purpose": "Oturum ilerleme çubuğu."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow",
+        "value": "760px",
+        "purpose": "Ray 172→132px, sayfa iç boşluğu daralır, kutular tek sütun, damga akışa girer."
+      }
+    ],
+    "openDecisions": [
+      {
+        "topic": "handwriting-font",
+        "status": "pending-user-approval",
+        "current": "Bradley Hand, Segoe Print, Comic Sans MS, cursive (kurulu macOS yığını)",
+        "proposal": "Kendi barındırılan el yazısı yazı tipi (ör. Caveat); yalnızca --hand değişir."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Ray sekmeleri",
+      "kind": "nav",
+      "refersTo": "rail-tab",
+      "description": "Turkuaz kaplık rayındaki bölüm sekmeleri; seçili sekme sayfa beyazı.",
+      "html": "<nav class=\"ds-rail\"><div class=\"ds-brand\">Almanca Pratik<small>TELC C1 yolunda</small></div><button class=\"ds-tab ds-active\" aria-current=\"page\">Bugün</button><button class=\"ds-tab\">Kartlar</button><button class=\"ds-tab\">Cümle yaz</button><button class=\"ds-tab\">Ayarlar</button></nav>",
+      "css": ".ds-rail { background: var(--cover, #0a7f8b); color: var(--cover-ink, #ffffff); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; width: 172px; padding: 22px 12px 18px; display: flex; flex-direction: column; gap: 2px; } .ds-brand { font-size: 1.05rem; font-weight: 800; letter-spacing: -.01em; margin: 0 8px 20px; } .ds-brand small { display: block; font-size: .75rem; font-weight: 500; } .ds-tab { text-align: left; background: none; border: 0; color: var(--cover-ink, #ffffff); font: 600 16px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; padding: 9px 10px; border-radius: 8px; cursor: pointer; } .ds-tab:hover { background: rgba(255,255,255,.12); } .ds-tab:focus-visible { outline: 2px solid var(--focus, #0a6f79); outline-offset: 2px; } .ds-tab:active { background: rgba(255,255,255,.2); } .ds-tab.ds-active { background: var(--page, #ffffff); color: var(--cover-deep, #0a6f79); }"
+    },
+    {
+      "name": "Varsayılan düğme",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "İkincil eylemler; tükenmezle çizilmiş sade çerçeve.",
+      "html": "<button class=\"ds-btn\">Biraz daha</button>",
+      "css": ".ds-btn { font: 600 16px/1.2 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; border: 1.5px solid var(--line, #d9e3f2); border-radius: 9px; padding: 8px 14px; background: var(--page, #ffffff); color: var(--ink, #1c2a6b); cursor: pointer; } .ds-btn:hover { border-color: var(--ink-2, #4b5790); } .ds-btn:focus-visible { outline: 2px solid var(--focus, #0a6f79); outline-offset: 2px; } .ds-btn:active { background: var(--wash, #f1f5fb); }"
+    },
+    {
+      "name": "Birincil düğme",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ana eylem ve sıradaki adımın Başla düğmesi; klavye ipucu kbd ile.",
+      "html": "<button class=\"ds-btn-primary\">Başla <kbd class=\"ds-kbd\">↵</kbd></button>",
+      "css": ".ds-btn-primary { font: 600 16px/1.2 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; border: 1.5px solid var(--line, #d9e3f2); border-radius: 9px; padding: 8px 14px; background: var(--page, #ffffff); color: var(--ink, #1c2a6b); cursor: pointer; background: var(--ink, #1c2a6b); border-color: var(--ink, #1c2a6b); color: var(--page, #ffffff); } .ds-btn-primary:hover { opacity: .92; } .ds-btn-primary:focus-visible { outline: 2px solid var(--focus, #0a6f79); outline-offset: 2px; } .ds-btn-primary:active { opacity: .85; } .ds-btn-primary:disabled { background: var(--wash, #f1f5fb); border-color: var(--line, #d9e3f2); color: var(--ink-2, #4b5790); cursor: default; } .ds-kbd { font: inherit; font-size: .78em; opacity: .75; font-weight: 500; }"
+    },
+    {
+      "name": "Bağlantı düğmesi",
+      "kind": "button",
+      "refersTo": "button-link",
+      "description": "Geri al gibi düşük öncelikli eylemler.",
+      "html": "<button class=\"ds-btn-link\">Geri al <kbd class=\"ds-kbd\">Z</kbd></button>",
+      "css": ".ds-btn-link { background: none; border: 0; padding: 0; font: 500 .85rem -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: var(--ink-2, #4b5790); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; } .ds-btn-link:hover { color: var(--ink, #1c2a6b); } .ds-btn-link:focus-visible { outline: 2px solid var(--focus, #0a6f79); outline-offset: 2px; } .ds-btn-link:active { color: var(--ink, #1c2a6b); } .ds-kbd { font: inherit; font-size: .78em; opacity: .75; }"
+    },
+    {
+      "name": "Plan adımı",
+      "kind": "custom",
+      "refersTo": "plan-step",
+      "description": "İmza bileşeni: numaralı ödev satırı; sıradaki amber, biten üstü çizili.",
+      "html": "<ol class=\"ds-plan\"><li class=\"ds-step ds-done\"><span class=\"ds-n\">1</span><span class=\"ds-t\"><b>Tekrar kartları</b><span>Bugünlük tekrar bitti</span></span><span class=\"ds-min\">bitti</span></li><li class=\"ds-step ds-now\"><span class=\"ds-n\">2</span><span class=\"ds-t\"><b>Yeni kelimeler</b><span>10 yeni kelime</span></span><span class=\"ds-min\">~8 dk</span><button class=\"ds-go\">Başla ↵</button></li><li class=\"ds-step\"><span class=\"ds-n\">3</span><span class=\"ds-t\"><b>Cümle yaz</b><span>0/5 cümle</span></span><span class=\"ds-min\">~15 dk</span><button class=\"ds-go2\">Başla</button></li></ol>",
+      "css": ".ds-plan { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: var(--ink, #1c2a6b); background: var(--page, #ffffff); } .ds-step { display: grid; grid-template-columns: 34px 1fr auto auto; align-items: center; gap: 14px; padding: 12px 16px; border: 1.5px solid var(--line, #d9e3f2); border-radius: 12px; } .ds-n { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; border: 2px solid var(--ink-2, #4b5790); color: var(--ink-2, #4b5790); font-variant-numeric: tabular-nums; } .ds-t b { display: block; font-size: 1.02rem; } .ds-t span { color: var(--ink-2, #4b5790); font-size: .85rem; } .ds-min { color: var(--ink-2, #4b5790); font-size: .9rem; } .ds-done .ds-t b { text-decoration: line-through; text-decoration-thickness: 2px; color: var(--ink-2, #4b5790); } .ds-done .ds-n { background: var(--ink, #1c2a6b); border-color: var(--ink, #1c2a6b); color: var(--page, #ffffff); } .ds-now { border-color: var(--now, #f2a900); box-shadow: 0 3px 8px color-mix(in srgb, var(--now, #f2a900) 35%, transparent); } .ds-now .ds-n { background: var(--now, #f2a900); border-color: var(--now, #f2a900); color: var(--now-ink, #3a2a00); } .ds-go, .ds-go2 { font: 600 16px/1.2 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; border: 1.5px solid var(--line, #d9e3f2); border-radius: 9px; padding: 8px 14px; background: var(--page, #ffffff); color: var(--ink, #1c2a6b); cursor: pointer; } .ds-go { background: var(--ink, #1c2a6b); border-color: var(--ink, #1c2a6b); color: var(--page, #ffffff); } .ds-go2:hover { border-color: var(--ink-2, #4b5790); } .ds-go:focus-visible, .ds-go2:focus-visible { outline: 2px solid var(--focus, #0a6f79); outline-offset: 2px; } .ds-go:active, .ds-go2:active { opacity: .85; }"
+    },
+    {
+      "name": "Kırmızı kalem",
+      "kind": "custom",
+      "refersTo": "error-tag",
+      "description": "Öğretmenin düzeltmesi: üstü çizili yanlış + el yazısıyla doğrusu, açıklama ve hata türü etiketi.",
+      "html": "<div class=\"ds-penbox\"><p class=\"ds-pen-line\" lang=\"de\">Ich habe <s>der</s><span class=\"ds-pen\">den</span> Antrag gestern abgegeben.</p><p class=\"ds-pen-note\">abgeben Akkusativ ister: den Antrag (Türkçedeki -i hali gibi).</p><div class=\"ds-err\"><span class=\"ds-tag\">hal eki</span>Akkusativ eki eksik.</div></div>",
+      "css": ".ds-penbox { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: var(--ink, #1c2a6b); background: var(--page, #ffffff); padding: 14px 16px; } .ds-pen-line { font-size: 1.05rem; line-height: 1.9; margin: 0; } .ds-pen-line s { text-decoration-color: var(--pen, #d92d20); text-decoration-thickness: 2px; color: var(--ink-2, #4b5790); } .ds-pen { font-family: 'Caveat', 'Bradley Hand', cursive; color: var(--pen, #d92d20); font-size: 1.4em; font-weight: 700; margin: 0 2px 0 6px; line-height: 1; } .ds-pen-note { font-family: 'Caveat', 'Bradley Hand', cursive; color: var(--pen, #d92d20); font-weight: 600; font-size: 1.3rem; line-height: 1.25; margin: 0 0 8px; } .ds-err { font-size: .85rem; } .ds-tag { font-size: .72rem; font-weight: 700; padding: 1px 7px; border-radius: 6px; background: var(--pen-wash, #fdecea); color: var(--pen, #d92d20); margin-right: 6px; }"
+    },
+    {
+      "name": "Aferin damgası",
+      "kind": "custom",
+      "refersTo": "stamp",
+      "description": "Gün tamamlanınca sayfa köşesine basılan mor ıstampa.",
+      "html": "<div class=\"ds-stamp\" role=\"img\" aria-label=\"Aferin, bugün\"><svg width=\"0\" height=\"0\" style=\"position:absolute\" aria-hidden=\"true\"><filter id=\"ds-stamp-ink\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.9\" numOctaves=\"2\" seed=\"7\" result=\"n\"/><feDisplacementMap in=\"SourceGraphic\" in2=\"n\" scale=\"2.5\"/></filter></svg><div>Aferin<small>bugün</small></div></div>",
+      "css": ".ds-stamp { filter: url(#ds-stamp-ink); width: 124px; height: 124px; border: 4px solid var(--stamp, #6a3fb0); border-radius: 50%; color: var(--stamp, #6a3fb0); display: grid; place-items: center; text-align: center; transform: rotate(-12deg); font-family: 'Caveat', 'Bradley Hand', cursive; font-weight: 700; font-size: 2.5rem; line-height: .85; opacity: .95; } .ds-stamp small { display: block; font-size: .85rem; } @media (prefers-reduced-motion: no-preference) { .ds-stamp { animation: ds-stamp .42s cubic-bezier(.16, 1, .3, 1) both; } @keyframes ds-stamp { from { transform: rotate(-12deg) scale(1.6); opacity: 0; } to { transform: rotate(-12deg) scale(1); opacity: .95; } } }"
+    },
+    {
+      "name": "Çalışma kartı",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Kelime kartı: ilerleme çubuğu, artikel renkli lemma, anlam.",
+      "html": "<div class=\"ds-wrap\"><div class=\"ds-progress\"><span style=\"width:40%\"></span></div><div class=\"ds-card\"><span class=\"ds-lemma\"><span class=\"ds-die\">die</span> Bescheinigung</span><div class=\"ds-meaning\">belge, onay yazısı</div></div></div>",
+      "css": ".ds-wrap { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: var(--ink, #1c2a6b); background: var(--page, #ffffff); } .ds-progress { height: 4px; border-radius: 2px; background: var(--line, #d9e3f2); overflow: hidden; margin-bottom: 12px; } .ds-progress span { display: block; height: 100%; background: var(--ink, #1c2a6b); transition: width .3s cubic-bezier(.16, 1, .3, 1); } .ds-card { border: 1.5px solid var(--line, #d9e3f2); border-radius: 14px; padding: 26px; min-height: 270px; display: flex; flex-direction: column; gap: 10px; align-items: center; justify-content: center; text-align: center; } .ds-lemma { font-size: 2.1rem; font-weight: 800; letter-spacing: -.01em; } .ds-die { color: var(--die, #c2185b); } .ds-meaning { font-size: 1.15rem; }"
+    },
+    {
+      "name": "Çizgili yazma alanı",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Defter satırlı textarea; yazı satırın tabanında.",
+      "html": "<textarea class=\"ds-ruled\" rows=\"3\" aria-label=\"Cümlen\">Ich habe den Antrag gestern abgegeben.</textarea>",
+      "css": ".ds-ruled { width: 100%; font: 400 1.05rem/32px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; padding: 0 12px; border-radius: 9px; border: 1.5px solid var(--line, #d9e3f2); color: var(--ink, #1c2a6b); background: repeating-linear-gradient(var(--page, #ffffff) 0 31px, var(--line, #d9e3f2) 31px 32px); background-attachment: local; resize: vertical; } .ds-ruled:hover { border-color: var(--ink-2, #4b5790); } .ds-ruled:focus-visible { outline: 2px solid var(--focus, #0a6f79); outline-offset: 2px; }"
+    },
+    {
+      "name": "Rozetler",
+      "kind": "chip",
+      "refersTo": "badge",
+      "description": "Küçük durum rozetleri; 'yeni' derin turkuaz çerçeveli.",
+      "html": "<span class=\"ds-badge\">doğrulanmadı</span> <span class=\"ds-badge ds-new\">yeni</span>",
+      "css": ".ds-badge { display: inline-block; padding: 0 7px; border-radius: 6px; background: var(--wash, #f1f5fb); color: var(--ink-2, #4b5790); font: 700 .72rem/1.6 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; border: 1px solid var(--line, #d9e3f2); } .ds-new { color: var(--cover-deep, #0a6f79); border-color: var(--cover-deep, #0a6f79); background: none; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Okul defteri",
+    "overview": "Uygulama bir Türk okul defteridir. Solda turkuaz naylon kaplığın sırtı (menü rayı), sağda kaplığın içinden çıkan beyaz bir sayfa; sayfanın solunda ince pembe-kırmızı kenar çizgisi. Günün planı numaralı bir ödev listesi gibi okunur, sıradaki ödev amberle işaretlenir, biten ödevin üstü çizilir. Claude'un düzeltmeleri öğretmenin kırmızı kalemidir: yanlış kısmın üstü çizilir, doğrusu el yazısıyla yanına yazılır. Gün bitince sayfanın köşesine mor \"Aferin\" ıstampası basılır.\n\nHer şey tek bir tükenmez kalemle yazılmış gibidir: metin ve tüm nötrler lacivertten türetilir, gri yoktur. Renkler defterdeki gerçek araçlara karşılık gelir ve yalnızca o aracın işini yapar; kırmızı kalem süs değildir, amber vurgu değildir, mor kutlama rengi değil yalnızca damgadır. Reddedilen varsayılan: gri kartlı, istatistik kutulu jenerik öğrenme paneli.\n\nMasada, klavyeyle, bir saatlik odaklı oturum için tasarlanmıştır; yoğun panel yok, her ekran tek bir işe bakar. Koyu temada kaplık koyu petrole, sayfa koyu mürekkep mavisine döner; aynı roller aynı araçlarla korunur.",
+    "keyCharacteristics": [
+      "Turkuaz kaplık rayı + beyaz sayfa + kırmızı kenar çizgisi kabuğu.",
+      "Lacivert tükenmez mürekkep; nötrlerin hepsi lacivert tonlu.",
+      "Kırmızı kalem yalnızca düzeltmede, üstü çizme + el yazısı olarak.",
+      "Amber yalnızca \"sıradaki adım\", mor yalnızca Aferin damgası.",
+      "der mavi, die koyu pembe-kırmızı, das yeşil: artikel renkleri bir marka taahhüdüdür.",
+      "Düz yüzeyler, ince lacivert tonlu çerçeveler; gölge yalnızca sıradaki adımda."
+    ],
+    "rules": [
+      {
+        "name": "The One Tool, One Job Rule",
+        "body": "Her vurgu rengi defterdeki tek bir araçtır ve yalnızca o aracın işini yapar: kırmızı kalem = düzeltme, amber = sıradaki adım, mor = Aferin, turkuaz = kaplık ve ilerleme. Bir rengi başka bir iş için kullanıyorsan yanlış araçtasın.",
+        "section": "colors"
+      },
+      {
+        "name": "The No Grey Rule",
+        "body": "Nötrler tükenmez lacivertten türetilir (#4b5790, #d9e3f2, #f1f5fb). Saf gri (#888, #f5f5f7 gibi) bu defterde yoktur.",
+        "section": "colors"
+      },
+      {
+        "name": "The die Is Not the Pen Rule",
+        "body": "die artikeli (#c2185b) pembeye kaydırılmıştır ki öğretmenin kırmızısından (#d92d20) ayrışsın. İkisini birbirine yaklaştırma.",
+        "section": "colors"
+      },
+      {
+        "name": "The Hand Belongs to the Teacher Rule",
+        "body": "El yazısı yalnızca tarih, kırmızı kalem ve damgadadır. Düğme, başlık ya da veri el yazısıyla yazılmaz.",
+        "section": "typography"
+      },
+      {
+        "name": "The Only the Next Step Lifts Rule",
+        "body": "Sayfada yükselen tek şey sıradaki adımdır. Kartlar, kutular ve düğmeler gölgesizdir.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** tüm metni ve nötrleri tükenmez lacivertten al (#1c2a6b, #4b5790, #d9e3f2, #f1f5fb); koyu temada karşılıklarını kullan.",
+      "**Do** düzeltmeyi her zaman kırmızı kalemle göster: üstü çizili yanlış (2px #d92d20) + yanında el yazısıyla doğrusu.",
+      "**Do** amberi (#f2a900) yalnızca plandaki sıradaki adıma, moru (#6a3fb0) yalnızca Aferin damgasına ver.",
+      "**Do** artikel rengini (der #2563eb, die #c2185b, das #15803d) her zaman artikel metniyle birlikte göster.",
+      "**Do** her ana eylemin tuşunu düğmenin içinde `<kbd>` ile göster (\"Başla ↵\", \"Geri al Z\").",
+      "**Do** kart eylem alanını en az 60px tut ki çevirme ile puanlama arasında düzen zıplamasın.",
+      "**Do** odak halkasını 2px, 2px offset, odak rengiyle (#0a6f79; koyu #d8f3f5) göster."
+    ],
+    "donts": [
+      "**Don't** gri kartlı, istatistik kutulu jenerik öğrenme paneline dönme; sayfa bir defter yaprağıdır.",
+      "**Don't** saf gri kullanma (#f5f5f7, #888 gibi); nötrler lacivert tonludur.",
+      "**Don't** kırmızı kalemi (#d92d20) süs, başlık ya da vurgu için kullanma; die pembesini (#c2185b) kalem kırmızısına yaklaştırma.",
+      "**Don't** el yazısını düğmelerde, başlıklarda ya da sayılarda kullanma.",
+      "**Don't** kartlara, kutulara ya da düğmelere gölge ekleme; tek gölge sıradaki adımın amber ışığıdır.",
+      "**Don't** kenar çizgisi rengini (#f2b3ae) sayfa kenarı dışında kullanma."
+    ]
+  },
+  "openDecisions": []
+}

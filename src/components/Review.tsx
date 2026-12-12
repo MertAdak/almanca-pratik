@@ -6,7 +6,18 @@ import {
 } from "../lib/srs";
 import type { Settings } from "../lib/storage";
 import { judgeAnswer } from "../lib/answer";
+import { isNewWord } from "../lib/plan";
 import { Lemma, WordDetails } from "./WordDetails";
+import { Stamp } from "./Pen";
+
+/** all: bugünkü tüm kartlar; due: tekrar ve ters kartlar; new: yeni kelimeler. */
+export type ReviewMode = "all" | "due" | "new";
+const MODE_FILTER: Record<ReviewMode, (q: QueueItem) => boolean> = {
+  all: () => true,
+  due: (q) => !isNewWord(q),
+  new: isNewWord,
+};
+const MODE_TITLE: Record<ReviewMode, string> = { all: "Kartlar", due: "Tekrar kartları", new: "Yeni kelimeler" };
 
 const BUTTONS: { r: Grade; label: string; key: string }[] = [
   { r: Rating.Again, label: "Tekrar", key: "1" },
@@ -29,12 +40,14 @@ export function Review(props: {
   settings: Settings;
   srs: SrsState;
   setSrs: (s: SrsState) => void;
+  mode: ReviewMode;
   onDone: () => void;
   onWrite: () => void;
 }) {
   const { settings, srs, setSrs } = props;
   // Kuyruk oturum başında bir kez kurulur; "Tekrar" alan kart sona eklenir.
-  const [queue, setQueue] = useState<QueueItem[]>(() => buildQueue(srs, settings.levels, settings.newPerDay));
+  const [queue, setQueue] = useState<QueueItem[]>(() =>
+    buildQueue(srs, settings.levels, settings.newPerDay).filter(MODE_FILTER[props.mode]));
   const [flipped, setFlipped] = useState(false);
   const [typed, setTyped] = useState("");
   const [done, setDone] = useState(0);
@@ -69,7 +82,7 @@ export function Review(props: {
   function moreNew() {
     const n = extra + EXTRA_NEW;
     setExtra(n);
-    const base = buildQueue(srs, settings.levels, settings.newPerDay);
+    const base = buildQueue(srs, settings.levels, settings.newPerDay).filter(MODE_FILTER[props.mode]);
     const has = new Set(base.map((q) => `${q.word.id}|${q.dir}`));
     const fresh = buildQueue(srs, settings.levels, settings.newPerDay + n)
       .filter((q) => q.isNew && q.dir === "de-tr" && !has.has(`${q.word.id}|${q.dir}`));
@@ -109,35 +122,41 @@ export function Review(props: {
   if (!item) {
     const next = nextDue(srs, settings.levels);
     return (
-      <div className="panel center">
-        <h2>Bugünlük bitti</h2>
-        <div className="recap">
-          <div><b>{done}</b><span className="small muted">bu oturumda</span></div>
-          <div><b>{srs.reviewsByDay[dayKey(new Date())] ?? 0}</b><span className="small muted">bugün toplam</span></div>
-          <div><b>{streak(srs)}</b><span className="small muted">gün seri</span></div>
+      <>
+        <header className="page-head"><h2>{done ? `${MODE_TITLE[props.mode]} bitti` : "Burada kart kalmadı"}</h2></header>
+        <div className="finish" style={{ marginTop: 20 }}>
+          {done ? <Stamp note={`${done} kart`} land /> : null}
+          <div>
+            <div className="recap">
+              <div><b>{done}</b><span className="small muted">bu oturumda</span></div>
+              <div><b>{srs.reviewsByDay[dayKey(new Date())] ?? 0}</b><span className="small muted">bugün toplam</span></div>
+              <div><b>{streak(srs)}</b><span className="small muted">gün seri</span></div>
+            </div>
+            <p className="small muted">
+              {next ? `Sıradaki kart ${formatSpan(next - Date.now())} sonra gelecek.` : "Vadesi gelecek kart yok."}
+            </p>
+            <div className="row start">
+              <button className="primary" onClick={props.onDone}>Bugün'e dön</button>
+              {props.mode !== "due" ? <button onClick={moreNew}>{EXTRA_NEW} yeni kelime daha</button> : null}
+              <button onClick={props.onWrite}>Cümle yaz</button>
+              {undoButton}
+            </div>
+          </div>
         </div>
-        <p className="small muted" style={{ margin: "8px auto" }}>
-          {next ? `Sıradaki kart ${formatSpan(next - Date.now())} sonra gelecek.` : "Vadesi gelecek kart yok."}
-        </p>
-        <div className="row">
-          <button className="primary" onClick={moreNew}>{EXTRA_NEW} yeni kelime daha</button>
-          <button onClick={props.onWrite}>Cümle yaz</button>
-          <button onClick={props.onDone}>Ana sayfa</button>
-        </div>
-        {undoButton ? <div className="row">{undoButton}</div> : null}
-      </div>
+      </>
     );
   }
 
   const w = item.word;
   const verdict = typed.trim() ? judgeAnswer(typed, w) : null;
   return (
-    <div className="panel">
+    <>
       <div className="progress" role="progressbar" aria-label="Oturum ilerlemesi"
         aria-valuemin={0} aria-valuemax={total} aria-valuenow={done}>
         <span style={{ width: `${total ? (100 * done) / total : 0}%` }} />
       </div>
-      <div className="topline muted small">
+      <div className="topline">
+        <b>{MODE_TITLE[props.mode]}</b>
         <span>{w.lv}</span>
         <span>{item.dir === "de-tr" ? "Almanca → Türkçe" : "Türkçe → Almanca"}</span>
         {item.isNew ? <span className="badge new">yeni</span> : null}
@@ -169,7 +188,13 @@ export function Review(props: {
               {item.dir === "tr-de" ? (
                 <div>
                   <Lemma word={w} />
-                  {verdict ? <div className={`verdict ${verdict.ok ? "ok" : "bad"}`}>{verdict.msg}</div> : null}
+                  {verdict ? (
+                    verdict.ok ? <div className="verdict ok">Doğru</div> : (
+                      <div className="pen-line">
+                        <s lang="de">{typed.trim()}</s> <span className="pen-note">{verdict.msg.startsWith("Senin") ? "yanlış" : verdict.msg}</span>
+                      </div>
+                    )
+                  ) : null}
                 </div>
               ) : null}
               <WordDetails word={w} showMeaning={item.dir === "de-tr"} />
@@ -198,6 +223,6 @@ export function Review(props: {
           Ne kadar kolay hatırladığını seç. Altındaki süre, kartın bir sonraki gelişi.
         </p>
       ) : null}
-    </div>
+    </>
   );
 }

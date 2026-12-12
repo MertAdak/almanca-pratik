@@ -60,8 +60,8 @@ export function SettingsView(props: {
   }
 
   return (
-    <div className="panel">
-      <h2>Ayarlar</h2>
+    <>
+      <header className="page-head"><h2>Ayarlar</h2></header>
       <label className="field">
         Günlük yeni kelime sayısı
         <input type="number" min={0} max={100} value={settings.newPerDay}
@@ -109,6 +109,6 @@ export function SettingsView(props: {
           </div>
         </div>
       ) : null}
-    </div>
+    </>
   );
 }

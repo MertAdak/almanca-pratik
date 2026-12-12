@@ -1,23 +1,57 @@
+import { useEffect, useMemo } from "react";
 import { LEVELS } from "../data/vocab";
-import { buildQueue, levelProgress, streak, dayKey, type SrsState } from "../lib/srs";
+import { buildQueue, dayKey, levelProgress, streak, type SrsState } from "../lib/srs";
 import type { Settings } from "../lib/storage";
 import { topErrors, type Submission } from "../lib/store";
-import { useMemo } from "react";
+import { dayPlan, type StepId } from "../lib/plan";
+import type { Tab } from "../App";
+import type { ReviewMode } from "./Review";
+import { PenLine, Stamp } from "./Pen";
+
+const STEP_TARGET: Record<StepId, [Tab, ReviewMode]> = {
+  due: ["review", "due"],
+  new: ["review", "new"],
+  write: ["write", "all"],
+};
+
+function today() {
+  return new Intl.DateTimeFormat("tr-TR", { weekday: "long", day: "numeric", month: "long" }).format(new Date());
+}
 
 export function Home(props: {
   settings: Settings;
   setSettings: (s: Settings) => void;
   srs: SrsState;
   subs: Submission[];
-  go: (tab: "review" | "write") => void;
+  go: (tab: Tab, mode?: ReviewMode) => void;
 }) {
-  const { settings, srs } = props;
+  const { settings, srs, subs } = props;
   const queue = useMemo(() => buildQueue(srs, settings.levels, settings.newPerDay), [srs, settings]);
-  const nNew = queue.filter((q) => q.isNew).length;
-  const nDue = queue.length - nNew;
+  const steps = useMemo(() => dayPlan(queue, subs.map((s) => s.at), settings.newPerDay, new Date(), srs.reviewsByDay[dayKey(new Date())] ?? 0),
+    [queue, subs, settings.newPerDay, srs]);
+  const nowIdx = steps.findIndex((s) => !s.done);
+  const allDone = nowIdx < 0;
+  const left = steps.reduce((a, s) => a + s.minutes, 0);
   const progress = useMemo(() => levelProgress(srs), [srs]);
-  const errs = topErrors(props.subs);
-  const today = srs.reviewsByDay[dayKey(new Date())] ?? 0;
+  const lastFix = useMemo(() => [...subs].reverse().find((s) => s.result?.errors.length), [subs]);
+  const errs = topErrors(subs);
+
+  function start(i: number) {
+    const [tab, mode] = STEP_TARGET[steps[i].id];
+    props.go(tab, mode);
+  }
+
+  // Enter: sıradaki adıma başla (odak bir düğmede ya da alanda değilse).
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      const el = e.target as HTMLElement;
+      if (e.key !== "Enter" || nowIdx < 0 || /^(INPUT|TEXTAREA|SELECT|BUTTON|A)$/.test(el?.tagName)) return;
+      e.preventDefault();
+      start(nowIdx);
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
 
   function toggleLevel(lv: (typeof LEVELS)[number]) {
     const has = settings.levels.includes(lv);
@@ -26,53 +60,80 @@ export function Home(props: {
   }
 
   return (
-    <div className="panel">
-      <h2>Bugün</h2>
-      <div className="stats">
-        <div><b>{nDue}</b><span>tekrar</span></div>
-        <div><b>{nNew}</b><span>yeni kart</span></div>
-        <div><b>{today}</b><span>bugünkü cevap</span></div>
-        <div><b>{streak(srs)}</b><span>gün seri</span></div>
-      </div>
+    <>
+      <header className="page-head">
+        <h2>Bugünün planı</h2>
+        <span className="date">{today()}</span>
+        <span className="streak"><b>{streak(srs)}</b> gün seri</span>
+      </header>
+      <p className="meta">
+        {allDone ? "Bugünkü ödevlerin bitti." : `Kalan: yaklaşık ${left} dk · sıradaki: ${steps[nowIdx].title.toLowerCase()}`}
+      </p>
 
-      <div className="row">
-        {queue.length ? (
-          <button className="primary" onClick={() => props.go("review")}>
-            Kartlara başla ({queue.length})
-          </button>
-        ) : (
-          <span className="muted">Bugünlük kart kalmadı.</span>
-        )}
-        <button onClick={() => props.go("write")}>Cümle yaz</button>
-      </div>
-
-      <h3>Çalışacağın seviyeler</h3>
-      <div className="levels">
-        {LEVELS.map((lv) => {
-          const p = progress[lv] ?? { total: 0, learned: 0 };
-          const pct = p.total ? (100 * p.learned) / p.total : 0;
-          const on = settings.levels.includes(lv);
-          const onlyOne = on && settings.levels.length === 1;
+      <ol className="plan">
+        {steps.map((s, i) => {
+          const state = s.skipped ? "skip" : s.done ? "done" : i === nowIdx ? "now" : "";
           return (
-            <label key={lv} className={`level ${on ? "on" : ""}`} title={onlyOne ? "En az bir seviye seçili olmalı" : undefined}>
-              <input type="checkbox" aria-label={lv} checked={on} disabled={onlyOne} onChange={() => toggleLevel(lv)} />
-              <span className="lv">{lv}</span>
-              {/* Az ilerleme de görünsün diye en az 4px. */}
-              <span className="bar"><span style={{ width: p.learned ? `max(4px, ${pct}%)` : 0 }} /></span>
-              <span className="small muted">{p.learned}/{p.total}</span>
-            </label>
+            <li key={s.id} className={`step ${state}`}>
+              <span className="n" aria-hidden>{i + 1}</span>
+              <span className="t">
+                <b>{s.title}</b>
+                <span>{s.detail}</span>
+              </span>
+              <span className="min">{s.skipped ? "" : s.done ? "bitti" : `~${s.minutes} dk`}</span>
+              {s.done ? (
+                s.id === "write" ? <button onClick={() => start(i)}>Biraz daha</button> : <span />
+              ) : i === nowIdx ? (
+                <button className="go" onClick={() => start(i)}>Başla <kbd>↵</kbd></button>
+              ) : (
+                <button onClick={() => start(i)}>Başla</button>
+              )}
+            </li>
           );
         })}
+      </ol>
+
+      <div className="boxes">
+        <section className="box" aria-labelledby="fix-h">
+          <h3 id="fix-h">Son düzeltme</h3>
+          {lastFix?.result ? (
+            <>
+              <PenLine sentence={lastFix.sentence} fixes={lastFix.result.errors} />
+              <p className="pen-note" style={{ margin: 0 }}>{lastFix.result.errors[0].explanation_tr}</p>
+            </>
+          ) : (
+            <p className="small muted" style={{ margin: 0 }}>Claude'un düzelttiği cümleler burada, kırmızı kalemle görünür.</p>
+          )}
+          {errs.length ? (
+            <p className="small muted" style={{ margin: "8px 0 0" }}>
+              En sık: {errs.slice(0, 3).map(([t, n]) => `${t.replace(/_/g, " ")} (${n})`).join(", ")}
+            </p>
+          ) : null}
+        </section>
+
+        <section className="box" aria-labelledby="lv-h">
+          <h3 id="lv-h">Çalıştığın seviyeler</h3>
+          <div className="levels">
+            {LEVELS.map((lv) => {
+              const p = progress[lv] ?? { total: 0, learned: 0 };
+              const pct = p.total ? (100 * p.learned) / p.total : 0;
+              const on = settings.levels.includes(lv);
+              const onlyOne = on && settings.levels.length === 1;
+              return (
+                <label key={lv} className="level" title={onlyOne ? "En az bir seviye seçili olmalı" : undefined}>
+                  <input type="checkbox" aria-label={lv} checked={on} disabled={onlyOne} onChange={() => toggleLevel(lv)} />
+                  <span className="lv">{lv}</span>
+                  {/* Az ilerleme de görünsün diye en az 4px. */}
+                  <span className="bar"><span style={{ width: p.learned ? `max(4px, ${pct}%)` : 0 }} /></span>
+                  <span className="count">{p.learned}/{p.total}</span>
+                </label>
+              );
+            })}
+          </div>
+        </section>
       </div>
 
-      {errs.length ? (
-        <>
-          <h3>Son cümlelerdeki en sık hataların</h3>
-          <ul className="small">
-            {errs.slice(0, 3).map(([t, n]) => <li key={t}>{t.replace(/_/g, " ")}: {n}</li>)}
-          </ul>
-        </>
-      ) : null}
-    </div>
+      {allDone ? <Stamp note="bugün" corner land /> : null}
+    </>
   );
 }

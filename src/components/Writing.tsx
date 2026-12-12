@@ -5,6 +5,9 @@ import { cardKey, type SrsState } from "../lib/srs";
 import type { Settings } from "../lib/storage";
 import type { Submission } from "../lib/store";
 import { Lemma, WordDetails } from "./WordDetails";
+import { PenLine } from "./Pen";
+import { SENTENCE_GOAL } from "../lib/plan";
+import { dayKey } from "../lib/srs";
 
 const CONTEXTS = [
   undefined,
@@ -83,11 +86,15 @@ export function Writing(props: { settings: Settings; apiKey: string; srs: SrsSta
   }
 
   const ok = result && result.correct && result.errors.length === 0;
+  const todayKey = dayKey(new Date());
+  const writtenToday = props.subs.filter((s) => dayKey(new Date(s.at)) === todayKey).length;
   return (
-    <div className="panel">
-      <div className="topline muted small">
+    <>
+      <div className="topline">
+        <b>Cümle yaz</b>
         <span>{word.lv}</span>
-        <span>Cümle yazma</span>
+        <span className="spacer" />
+        <span aria-live="polite">Bugün {writtenToday}/{SENTENCE_GOAL} cümle</span>
       </div>
       <div className="card">
         <Lemma word={word} />
@@ -133,14 +140,16 @@ export function Writing(props: { settings: Settings; apiKey: string; srs: SrsSta
         ) : null}
         {result ? (
           <div className={`result ${ok ? "ok-box" : "bad-box"}`}>
-            <div className="headline">{ok ? "Doğru!" : result.used_target_word ? "Küçük düzeltmeler var" : "Hedef kelimeyi kullanmadın"}</div>
-            {!ok ? <div className="corrected">{result.corrected}</div> : null}
-            {result.errors.map((e, i) => (
-              <div key={i} className="err">
-                <span className="tag">{e.type.replace(/_/g, " ")}</span> <s>{e.wrong}</s> → <b>{e.fix}</b>
-                <div className="small">{e.explanation_tr}</div>
-              </div>
-            ))}
+            <div className="headline">{ok ? "Doğru!" : result.used_target_word ? "Öğretmenin düzeltmeleri" : "Hedef kelimeyi kullanmadın"}</div>
+            {!ok ? <PenLine sentence={sent ?? text} fixes={result.errors} /> : null}
+            {!ok && result.errors.length === 0 ? <p className="pen-line" lang="de">{result.corrected}</p> : null}
+            <div className="err-list">
+              {result.errors.map((e, i) => (
+                <div key={i} className="err small">
+                  <span className="tag">{e.type.replace(/_/g, " ")}</span>{e.explanation_tr}
+                </div>
+              ))}
+            </div>
             {result.natural_alternative && result.natural_alternative !== result.corrected ? (
               <div className="small">Daha doğal: <i>{result.natural_alternative}</i></div>
             ) : null}
@@ -155,7 +164,7 @@ export function Writing(props: { settings: Settings; apiKey: string; srs: SrsSta
           </div>
         ) : null}
       </div>
-    </div>
+    </>
   );
 }
 
