@@ -43,13 +43,16 @@ export function Writing(props: { settings: Settings; apiKey: string; srs: SrsSta
   // Claude Pro yolunda anahtar gerekmez; kurulum/giriş sorunları kontrol anında açıklanır.
   const hasKey = settings.checker === "claude-code" || props.apiKey.trim().length > 0;
 
+  // "Önceki cümleler": bu kelime ekrana gelmeden önce yazılanlar; şimdiki denemeler listede görünmez.
+  const [shownAt, setShownAt] = useState(() => Date.now());
   const history = useMemo(
-    () => props.subs.filter((s) => s.wordId === word.id).slice(-3).reverse(),
-    [props.subs, word.id],
+    () => props.subs.filter((s) => s.wordId === word.id && s.at < shownAt).slice(-3).reverse(),
+    [props.subs, word.id, shownAt],
   );
 
   function next() {
     setWord(pickWord(srs, settings.levels, word.id));
+    setShownAt(Date.now());
     setContext(pickContext());
     setText("");
     setResult(null);
