@@ -19,12 +19,12 @@ describe("dayPlan", () => {
   it("biten adımları işaretler; yalnızca bugünkü cümleleri sayar", () => {
     const today = Array.from({ length: SENTENCE_GOAL }, () => now.getTime());
     const yesterday = now.getTime() - 86400000;
-    const steps = dayPlan([], [...today, yesterday], 10, now);
+    const steps = dayPlan([], [...today, yesterday], 10, now, 0, 1);
     expect(steps.every((s) => s.done)).toBe(true);
     expect(steps[2].detail).toBe(`${SENTENCE_GOAL}/${SENTENCE_GOAL} cümle`);
   });
 
   it("günlük yeni kelime 0 ise yeni kelime adımı yok", () => {
-    expect(dayPlan([], [], 0, now).map((s) => s.id)).toEqual(["due", "write"]);
+    expect(dayPlan([], [], 0, now).map((s) => s.id)).toEqual(["due", "write", "game"]);
   });
 });

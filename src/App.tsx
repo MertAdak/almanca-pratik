@@ -4,13 +4,15 @@ import { Home } from "./components/Home";
 import { Review, type ReviewMode } from "./components/Review";
 import { Writing } from "./components/Writing";
 import { SettingsView } from "./components/SettingsView";
+import { Games } from "./games/Games";
 import { useAppState } from "./lib/store";
 
-export type Tab = "home" | "review" | "write" | "settings";
+export type Tab = "home" | "review" | "write" | "games" | "settings";
 const TABS: [Tab, string][] = [
   ["home", "Bugün"],
   ["review", "Kartlar"],
   ["write", "Cümle yaz"],
+  ["games", "Oyunlar"],
   ["settings", "Ayarlar"],
 ];
 
@@ -40,6 +42,7 @@ export default function App() {
             onDone={() => go("home")} onWrite={() => go("write")} />
         )}
         {tab === "write" && <Writing settings={app.settings} apiKey={app.apiKey} srs={app.srs} subs={app.subs} addSubmission={app.addSubmission} />}
+        {tab === "games" && <Games settings={app.settings} srs={app.srs} setSrs={app.setSrs} />}
         {tab === "settings" && (
           <SettingsView settings={app.settings} setSettings={app.setSettings}
             apiKey={app.apiKey} setApiKey={app.setApiKey} apiKeyError={app.apiKeyError} />

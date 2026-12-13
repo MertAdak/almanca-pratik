@@ -68,7 +68,7 @@ export function dropLegacyApiKey(kv: KV): void {
   save(kv, "settings", loadSettings(kv));
 }
 
-const BACKUP_KEYS = ["settings", "srs", "submissions"];
+const BACKUP_KEYS = ["settings", "srs", "submissions", "games"];
 
 /** Tüm ilerlemeyi tek JSON olarak dışa aktarır (yedek için). API anahtarı yedeğe yazılmaz. */
 export function exportAll(kv: KV): string {

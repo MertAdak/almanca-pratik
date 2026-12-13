@@ -5,8 +5,9 @@ export const SENTENCE_GOAL = 5;
 
 // Kaba süre tahminleri (dakika): bir tekrar kartı, bir yeni kelime, bir cümle.
 const MIN_PER = { due: 0.4, new: 0.8, write: 2.5 };
+const GAME_MIN = 5;
 
-export type StepId = "due" | "new" | "write";
+export type StepId = "due" | "new" | "write" | "game";
 export interface PlanStep {
   id: StepId;
   title: string;
@@ -28,6 +29,7 @@ export function dayPlan(
   newPerDay: number,
   now: Date = new Date(),
   reviewedToday = 0,
+  gamesToday = 0,
 ): PlanStep[] {
   const due = queue.filter((q) => !isNewWord(q));
   const reverse = due.filter((q) => q.isNew).length;
@@ -67,6 +69,14 @@ export function dayPlan(
     remaining: toWrite,
     done: toWrite === 0,
     minutes: Math.ceil(toWrite * MIN_PER.write),
+  });
+  steps.push({
+    id: "game",
+    title: "Bir oyun turu",
+    detail: gamesToday ? `${gamesToday} tur oynandı` : "Eşleştirme ya da artikel yağmuru",
+    remaining: gamesToday ? 0 : 1,
+    done: gamesToday > 0,
+    minutes: gamesToday ? 0 : GAME_MIN,
   });
   return steps;
 }

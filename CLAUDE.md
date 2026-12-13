@@ -35,6 +35,10 @@ src/
   lib/storage.ts          ayarlar, KV soyutlaması, yedekleme
   lib/secret.ts           API anahtarı: uygulamada Anahtar Zinciri, tarayıcıda localStorage
   lib/store.ts            React state hook'u, gönderim geçmişi
+  lib/plan.ts             günün planı (ödev adımları)
+  lib/pen.ts, answer.ts   kırmızı kalem parçaları, yazılı cevap kontrolü
+  lib/claudeCode.ts       Claude Pro yolu: Claude Code (claude -p) ile kontrol
+  games/                  Oyunlar sekmesi: pick.ts (kelime seçimi, skorlar), Match, ArticleRain
 scripts/prepare_vocab.py  ham veri setini kompakt JSON'a çevirir
 src-tauri/                Tauri yapılandırması (tauri.conf.json, CSP), src/lib.rs (anahtar komutları)
 ```

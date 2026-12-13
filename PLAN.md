@@ -31,16 +31,17 @@ Ortak kural: her oyun 2–5 dakikalık bir tur, seçili seviyelerden kelime çek
 
 ### 2a. Altyapı
 
-- [ ] Yeni sekme "Oyunlar": oyun seçim ekranı, her oyunun en iyi skoru
-- [ ] `src/games/` klasörü; ortak `useGameRound` hook'u (kelime seçimi, süre, skor, bitiş ekranı)
-- [ ] Kelime seçimi önceliği: bugün/son günlerde çalışılan ve zorlanılan kelimeler, sonra seçili seviyeden rastgele
-- [ ] Yanlışları SRS'e geri bildiren `markWeak(wordId)` fonksiyonu (`src/lib/srs.ts`) + testi
+- [x] Yeni sekme "Oyunlar": oyun seçim ekranı, her oyunun en iyi skoru
+- [x] `src/games/` klasörü (ortak hook yerine `pick.ts`: kelime seçimi, skor kaydı; her oyun kendi süresini tutuyor)
+- [x] Kelime seçimi önceliği: çok unutulan ve düşük kararlılıklı çalışılmış kelimeler, sonra seçili seviyeden rastgele
+- [x] Yanlışları SRS'e geri bildiren `markWeak(wordId)` fonksiyonu (`src/lib/srs.ts`) + testi (vadeyi şimdiye çeker, puanlamaz)
 - [ ] Günlük XP: kart, cümle ve oyunlardan puan; ana sayfada gösterim
+- [x] Günün planına "Bir oyun turu" adımı
 
 ### 2b. Oyunlar (öncelik sırasıyla)
 
-- [ ] **Eşleştirme:** 6 Almanca + 6 Türkçe kutu, süreye karşı eşleştir. Yanlış eşleşme kısa kırmızı yanıp sönme.
-- [ ] **Artikel yağmuru:** İsimler yukarıdan düşer, ←/↓/→ tuşları der/die/das. Hız giderek artar, 3 can. Sadece `a` alanı olan isimler.
+- [x] **Eşleştirme:** 6 Almanca + 6 Türkçe kutu, süreye karşı eşleştir. Yanlış eşleşme kısa kırmızı yanıp sönme.
+- [x] **Artikel yağmuru:** İsimler yukarıdan düşer, ←/↓/→ tuşları der/die/das. Hız giderek artar, 3 can. Sadece `a` alanı olan isimler.
 - [ ] **Boşluk doldurma:** Örnek cümlede hedef kelime boş, 4 şıktan seç (çeldiriciler aynı seviye ve aynı türden). Sadece `ex` olan kelimeler (A1–B1).
 - [ ] **Cümle dizme:** Örnek cümlenin kelimeleri karışık, tıklayarak doğru sıraya diz. V2 ve yan cümlede fiil sonda pratiği.
 - [ ] Sonra (isteğe bağlı): harf karıştırma, dinle-yaz (Web Speech API `speechSynthesis` ile `de-DE` sesi), hayatta kalma modu.

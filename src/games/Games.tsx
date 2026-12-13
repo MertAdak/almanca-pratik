@@ -1,0 +1,46 @@
+import { useState } from "react";
+import type { SrsState } from "../lib/srs";
+import type { Settings } from "../lib/storage";
+import { ArticleRain } from "./ArticleRain";
+import { Match } from "./Match";
+import { loadGameStats, type GameId } from "./pick";
+
+const GAMES: { id: GameId; title: string; detail: string; best: (n: number) => string }[] = [
+  {
+    id: "match",
+    title: "Eşleştirme",
+    detail: "6 Almanca kelimeyi Türkçe anlamlarıyla eşleştir, süreye karşı.",
+    best: (n) => `En iyi: ${Math.floor(n / 60)}:${String(n % 60).padStart(2, "0")}`,
+  },
+  {
+    id: "rain",
+    title: "Artikel yağmuru",
+    detail: "İsimler düşer, yere değmeden der / die / das seç. ← ↓ → tuşları. Hız giderek artar, 3 can.",
+    best: (n) => `En iyi: ${n} doğru`,
+  },
+];
+
+export function Games(props: { settings: Settings; srs: SrsState; setSrs: (s: SrsState) => void }) {
+  const [game, setGame] = useState<GameId | null>(null);
+  const back = () => setGame(null);
+  if (game === "match") return <Match {...props} onBack={back} />;
+  if (game === "rain") return <ArticleRain {...props} onBack={back} />;
+
+  const stats = loadGameStats();
+  return (
+    <>
+      <header className="page-head"><h2>Oyunlar</h2></header>
+      <p className="meta">Her tur 2–5 dakika. Yanlış yaptığın kelimeler tekrar kartlarında öne alınır.</p>
+      <ol className="plan">
+        {GAMES.map((g, i) => (
+          <li key={g.id} className="step">
+            <span className="n" aria-hidden>{i + 1}</span>
+            <span className="t"><b>{g.title}</b><span>{g.detail}</span></span>
+            <span className="min">{stats.best[g.id] != null ? g.best(stats.best[g.id]!) : ""}</span>
+            <button className="go" onClick={() => setGame(g.id)}>Oyna</button>
+          </li>
+        ))}
+      </ol>
+    </>
+  );
+}

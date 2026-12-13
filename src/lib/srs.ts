@@ -202,3 +202,14 @@ export function streak(state: SrsState, now = new Date()): number {
 
 export const loadSrs = (kv: KV) => load<SrsState>(kv, "srs", EMPTY_STATE);
 export const saveSrs = (kv: KV, s: SrsState) => save(kv, "srs", s);
+
+/**
+ * Oyunda yanlış yapılan kelimeyi tekrara öne alır: DE→TR kartının vadesini şimdiye çeker.
+ * Puanlamaz (FSRS geçmişi bozulmaz); hiç çalışılmamış ya da zaten vadesi gelmiş kartta bir şey yapmaz.
+ */
+export function markWeak(state: SrsState, wordId: string, now: Date = new Date()): SrsState {
+  const key = cardKey(wordId, "de-tr");
+  const c = state.cards[key];
+  if (!c || c.due <= now.getTime()) return state;
+  return { ...state, cards: { ...state.cards, [key]: { ...c, due: now.getTime() } } };
+}

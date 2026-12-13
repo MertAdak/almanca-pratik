@@ -8,11 +8,13 @@ import { dayPlan, type StepId } from "../lib/plan";
 import type { Tab } from "../App";
 import type { ReviewMode } from "./Review";
 import { PenLine, Stamp } from "./Pen";
+import { loadGameStats } from "../games/pick";
 
 const STEP_TARGET: Record<StepId, [Tab, ReviewMode]> = {
   due: ["review", "due"],
   new: ["review", "new"],
   write: ["write", "all"],
+  game: ["games", "all"],
 };
 
 function today() {
@@ -28,7 +30,8 @@ export function Home(props: {
 }) {
   const { settings, srs, subs } = props;
   const queue = useMemo(() => buildQueue(srs, settings.levels, settings.newPerDay), [srs, settings]);
-  const steps = useMemo(() => dayPlan(queue, subs.map((s) => s.at), settings.newPerDay, new Date(), srs.reviewsByDay[dayKey(new Date())] ?? 0),
+  const steps = useMemo(() => dayPlan(queue, subs.map((s) => s.at), settings.newPerDay, new Date(), srs.reviewsByDay[dayKey(new Date())] ?? 0,
+      loadGameStats().playedDays[dayKey(new Date())] ?? 0),
     [queue, subs, settings.newPerDay, srs]);
   const nowIdx = steps.findIndex((s) => !s.done);
   // Daha önce "bitti" görülmemiş adımlar bu açılışta kalemle çizilir; görülenler hatırlanır.
@@ -93,7 +96,7 @@ export function Home(props: {
               </span>
               <span className="min">{s.skipped ? "" : s.done ? "bitti" : `~${s.minutes} dk`}</span>
               {s.done ? (
-                s.id === "write" ? <button onClick={() => start(i)}>Biraz daha</button> : <span />
+                s.id === "write" || s.id === "game" ? <button onClick={() => start(i)}>Biraz daha</button> : <span />
               ) : i === nowIdx ? (
                 <button className="go" onClick={() => start(i)}>Başla <kbd>↵</kbd></button>
               ) : (
