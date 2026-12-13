@@ -192,12 +192,12 @@ h3 { font-size: .82rem; font-weight: 700; color: var(--ink-2); margin: 0 0 8px; 
 
 /* Oyunlar */
 .tabnum { font-variant-numeric: tabular-nums; }
-.match { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 8px; }
+.match { position: relative; display: grid; grid-template-columns: 1fr 1fr; column-gap: 88px; margin-top: 8px; }
+@media (max-width: 760px) { .match { column-gap: 56px; } }
 .match .col { display: flex; flex-direction: column; gap: 8px; }
 .tile { min-height: 52px; font-size: 1.02rem; text-align: left; padding: 10px 14px; }
 .tile.selected { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
 .tile.matched { color: var(--ink-2); background: var(--wash); border-style: dashed; }
-.tile.matched span, .tile.matched { text-decoration: line-through; text-decoration-color: var(--ink); }
 .tile.wrong { border-color: var(--pen); color: var(--pen); }
 .rain { position: relative; height: 340px; border: 1.5px solid var(--line); border-radius: 14px; overflow: hidden; margin-top: 8px; background: repeating-linear-gradient(var(--page) 0 39px, var(--wash) 39px 40px); }
 .drop { position: absolute; left: 0; right: 0; top: 14px; display: flex; flex-direction: column; align-items: center; gap: 4px; animation: fall linear both; }
@@ -205,6 +205,32 @@ h3 { font-size: .82rem; font-weight: 700; color: var(--ink-2); margin: 0 0 8px; 
 .drop-word { font-size: 2.1rem; font-weight: 800; letter-spacing: -.01em; }
 .drop-timer { display: none; }
 .ground { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--margin); }
+/* Eşleştirme okları: eşleşen çifte mürekkep, yanlış denemeye kırmızı kalem. */
+.arrows { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 1; }
+.arrow-line, .arrow-head { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.arrows .bad .arrow-line, .arrows .bad .arrow-head { stroke: var(--pen); }
+@media (prefers-reduced-motion: no-preference) {
+  .arrow-line { stroke-dasharray: 1; animation: draw-line .38s cubic-bezier(.4, 0, .2, 1) both; }
+  .arrow-head { animation: ink-in .15s ease-out .34s both; }
+  .arrows .bad { animation: fade-out .25s ease-in .4s both; }
+  @keyframes draw-line { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes fade-out { to { opacity: 0; } }
+}
+.drop-body { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.drop-art { display: inline-block; }
+.drop-note { display: inline-block; font-size: 1.4rem; }
+@media (prefers-reduced-motion: no-preference) {
+  /* Doğru: artikel kelimenin önüne yazılır, kelime hafifçe büyüyüp yerine oturur. */
+  .drop-body.ok { animation: pop .42s cubic-bezier(.16, 1, .3, 1) both; }
+  .drop-body.ok .drop-art { animation: art-in .3s cubic-bezier(.16, 1, .3, 1) both; }
+  @keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.12); } 100% { transform: scale(1); } }
+  @keyframes art-in { from { clip-path: inset(0 100% 0 0); transform: translateX(-6px); } to { clip-path: inset(0 0 0 0); } }
+  /* Yanlış: kelime silkelenir, doğrusu kırmızı kalemle yazılır. */
+  .drop-body.bad .drop-word { animation: shake .36s ease-out both; }
+  .drop-body.bad .drop-art { animation: art-in .3s cubic-bezier(.16, 1, .3, 1) .3s both; }
+  .drop-body.bad .drop-note { animation: handwrite .55s cubic-bezier(.4, 0, .2, 1) .45s both; }
+  @keyframes shake { 20% { transform: translateX(-7px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(2px); } }
+}
 @keyframes fall { from { transform: translateY(0); } to { transform: translateY(270px); } }
 @keyframes hold { from { opacity: 1; } to { opacity: 1; } }
 @keyframes shrink { from { transform: scaleX(1); } to { transform: scaleX(0); } }

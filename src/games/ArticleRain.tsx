@@ -10,7 +10,9 @@ const ARTS = ["der", "die", "das"] as const;
 type Art = (typeof ARTS)[number];
 const KEYS: Record<string, Art> = { ArrowLeft: "der", ArrowDown: "die", ArrowRight: "das", "1": "der", "2": "die", "3": "das" };
 const LIVES = 3;
-const START_MS = 5000, MIN_MS = 1800, SPEEDUP = 0.95, FEEDBACK_MS = 750;
+const START_MS = 5000, MIN_MS = 1800, SPEEDUP = 0.95;
+/** Doğruda kısa bir duraklama; yanlışta kırmızı kalemle yazılan doğruyu okumak için 2 saniye. */
+const FEEDBACK_OK_MS = 700, FEEDBACK_BAD_MS = 2000;
 
 /** Yalnızca tek artikelli isimler (der/das gibi çiftler bu oyunda belirsiz olur). */
 const single = (w: Word) => articlesOf(w).length === 1;
@@ -53,7 +55,7 @@ export function ArticleRain(props: { settings: Settings; srs: SrsState; setSrs: 
       } else {
         setI((n) => n + 1);
       }
-    }, FEEDBACK_MS);
+    }, ok ? FEEDBACK_OK_MS : FEEDBACK_BAD_MS);
   }
 
   useEffect(() => {
@@ -118,11 +120,13 @@ export function ArticleRain(props: { settings: Settings; srs: SrsState; setSrs: 
               style={{ animationDuration: `${ms}ms` }}
               onAnimationEnd={(e) => { if (e.animationName === "fall" || e.animationName === "hold") answer(undefined); }}
             >
-              <span className="drop-word" lang="de">
-                {feedback ? <b className={`art-${right}`}>{right} </b> : null}
-                <span className={feedback ? `art-${right}` : ""}>{w.l}</span>
+              <span className={`drop-body${feedback ? (feedback.ok ? " ok" : " bad") : ""}`}>
+                <span className="drop-word" lang="de">
+                  {feedback ? <b className={`drop-art art-${right}`}>{right} </b> : null}
+                  <span className={feedback ? `art-${right}` : ""}>{w.l}</span>
+                </span>
+                {feedback && !feedback.ok ? <span className="pen-note drop-note">{feedback.picked ? `${feedback.picked} değil, ${right}` : `süre doldu: ${right}`}</span> : null}
               </span>
-              {feedback && !feedback.ok ? <span className="pen-note">{feedback.picked ? `${feedback.picked} değil, ${right}` : `süre doldu: ${right}`}</span> : null}
               <span className="drop-timer" style={{ animationDuration: `${ms}ms` }} />
             </div>
             <div className="ground" />
