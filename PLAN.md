@@ -54,7 +54,7 @@ Veri: `Word.v` içinde `pt` (Präteritum 3sg), `p2` (Partizip II), `pf` (Perfekt
 - [x] **Üçlü form kartı:** Infinitiv gösterilir, kullanıcı Präteritum ve Perfekt'i yazar (`ging`, `ist gegangen`). Her alan ayrı kontrol; boşluk ve büyük/küçük harf toleranslı.
 - [x] Fiil formları SRS'te ayrı kart: anahtar `${wordId}|verb-forms`; FSRS aynı `SrsState` içinde.
 - [x] **haben mi sein mi?** Hızlı iki seçenekli tur. Yanlışta kısa kural hatırlatması (hareket/durum değişikliği → sein). `g` (tahmin) olan fiillerde küçük uyarı işareti.
-- [ ] **Desen grupları:** Aynı ünlü değişimine sahip düzensiz fiiller birlikte (finden–fand–gefunden, trinken–trank–getrunken). Grupları `pt`/`p2` kökünden otomatik çıkar.
+- [x] **Desen grupları:** Aynı ünlü değişimine sahip düzensiz fiiller birlikte (finden–fand–gefunden, trinken–trank–getrunken). Grupları `pt`/`p2` kökünden otomatik çıkar.
 - [x] Form kartında her seferinde rastgele kişi (ich … sie); Perfekt de o kişiyle çekilir.
 - [x] **Präteritum çekim tablosu:** ich/du/er/wir/ihr/sie için boşluk doldurma (kuralla üretim: düzenli fiillerde -te ekleri, düzensizlerde kök + ekler; ilk sürüm sadece 3sg verisi olan fiillerde kural tabanlı).
 - [ ] **Cümle dönüştürme (API'li, isteğe bağlı):** Präsens cümle → Perfekt'e çevir; mevcut `checkSentence` hattıyla, görev metni değişerek.

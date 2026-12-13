@@ -41,6 +41,7 @@ src/
   games/                  Oyunlar sekmesi: pick.ts (kelime seçimi, skorlar), Match, ArticleRain
   verbs/                  Fiiller sekmesi: VerbCards (Präteritum/Perfekt kartları), AuxRound (haben/sein)
   lib/verbs.ts            fiil listesi, düzensiz tespiti, form kontrolü, fiil kart kuyruğu
+  lib/patterns.ts         düzensiz fiillerin ünlü desenleri (i–a–u …), desen grupları
 scripts/prepare_vocab.py  ham veri setini kompakt JSON'a çevirir
 src-tauri/                Tauri yapılandırması (tauri.conf.json, CSP), src/lib.rs (anahtar komutları)
 ```

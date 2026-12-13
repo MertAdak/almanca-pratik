@@ -6,11 +6,13 @@ import { loadGameStats } from "../games/pick";
 import { AuxRound } from "./AuxRound";
 import { VerbCards } from "./VerbCards";
 import { TableRound } from "./TableRound";
+import { Patterns } from "./Patterns";
+import { PATTERN_GROUPS } from "../lib/patterns";
 
 export const loadVerbPrefs = () => load<VerbPrefs>(browserKV, "verbPrefs", DEFAULT_VERB_PREFS);
 
 export function Verbs(props: { settings: Settings; srs: SrsState; setSrs: (s: SrsState) => void; start?: "cards" }) {
-  const [mode, setMode] = useState<"home" | "cards" | "aux" | "table">(props.start ?? "home");
+  const [mode, setMode] = useState<"home" | "cards" | "aux" | "table" | "patterns">(props.start ?? "home");
   const [prefs, setPrefsState] = useState<VerbPrefs>(loadVerbPrefs);
   const setPrefs = (p: VerbPrefs) => { save(browserKV, "verbPrefs", p); setPrefsState(p); };
   const { settings, srs } = props;
@@ -27,6 +29,7 @@ export function Verbs(props: { settings: Settings; srs: SrsState; setSrs: (s: Sr
   if (mode === "cards") return <VerbCards {...props} prefs={prefs} onDone={() => setMode("home")} onAux={() => setMode("aux")} />;
   if (mode === "aux") return <AuxRound {...props} onBack={() => setMode("home")} />;
   if (mode === "table") return <TableRound {...props} onBack={() => setMode("home")} />;
+  if (mode === "patterns") return <Patterns {...props} onBack={() => setMode("home")} />;
 
   const due = queue.filter((q) => !q.isNew).length;
   const fresh = queue.length - due;
@@ -66,6 +69,15 @@ export function Verbs(props: { settings: Settings; srs: SrsState; setSrs: (s: Sr
           </span>
           <span className="min">{tableBest != null ? `En iyi: ${tableBest}/24` : ""}</span>
           <button onClick={() => setMode("table")}>Oyna</button>
+        </li>
+        <li className="step">
+          <span className="n" aria-hidden>4</span>
+          <span className="t">
+            <b>Desen grupları</b>
+            <span>Aynı ünlü değişimine uyan fiiller birlikte: finden – fand – gefunden, trinken – trank – getrunken.</span>
+          </span>
+          <span className="min">{PATTERN_GROUPS.length} desen</span>
+          <button onClick={() => setMode("patterns")}>Aç</button>
         </li>
       </ol>
     </>

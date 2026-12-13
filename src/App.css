@@ -263,6 +263,14 @@ h3 { font-size: .82rem; font-weight: 700; color: var(--ink-2); margin: 0 0 8px; 
 .aux-line.bad .aux-slot { color: var(--pen); border-color: var(--pen); font-family: var(--hand); font-size: 1.4em; }
 .aux-btns { grid-template-columns: 1fr 1fr; }
 
+.pattern-key { display: inline-flex; align-items: baseline; gap: 6px; font-family: var(--hand); font-size: 1.4rem; color: var(--ink); white-space: nowrap; }
+.pattern-key b { font-weight: 700; }
+.pattern-key b + b::before { content: "–"; margin-right: 6px; color: var(--ink-2); font-weight: 400; }
+.pattern-step { grid-template-columns: 120px 1fr auto auto; }
+.pattern-head { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; padding: 10px 14px; border: 1.5px dashed var(--ink-2); border-radius: 12px; }
+.pattern-head .pattern-key { font-size: 2.1rem; }
+.pattern-ex + .pattern-ex::before { content: " · "; }
+
 /* Ayarlar */
 .choice { display: flex; flex-direction: column; gap: 8px; max-width: 620px; margin: 8px 0 4px; }
 .choice label { display: grid; grid-template-columns: 18px 1fr; gap: 10px; align-items: start; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 12px; cursor: pointer; }
