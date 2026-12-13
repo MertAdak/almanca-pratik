@@ -2,7 +2,8 @@ import { createEmptyCard, fsrs, Rating, State, type Card, type Grade } from "ts-
 import { WORDS, type Level, type Word } from "../data/vocab";
 import { load, save, type KV } from "./storage";
 
-export type Direction = "de-tr" | "tr-de";
+/** de-tr / tr-de: kelime kartları; verb-forms: fiilin Präteritum ve Perfekt formları. */
+export type Direction = "de-tr" | "tr-de" | "verb-forms";
 export { Rating };
 
 /** Kaydedilen kart: ts-fsrs Card, tarihler sayı olarak. */
@@ -25,6 +26,8 @@ export interface SrsState {
   newIntroduced: Record<string, number>;
   /** YYYY-MM-DD -> o gün açılan TR→DE kartı sayısı (eski kayıtlarda yok) */
   reverseIntroduced?: Record<string, number>;
+  /** YYYY-MM-DD -> o gün açılan fiil formu kartı sayısı */
+  verbIntroduced?: Record<string, number>;
   reviewsByDay: Record<string, number>;
 }
 
@@ -133,23 +136,32 @@ export function grade(
   const day = dayKey(now);
   const newIntroduced = { ...state.newIntroduced };
   const reverseIntroduced = { ...state.reverseIntroduced };
+  const verbIntroduced = { ...state.verbIntroduced };
+  if (!existing && dir === "verb-forms") verbIntroduced[day] = (verbIntroduced[day] ?? 0) + 1;
   if (!existing && dir === "de-tr") newIntroduced[day] = (newIntroduced[day] ?? 0) + 1;
   if (!existing && dir === "tr-de") reverseIntroduced[day] = (reverseIntroduced[day] ?? 0) + 1;
   return {
     cards: { ...state.cards, [key]: fromCard(next) },
     newIntroduced,
     reverseIntroduced,
+    verbIntroduced,
     reviewsByDay: { ...state.reviewsByDay, [day]: (state.reviewsByDay[day] ?? 0) + 1 },
   };
 }
 
 /** Seçili seviyelerde gelecekteki en yakın vade (yoksa null). */
-export function nextDue(state: SrsState, levels: Level[], now: Date = new Date(), words: Word[] = WORDS): number | null {
+export function nextDue(
+  state: SrsState,
+  levels: Level[],
+  now: Date = new Date(),
+  words: Word[] = WORDS,
+  dirs: Direction[] = ["de-tr", "tr-de"],
+): number | null {
   const levelSet = new Set(levels);
   const ids = new Set(words.filter((w) => levelSet.has(w.lv)).map((w) => w.id));
   let min: number | null = null;
   for (const [key, c] of Object.entries(state.cards)) {
-    if (c.due > now.getTime() && ids.has(key.split("|")[0]) && (min == null || c.due < min)) min = c.due;
+    if (c.due > now.getTime() && ids.has(key.split("|")[0]) && dirs.includes(key.split("|")[1] as Direction) && (min == null || c.due < min)) min = c.due;
   }
   return min;
 }
@@ -207,8 +219,8 @@ export const saveSrs = (kv: KV, s: SrsState) => save(kv, "srs", s);
  * Oyunda yanlış yapılan kelimeyi tekrara öne alır: DE→TR kartının vadesini şimdiye çeker.
  * Puanlamaz (FSRS geçmişi bozulmaz); hiç çalışılmamış ya da zaten vadesi gelmiş kartta bir şey yapmaz.
  */
-export function markWeak(state: SrsState, wordId: string, now: Date = new Date()): SrsState {
-  const key = cardKey(wordId, "de-tr");
+export function markWeak(state: SrsState, wordId: string, now: Date = new Date(), dir: Direction = "de-tr"): SrsState {
+  const key = cardKey(wordId, dir);
   const c = state.cards[key];
   if (!c || c.due <= now.getTime()) return state;
   return { ...state, cards: { ...state.cards, [key]: { ...c, due: now.getTime() } } };

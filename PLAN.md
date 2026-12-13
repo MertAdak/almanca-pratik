@@ -50,14 +50,15 @@ Ortak kural: her oyun 2–5 dakikalık bir tur, seçili seviyelerden kelime çek
 
 Veri: `Word.v` içinde `pt` (Präteritum 3sg), `p2` (Partizip II), `pf` (Perfekt 3sg), `aux`, `g` (tahmin). Düzensiz fiil tespiti: `pt` kuralla üretilen `-te` biçimiyle uyuşmuyorsa düzensiz say ya da `prepare_vocab.py`'a `conjugation` alanını (`schwach` / `stark/gemischt`) ekle.
 
-- [ ] Yeni sekme "Fiiller"; seviye ve "sadece düzensizler" filtresi
-- [ ] **Üçlü form kartı:** Infinitiv gösterilir, kullanıcı Präteritum ve Perfekt'i yazar (`ging`, `ist gegangen`). Her alan ayrı kontrol; boşluk ve büyük/küçük harf toleranslı.
-- [ ] Fiil formları SRS'te ayrı kart: anahtar `${wordId}|verb-forms`; FSRS aynı `SrsState` içinde.
-- [ ] **haben mi sein mi?** Hızlı iki seçenekli tur. Yanlışta kısa kural hatırlatması (hareket/durum değişikliği → sein). `g` (tahmin) olan fiillerde küçük uyarı işareti.
+- [x] Yeni sekme "Fiiller"; seviye ve "sadece düzensizler" filtresi (düzensiz tespiti: Präteritum kurala uymuyorsa; `src/lib/verbs.ts`)
+- [x] **Üçlü form kartı:** Infinitiv gösterilir, kullanıcı Präteritum ve Perfekt'i yazar (`ging`, `ist gegangen`). Her alan ayrı kontrol; boşluk ve büyük/küçük harf toleranslı.
+- [x] Fiil formları SRS'te ayrı kart: anahtar `${wordId}|verb-forms`; FSRS aynı `SrsState` içinde.
+- [x] **haben mi sein mi?** Hızlı iki seçenekli tur. Yanlışta kısa kural hatırlatması (hareket/durum değişikliği → sein). `g` (tahmin) olan fiillerde küçük uyarı işareti.
 - [ ] **Desen grupları:** Aynı ünlü değişimine sahip düzensiz fiiller birlikte (finden–fand–gefunden, trinken–trank–getrunken). Grupları `pt`/`p2` kökünden otomatik çıkar.
 - [ ] **Präteritum çekim tablosu:** ich/du/er/wir/ihr/sie için boşluk doldurma (kuralla üretim: düzenli fiillerde -te ekleri, düzensizlerde kök + ekler; ilk sürüm sadece 3sg verisi olan fiillerde kural tabanlı).
 - [ ] **Cümle dönüştürme (API'li, isteğe bağlı):** Präsens cümle → Perfekt'e çevir; mevcut `checkSentence` hattıyla, görev metni değişerek.
-- [ ] Testler: form karşılaştırma, kart anahtarları, desen gruplama.
+- [x] Testler: form karşılaştırma, kart anahtarları (desen gruplama testleri o adımla gelecek).
+- Not: veri setinde 2.076 fiilin haben/sein'ı kuralla tahmin edilmiş ve bazen yanlış (krabbeln → "hat"); haben/sein turu yalnızca doğrulanmış ~350 fiili kullanır. Eski yazım ("mußte") yüklemede "musste"ye çevrilir.
 
 ## Faz 3: Konuşma pratiği
 

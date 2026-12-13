@@ -36,7 +36,7 @@ export function pickGameWords(
   return shuffle([...weak, ...rest], rng);
 }
 
-export type GameId = "match" | "rain";
+export type GameId = "match" | "rain" | "aux";
 export interface GameStats {
   /** Eşleştirme: en kısa süre (saniye); Artikel yağmuru: en yüksek skor. */
   best: Partial<Record<GameId, number>>;

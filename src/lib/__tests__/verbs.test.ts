@@ -1,0 +1,73 @@
+import { describe, expect, it } from "vitest";
+import { WORDS, type Word } from "../../data/vocab";
+import { AUX_VERBS, buildVerbQueue, checkVerbForms, isIrregular, regularPreterite, VERBS } from "../verbs";
+import { cardKey, EMPTY_STATE, grade, Rating } from "../srs";
+
+const byLemma = (l: string) => WORDS.find((w) => w.l === l && w.p === "verb")!;
+const now = new Date("2026-12-13T10:00:00");
+
+describe("veri", () => {
+  it("eski yazım modernleştirilir", () => {
+    expect(byLemma("müssen").v?.pt).toBe("musste");
+    expect(byLemma("aufpassen").v?.pt).toBe("passte auf");
+    expect(byLemma("heißen").v?.pt).toBe("hieß");
+  });
+  it("haben/sein turunda yalnızca doğrulanmış fiiller", () => {
+    expect(AUX_VERBS.length).toBeGreaterThan(300);
+    expect(AUX_VERBS.every((w) => !w.v?.g)).toBe(true);
+  });
+});
+
+describe("düzensiz fiil tespiti", () => {
+  it.each([["spielen", "spielte"], ["arbeiten", "arbeitete"], ["ordnen", "ordnete"], ["wandern", "wanderte"], ["nachholen", "holte"], ["atmen", "atmete"], ["lernen", "lernte"]])(
+    "%s düzenli: %s", (l, pt) => {
+      expect(regularPreterite(byLemma(l))).toBe(pt);
+      expect(isIrregular(byLemma(l))).toBe(false);
+    });
+  it.each(["gehen", "abfahren", "bringen", "müssen", "kennen", "sein"])("%s düzensiz", (l) => {
+    expect(isIrregular(byLemma(l))).toBe(true);
+  });
+  it("düzensizlerin oranı makul", () => {
+    const n = VERBS.filter(isIrregular).length;
+    expect(n).toBeGreaterThan(500);
+    expect(n).toBeLessThan(800);
+  });
+});
+
+describe("checkVerbForms", () => {
+  const gehen = byLemma("gehen");
+  it("zamirli ve zamirsiz doğruyu kabul eder", () => {
+    const r = checkVerbForms(gehen, "er ging", "ist gegangen");
+    expect(r.pt.ok && r.pf.ok).toBe(true);
+    expect(checkVerbForms(gehen, "Ging", "Er ist gegangen").pf.ok).toBe(true);
+  });
+  it("yardımcı fiil hatasını söyler", () => {
+    expect(checkVerbForms(gehen, "ging", "hat gegangen").pf).toMatchObject({ ok: false, hint: "Yardımcı fiil: ist" });
+    expect(checkVerbForms(gehen, "ging", "gegangen").pf).toMatchObject({ ok: false, hint: "Yardımcı fiil eksik" });
+  });
+  it("ayrılan ön ekli fiil", () => {
+    expect(checkVerbForms(byLemma("abfahren"), "fuhr ab", "ist abgefahren").pt.ok).toBe(true);
+  });
+  it("ß yerine ss yazılabilir", () => {
+    expect(checkVerbForms(byLemma("essen"), "ass", "hat gegessen").pt.ok).toBe(true);
+  });
+});
+
+describe("buildVerbQueue", () => {
+  const verbs: Word[] = [byLemma("gehen"), byLemma("spielen"), byLemma("bringen")];
+  it("anlamı bilinen fiili öne alır ve günlük sınırı uygular", () => {
+    const s = grade(EMPTY_STATE, byLemma("bringen").id, "de-tr", Rating.Good, now);
+    const q = buildVerbQueue(s, { levels: ["A1", "A2", "B1", "B2", "C1"], irregularOnly: false, newPerDay: 2 }, now, verbs);
+    expect(q.map((x) => x.word.l)).toEqual(["bringen", "gehen"]);
+  });
+  it("sadece düzensizler filtresi", () => {
+    const q = buildVerbQueue(EMPTY_STATE, { levels: ["A1", "A2", "B1", "B2", "C1"], irregularOnly: true, newPerDay: 10 }, now, verbs);
+    expect(q.map((x) => x.word.l).sort()).toEqual(["bringen", "gehen"]);
+  });
+  it("yeni fiil kartı günlük sayaca yazılır", () => {
+    const s = grade(EMPTY_STATE, byLemma("gehen").id, "verb-forms", Rating.Good, now);
+    expect(s.verbIntroduced?.["2026-12-13"]).toBe(1);
+    expect(s.cards[cardKey(byLemma("gehen").id, "verb-forms")]).toBeDefined();
+    expect(s.newIntroduced["2026-12-13"]).toBeUndefined();
+  });
+});

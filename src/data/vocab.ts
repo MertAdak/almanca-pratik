@@ -25,7 +25,17 @@ export interface Word {
   u?: 1; // Türkçe anlam doğrulanmadı
 }
 
-export const WORDS = raw as Word[];
+/**
+ * Veri setinde bazı fiil formları eski yazımla (1996 öncesi) girilmiş: "mußte", "paßte".
+ * Lemmada "ss" varsa formlardaki "ß" bugünkü yazımla "ss" olur (müssen → musste).
+ */
+export function modernizeVerb(w: Word): Word {
+  if (w.p !== "verb" || !w.v || !w.l.includes("ss")) return w;
+  const fix = (s?: string | null) => (s ? s.replace(/ß/g, "ss") : s);
+  return { ...w, v: { ...w.v, pr: fix(w.v.pr), pt: fix(w.v.pt), p2: fix(w.v.p2), pf: fix(w.v.pf) } };
+}
+
+export const WORDS = (raw as Word[]).map(modernizeVerb);
 export const WORDS_BY_ID = new Map(WORDS.map((w) => [w.id, w]));
 
 export function displayLemma(w: Word): string {

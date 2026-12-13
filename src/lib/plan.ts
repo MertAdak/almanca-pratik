@@ -7,7 +7,7 @@ export const SENTENCE_GOAL = 5;
 const MIN_PER = { due: 0.4, new: 0.8, write: 2.5 };
 const GAME_MIN = 5;
 
-export type StepId = "due" | "new" | "write" | "game";
+export type StepId = "due" | "new" | "verbs" | "write" | "game";
 export interface PlanStep {
   id: StepId;
   title: string;
@@ -30,6 +30,9 @@ export function dayPlan(
   now: Date = new Date(),
   reviewedToday = 0,
   gamesToday = 0,
+  /** Bugün kalan fiil formu kartı; null: adım gösterilmez. */
+  verbsLeft: number | null = null,
+  verbsToday = 0,
 ): PlanStep[] {
   const due = queue.filter((q) => !isNewWord(q));
   const reverse = due.filter((q) => q.isNew).length;
@@ -60,6 +63,17 @@ export function dayPlan(
       remaining: fresh,
       done: fresh === 0,
       minutes: Math.ceil(fresh * MIN_PER.new),
+    });
+  }
+  if (verbsLeft !== null) {
+    steps.push({
+      id: "verbs",
+      title: "Fiil formları",
+      detail: verbsLeft ? `${verbsLeft} fiil · Präteritum ve Perfekt` : verbsToday ? "Bugünkü fiiller bitti" : "Bugün fiil kartı yok",
+      remaining: verbsLeft,
+      done: verbsLeft === 0,
+      skipped: verbsLeft === 0 && verbsToday === 0,
+      minutes: Math.ceil(verbsLeft * 0.7),
     });
   }
   steps.push({

@@ -247,6 +247,20 @@ h3 { font-size: .82rem; font-weight: 700; color: var(--ink-2); margin: 0 0 8px; 
   .drop.stopped .drop-timer { animation-play-state: paused; }
 }
 
+/* Fiiller */
+.forms { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 460px; text-align: left; }
+.form-row { display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: 10px; }
+.form-label { font-size: .85rem; font-weight: 700; color: var(--ink-2); }
+.forms .pen-line { line-height: 1.5; }
+.grade.suggested { box-shadow: inset 0 0 0 2px var(--ink); }
+.toggle { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; }
+.toggle input { accent-color: var(--cover-deep); width: 16px; height: 16px; }
+.aux-line { font-size: 1.3rem; margin: 6px 0 0; }
+.aux-slot { display: inline-block; min-width: 2.6em; text-align: center; font-weight: 800; border-bottom: 2px solid var(--ink-2); }
+.aux-line.ok .aux-slot { color: var(--ok); border-color: var(--ok); }
+.aux-line.bad .aux-slot { color: var(--pen); border-color: var(--pen); font-family: var(--hand); font-size: 1.4em; }
+.aux-btns { grid-template-columns: 1fr 1fr; }
+
 /* Ayarlar */
 .choice { display: flex; flex-direction: column; gap: 8px; max-width: 620px; margin: 8px 0 4px; }
 .choice label { display: grid; grid-template-columns: 18px 1fr; gap: 10px; align-items: start; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 12px; cursor: pointer; }

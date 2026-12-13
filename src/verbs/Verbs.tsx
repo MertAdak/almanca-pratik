@@ -1,0 +1,62 @@
+import { useMemo, useState } from "react";
+import type { SrsState } from "../lib/srs";
+import { browserKV, load, save, type Settings } from "../lib/storage";
+import { AUX_VERBS, buildVerbQueue, DEFAULT_VERB_PREFS, isIrregular, VERB_NEW_PER_DAY, VERBS, type VerbPrefs } from "../lib/verbs";
+import { loadGameStats } from "../games/pick";
+import { AuxRound } from "./AuxRound";
+import { VerbCards } from "./VerbCards";
+
+export const loadVerbPrefs = () => load<VerbPrefs>(browserKV, "verbPrefs", DEFAULT_VERB_PREFS);
+
+export function Verbs(props: { settings: Settings; srs: SrsState; setSrs: (s: SrsState) => void; start?: "cards" }) {
+  const [mode, setMode] = useState<"home" | "cards" | "aux">(props.start ?? "home");
+  const [prefs, setPrefsState] = useState<VerbPrefs>(loadVerbPrefs);
+  const setPrefs = (p: VerbPrefs) => { save(browserKV, "verbPrefs", p); setPrefsState(p); };
+  const { settings, srs } = props;
+
+  const queue = useMemo(
+    () => buildVerbQueue(srs, { levels: settings.levels, irregularOnly: prefs.irregularOnly, newPerDay: VERB_NEW_PER_DAY }),
+    [srs, settings.levels, prefs.irregularOnly],
+  );
+  const pool = useMemo(
+    () => VERBS.filter((w) => settings.levels.includes(w.lv) && (!prefs.irregularOnly || isIrregular(w))).length,
+    [settings.levels, prefs.irregularOnly],
+  );
+
+  if (mode === "cards") return <VerbCards {...props} prefs={prefs} onDone={() => setMode("home")} onAux={() => setMode("aux")} />;
+  if (mode === "aux") return <AuxRound {...props} onBack={() => setMode("home")} />;
+
+  const due = queue.filter((q) => !q.isNew).length;
+  const fresh = queue.length - due;
+  const auxBest = loadGameStats().best.aux;
+  return (
+    <>
+      <header className="page-head"><h2>Fiiller</h2></header>
+      <p className="meta">Präteritum ve Perfekt. Seçili seviyeler: {settings.levels.join(", ")} · {pool} fiil</p>
+      <label className="toggle">
+        <input type="checkbox" checked={prefs.irregularOnly} onChange={(e) => setPrefs({ ...prefs, irregularOnly: e.target.checked })} />
+        <span>Sadece düzensiz fiiller <span className="small muted">(ging, brachte, kannte…)</span></span>
+      </label>
+      <ol className="plan" style={{ marginTop: 14 }}>
+        <li className={`step${queue.length ? " now" : " done"}`}>
+          <span className="n" aria-hidden>1</span>
+          <span className="t">
+            <b>Fiil formları</b>
+            <span>{queue.length ? `${due ? `${due} tekrar` : ""}${due && fresh ? " · " : ""}${fresh ? `${fresh} yeni fiil` : ""}` : "Bugünlük bitti"} · Präteritum ve Perfekt'i yaz</span>
+          </span>
+          <span className="min">{queue.length ? `~${Math.ceil(queue.length * 0.7)} dk` : "bitti"}</span>
+          {queue.length ? <button className="go" onClick={() => setMode("cards")}>Başla</button> : <span />}
+        </li>
+        <li className="step">
+          <span className="n" aria-hidden>2</span>
+          <span className="t">
+            <b>haben mi sein mi?</b>
+            <span>15 fiil, Perfekt'te hangi yardımcı fiil. ← haben, → sein. Yalnızca doğrulanmış {AUX_VERBS.length} fiil.</span>
+          </span>
+          <span className="min">{auxBest != null ? `En iyi: ${auxBest}/15` : ""}</span>
+          <button onClick={() => setMode("aux")}>Oyna</button>
+        </li>
+      </ol>
+    </>
+  );
+}

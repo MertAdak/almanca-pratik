@@ -9,12 +9,15 @@ import type { Tab } from "../App";
 import type { ReviewMode } from "./Review";
 import { PenLine, Stamp } from "./Pen";
 import { loadGameStats } from "../games/pick";
+import { buildVerbQueue, VERB_NEW_PER_DAY } from "../lib/verbs";
+import { loadVerbPrefs } from "../verbs/Verbs";
 
-const STEP_TARGET: Record<StepId, [Tab, ReviewMode]> = {
+const STEP_TARGET: Record<StepId, [Tab, ReviewMode | "cards"]> = {
   due: ["review", "due"],
   new: ["review", "new"],
   write: ["write", "all"],
   game: ["games", "all"],
+  verbs: ["verbs", "cards"],
 };
 
 function today() {
@@ -26,12 +29,14 @@ export function Home(props: {
   setSettings: (s: Settings) => void;
   srs: SrsState;
   subs: Submission[];
-  go: (tab: Tab, mode?: ReviewMode) => void;
+  go: (tab: Tab, mode?: ReviewMode | "cards") => void;
 }) {
   const { settings, srs, subs } = props;
   const queue = useMemo(() => buildQueue(srs, settings.levels, settings.newPerDay), [srs, settings]);
   const steps = useMemo(() => dayPlan(queue, subs.map((s) => s.at), settings.newPerDay, new Date(), srs.reviewsByDay[dayKey(new Date())] ?? 0,
-      loadGameStats().playedDays[dayKey(new Date())] ?? 0),
+      loadGameStats().playedDays[dayKey(new Date())] ?? 0,
+      buildVerbQueue(srs, { levels: settings.levels, irregularOnly: loadVerbPrefs().irregularOnly, newPerDay: VERB_NEW_PER_DAY }).length,
+      srs.verbIntroduced?.[dayKey(new Date())] ?? 0),
     [queue, subs, settings.newPerDay, srs]);
   const nowIdx = steps.findIndex((s) => !s.done);
   // Daha önce "bitti" görülmemiş adımlar bu açılışta kalemle çizilir; görülenler hatırlanır.

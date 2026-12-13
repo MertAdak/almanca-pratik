@@ -39,6 +39,8 @@ src/
   lib/pen.ts, answer.ts   kırmızı kalem parçaları, yazılı cevap kontrolü
   lib/claudeCode.ts       Claude Pro yolu: Claude Code (claude -p) ile kontrol
   games/                  Oyunlar sekmesi: pick.ts (kelime seçimi, skorlar), Match, ArticleRain
+  verbs/                  Fiiller sekmesi: VerbCards (Präteritum/Perfekt kartları), AuxRound (haben/sein)
+  lib/verbs.ts            fiil listesi, düzensiz tespiti, form kontrolü, fiil kart kuyruğu
 scripts/prepare_vocab.py  ham veri setini kompakt JSON'a çevirir
 src-tauri/                Tauri yapılandırması (tauri.conf.json, CSP), src/lib.rs (anahtar komutları)
 ```

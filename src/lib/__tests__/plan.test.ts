@@ -27,4 +27,10 @@ describe("dayPlan", () => {
   it("günlük yeni kelime 0 ise yeni kelime adımı yok", () => {
     expect(dayPlan([], [], 0, now).map((s) => s.id)).toEqual(["due", "write", "game"]);
   });
+  it("fiil adımı yalnızca verilince görünür", () => {
+    expect(dayPlan([], [], 10, now).some((s) => s.id === "verbs")).toBe(false);
+    const v = dayPlan([], [], 10, now, 0, 0, 4).find((s) => s.id === "verbs")!;
+    expect(v).toMatchObject({ remaining: 4, done: false, minutes: 3 });
+    expect(dayPlan([], [], 10, now, 0, 0, 0, 5).find((s) => s.id === "verbs")).toMatchObject({ done: true, skipped: false });
+  });
 });
