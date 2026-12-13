@@ -37,6 +37,12 @@ Sadece tarayıcıda denemek istersen: `npm run dev` ve http://localhost:1420.
 
 ## Claude ile cümle kontrolü (isteğe bağlı)
 
+İki yol var; Ayarlar → Cümle kontrolü'nden seçilir.
+
+**Claude Pro üyeliği (Claude Code ile, ek ücret yok):** Bir kez Terminal'de `curl -fsSL https://claude.ai/install.sh | bash` ile Claude Code'u kur, sonra `claude` yazıp Pro hesabınla giriş yap. Uygulama cümleyi bu Mac'teki Claude Code'a (`claude -p`) verir; giriş bilgilerine dokunmaz. Pro kullanım sınırından yer, kontrol birkaç saniye sürer. Yalnızca kişisel kullanım içindir: başkasına verirsen her kişi kendi aboneliğiyle giriş yapmalı ya da API anahtarı kullanmalı.
+
+**API anahtarı:**
+
 1. https://console.anthropic.com adresinden bir API anahtarı al ve kredi yükle. API, claude.ai aboneliğinden ayrı ve kullandıkça ücretlendirilir.
 2. Uygulamada Ayarlar → API anahtarı alanına yapıştır, modeli seç, Kaydet.
 

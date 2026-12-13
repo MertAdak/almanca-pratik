@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { WORDS, type Word } from "../data/vocab";
-import { checkSentence, ClaudeError, type SentenceCheck } from "../lib/claude";
+import { buildUserMessage, checkSentence, ClaudeError, type SentenceCheck } from "../lib/claude";
+import { checkWithClaudeCode } from "../lib/claudeCode";
 import { cardKey, type SrsState } from "../lib/srs";
 import type { Settings } from "../lib/storage";
 import type { Submission } from "../lib/store";
@@ -39,7 +40,8 @@ export function Writing(props: { settings: Settings; apiKey: string; srs: SrsSta
   const [showHelp, setShowHelp] = useState(false);
   // Aynı metin iki kez gönderilmesin.
   const [sent, setSent] = useState<string | null>(null);
-  const hasKey = props.apiKey.trim().length > 0;
+  // Claude Pro yolunda anahtar gerekmez; kurulum/giriş sorunları kontrol anında açıklanır.
+  const hasKey = settings.checker === "claude-code" || props.apiKey.trim().length > 0;
 
   const history = useMemo(
     () => props.subs.filter((s) => s.wordId === word.id).slice(-3).reverse(),
@@ -67,14 +69,9 @@ export function Writing(props: { settings: Settings; apiKey: string; srs: SrsSta
     setBusy(true);
     setError(null);
     try {
-      const r = await checkSentence({
-        apiKey: props.apiKey,
-        model: settings.model,
-        word,
-        sentence: text,
-        level: word.lv,
-        context,
-      });
+      const r = settings.checker === "claude-code"
+        ? await checkWithClaudeCode(settings.model, buildUserMessage(word, text, word.lv, context))
+        : await checkSentence({ apiKey: props.apiKey, model: settings.model, word, sentence: text, level: word.lv, context });
       setResult(r);
       setSent(text);
       props.addSubmission({ at: Date.now(), wordId: word.id, sentence: text, result: r });
@@ -124,7 +121,7 @@ export function Writing(props: { settings: Settings; apiKey: string; srs: SrsSta
         {error ? <div className="bad" role="alert">{error}</div> : null}
         {!hasKey && !showHelp ? (
           <p className="muted small">
-            Claude kontrolü kapalı. Ayarlar'dan API anahtarı girersen cümlelerin kontrol edilir; şimdilik cümlen
+            Claude kontrolü kapalı. Ayarlar'dan Claude Pro üyeliğini ya da bir API anahtarını seçersen cümlelerin kontrol edilir; şimdilik cümlen
             kaydedilir{word.ex?.length ? " ve örnek cümlelerle karşılaştırabilirsin" : ""}.
           </p>
         ) : null}
@@ -141,9 +138,9 @@ export function Writing(props: { settings: Settings; apiKey: string; srs: SrsSta
         {result ? (
           <div className={`result ${ok ? "ok-box" : "bad-box"}`}>
             <div className="headline">{ok ? "Doğru!" : result.used_target_word ? "Öğretmenin düzeltmeleri" : "Hedef kelimeyi kullanmadın"}</div>
-            {!ok ? <PenLine sentence={sent ?? text} fixes={result.errors} /> : null}
+            {!ok ? <PenLine sentence={sent ?? text} fixes={result.errors} corrected={result.corrected} write /> : null}
             {!ok && result.errors.length === 0 ? <p className="pen-line" lang="de">{result.corrected}</p> : null}
-            <div className="err-list">
+            <div className="err-list write-note">
               {result.errors.map((e, i) => (
                 <div key={i} className="err small">
                   <span className="tag">{e.type.replace(/_/g, " ")}</span>{e.explanation_tr}

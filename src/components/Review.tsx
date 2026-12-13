@@ -164,7 +164,7 @@ export function Review(props: {
         {undoButton}
         <span aria-live="polite">Kalan: {queue.length}</span>
       </div>
-      <div className="card">
+      <div className="card" key={`${w.id}|${item.dir}|${done}`}>
         {item.dir === "de-tr" ? (
           <Lemma word={w} />
         ) : (
@@ -183,22 +183,22 @@ export function Review(props: {
         )}
         <div aria-live="polite" style={{ display: "contents" }}>
           {flipped ? (
-            <>
+            <div className="reveal">
               <hr />
               {item.dir === "tr-de" ? (
                 <div>
                   <Lemma word={w} />
                   {verdict ? (
                     verdict.ok ? <div className="verdict ok">Doğru</div> : (
-                      <div className="pen-line">
-                        <s lang="de">{typed.trim()}</s> <span className="pen-note">{verdict.msg.startsWith("Senin") ? "yanlış" : verdict.msg}</span>
+                      <div className="pen-line write">
+                        <s lang="de">{typed.trim()}</s> <span className="pen-note pen">{verdict.msg.startsWith("Senin") ? "yanlış" : verdict.msg}</span>
                       </div>
                     )
                   ) : null}
                 </div>
               ) : null}
               <WordDetails word={w} showMeaning={item.dir === "de-tr"} />
-            </>
+            </div>
           ) : null}
         </div>
       </div>

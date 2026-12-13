@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
-import { MODEL_LABELS } from "../lib/claude";
+import { MODEL_LABELS, MODEL_LABELS_PRO } from "../lib/claude";
+import { claudeCodeStatus, INSTALL_COMMAND } from "../lib/claudeCode";
 import { browserKV, exportAll, importAll, type ClaudeModel, type Settings } from "../lib/storage";
 
 interface PendingRestore { name: string; json: string; cards: number }
@@ -15,6 +16,8 @@ export function SettingsView(props: {
   // null: alana dokunulmadı. Anahtar açılışta geç yüklenebilir; dokunulmadıysa kayıtlı anahtar korunur.
   const [keyDraft, setKeyDraft] = useState<string | null>(null);
   const [keyMsg, setKeyMsg] = useState("");
+  const [ccMsg, setCcMsg] = useState("");
+  const pro = settings.checker === "claude-code";
   const [backupMsg, setBackupMsg] = useState("");
   const [pending, setPending] = useState<PendingRestore | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -68,19 +71,43 @@ export function SettingsView(props: {
           onChange={(e) => props.setSettings({ ...settings, newPerDay: Math.min(100, Math.max(0, Number(e.target.value) || 0)) })} />
       </label>
 
-      <h3>Claude (isteğe bağlı)</h3>
-      <p className="small muted">
-        Cümle kontrolü için bir Anthropic API anahtarı gerekir. API, claude.ai aboneliğinden ayrı ve kullandıkça
-        ücretlendirilir. Anahtar bu bilgisayarın Anahtar Zinciri'nde saklanır, yedeğe yazılmaz ve sadece
-        Anthropic'e gönderilir.
-      </p>
-      {props.apiKeyError ? <div className="bad small" role="alert">{props.apiKeyError}</div> : null}
+      <h3>Cümle kontrolü</h3>
+      <div className="choice" role="radiogroup" aria-label="Cümle kontrolü yolu">
+        <label>
+          <input type="radio" name="checker" checked={pro} onChange={() => props.setSettings({ ...settings, checker: "claude-code" })} />
+          <span><b>Claude Pro üyeliğim</b><span className="small muted">Bu Mac'te kurulu Claude Code ile; ek ücret yok, Pro sınırından yer.</span></span>
+        </label>
+        <label>
+          <input type="radio" name="checker" checked={!pro} onChange={() => props.setSettings({ ...settings, checker: "api" })} />
+          <span><b>API anahtarı</b><span className="small muted">Anthropic API; cümle başına ücretlendirilir.</span></span>
+        </label>
+      </div>
       <label className="field">
         Model
         <select value={settings.model} onChange={(e) => props.setSettings({ ...settings, model: e.target.value as ClaudeModel })}>
-          {Object.entries(MODEL_LABELS).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+          {Object.entries(pro ? MODEL_LABELS_PRO : MODEL_LABELS).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
         </select>
       </label>
+      {pro ? (
+        <>
+          <p className="small muted">
+            Bir kez kurulum: Terminal'de <code>{INSTALL_COMMAND}</code> çalıştır, sonra <code>claude</code> yazıp Pro
+            hesabınla giriş yap. Uygulama giriş bilgilerine dokunmaz; Claude Code kendi oturumunu kullanır.
+          </p>
+          <div className="row start">
+            <button onClick={async () => { setCcMsg("Kontrol ediliyor…"); const s = await claudeCodeStatus(); setCcMsg(s.text); }}>
+              Claude Code'u kontrol et
+            </button>
+            <span className="small" role="status">{ccMsg}</span>
+          </div>
+        </>
+      ) : (
+        <>
+      <p className="small muted">
+        API, claude.ai aboneliğinden ayrı ve kullandıkça ücretlendirilir. Anahtar bu bilgisayarın Anahtar
+        Zinciri'nde saklanır, yedeğe yazılmaz ve sadece Anthropic'e gönderilir.
+      </p>
+      {props.apiKeyError ? <div className="bad small" role="alert">{props.apiKeyError}</div> : null}
       <label className="field">
         API anahtarı
         <input type="password" placeholder="sk-ant-..." value={keyDraft ?? props.apiKey}
@@ -90,6 +117,8 @@ export function SettingsView(props: {
         <button className="primary" disabled={keyDraft === null} onClick={saveKey}>Anahtarı kaydet</button>
         <span className="small" role="status">{keyMsg}</span>
       </div>
+        </>
+      )}
 
       <h3>Yedek</h3>
       <div className="row start">

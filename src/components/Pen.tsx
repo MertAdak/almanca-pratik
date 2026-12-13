@@ -1,29 +1,30 @@
-import type { ReactNode } from "react";
-
-interface Fix { wrong: string; fix: string }
+import { penSegments, type Fix } from "../lib/pen";
 
 /**
- * Öğretmenin kırmızı kalemi: cümlede hatalı kısmın üstünü çizer, doğrusunu el yazısıyla yanına yazar.
- * Hatalı kısım cümlede bulunamazsa düzeltme sona eklenir.
+ * Öğretmenin kırmızı kalemi: hatalı kısmın üstünü çizer, doğrusunu el yazısıyla yanına yazar.
+ * Cümlede yeri bulunamayan bir düzeltme varsa altına düzeltilmiş cümlenin tamamı yazılır.
+ * write: düzeltme yeni geldiyse kalem hareketiyle çizilir.
  */
-export function PenLine({ sentence, fixes }: { sentence: string; fixes: Fix[] }) {
-  const parts: ReactNode[] = [];
-  let rest = sentence;
-  const leftovers: Fix[] = [];
-  let key = 0;
-  for (const f of fixes) {
-    const i = f.wrong ? rest.indexOf(f.wrong) : -1;
-    if (i < 0) { leftovers.push(f); continue; }
-    parts.push(rest.slice(0, i));
-    parts.push(<s key={key++}>{f.wrong}</s>, <span key={key++} className="pen">{f.fix}</span>);
-    rest = rest.slice(i + f.wrong.length);
-  }
-  parts.push(rest);
+export function PenLine({ sentence, fixes, corrected, write = false }: {
+  sentence: string;
+  fixes: Fix[];
+  corrected?: string;
+  write?: boolean;
+}) {
+  const { segments, missing } = penSegments(sentence, fixes);
   return (
-    <p className="pen-line" lang="de">
-      {parts}
-      {leftovers.map((f, i) => <span key={`l${i}`} className="pen"> {f.fix}</span>)}
-    </p>
+    <>
+      <p className={`pen-line${write ? " write" : ""}`} lang="de">
+        {segments.map((seg, i) => seg.kind === "text" ? seg.text : (
+          <span key={i}><s>{seg.wrong}</s><span className="pen">{seg.fix}</span></span>
+        ))}
+      </p>
+      {missing.length && corrected ? (
+        <p className={`pen-line${write ? " write" : ""}`} lang="de" style={{ marginTop: 0 }}>
+          <span className="pen" style={{ marginLeft: 0 }}>{corrected}</span>
+        </p>
+      ) : null}
+    </>
   );
 }
 

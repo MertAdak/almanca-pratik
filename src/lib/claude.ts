@@ -98,6 +98,12 @@ export async function checkSentence(opts: {
   }
 }
 
+/** Claude Pro (Claude Code) yolunda ücret yok; modeller Pro kullanım sınırından farklı hızda yer. */
+export const MODEL_LABELS_PRO: Record<ClaudeModel, string> = {
+  "claude-opus-5-5": "Claude Opus 5.5 (en iyi kalite, Pro sınırını daha hızlı doldurur)",
+  "claude-haiku-5-5": "Claude Haiku 5.5 (hızlı, Pro sınırını az kullanır)",
+};
+
 export const MODEL_LABELS: Record<ClaudeModel, string> = {
   "claude-opus-5-5": "Claude Opus 5.5 (en iyi kalite, ~1 sent/cümle)",
   "claude-haiku-5-5": "Claude Haiku 5.5 (çok ucuz, ~0,03 sent/cümle)",

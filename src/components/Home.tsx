@@ -1,4 +1,5 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { browserKV, load, save } from "../lib/storage";
 import { LEVELS } from "../data/vocab";
 import { buildQueue, dayKey, levelProgress, streak, type SrsState } from "../lib/srs";
 import type { Settings } from "../lib/storage";
@@ -30,6 +31,16 @@ export function Home(props: {
   const steps = useMemo(() => dayPlan(queue, subs.map((s) => s.at), settings.newPerDay, new Date(), srs.reviewsByDay[dayKey(new Date())] ?? 0),
     [queue, subs, settings.newPerDay, srs]);
   const nowIdx = steps.findIndex((s) => !s.done);
+  // Daha önce "bitti" görülmemiş adımlar bu açılışta kalemle çizilir; görülenler hatırlanır.
+  const todayKey = dayKey(new Date());
+  const [justDone] = useState(() => {
+    const seen = load<{ day: string; ids: string[] }>(browserKV, "seenDone", { day: "", ids: [] });
+    const prev = seen.day === todayKey ? seen.ids : [];
+    return new Set(steps.filter((s) => s.done && !s.skipped && !prev.includes(s.id)).map((s) => s.id));
+  });
+  useEffect(() => {
+    save(browserKV, "seenDone", { day: todayKey, ids: steps.filter((s) => s.done && !s.skipped).map((s) => s.id) });
+  }, [steps, todayKey]);
   const allDone = nowIdx < 0;
   const left = steps.reduce((a, s) => a + s.minutes, 0);
   const progress = useMemo(() => levelProgress(srs), [srs]);
@@ -72,7 +83,7 @@ export function Home(props: {
 
       <ol className="plan">
         {steps.map((s, i) => {
-          const state = s.skipped ? "skip" : s.done ? "done" : i === nowIdx ? "now" : "";
+          const state = s.skipped ? "skip" : s.done ? `done${justDone.has(s.id) ? " just-done" : ""}` : i === nowIdx ? "now" : "";
           return (
             <li key={s.id} className={`step ${state}`}>
               <span className="n" aria-hidden>{i + 1}</span>
@@ -98,7 +109,7 @@ export function Home(props: {
           <h3 id="fix-h">Son düzeltme</h3>
           {lastFix?.result ? (
             <>
-              <PenLine sentence={lastFix.sentence} fixes={lastFix.result.errors} />
+              <PenLine sentence={lastFix.sentence} fixes={lastFix.result.errors} corrected={lastFix.result.corrected} />
               <p className="pen-note" style={{ margin: 0 }}>{lastFix.result.errors[0].explanation_tr}</p>
             </>
           ) : (

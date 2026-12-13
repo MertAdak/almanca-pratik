@@ -1,3 +1,5 @@
+mod claude_code;
+
 use keyring::{Entry, Error};
 
 // Anthropic API anahtarı işletim sisteminin anahtar deposunda tutulur (macOS: Anahtar Zinciri).
@@ -36,7 +38,12 @@ fn set_api_key(key: String) -> Result<(), String> {
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
-        .invoke_handler(tauri::generate_handler![get_api_key, set_api_key])
+        .invoke_handler(tauri::generate_handler![
+            get_api_key,
+            set_api_key,
+            claude_code::claude_code_version,
+            claude_code::claude_code_check
+        ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }

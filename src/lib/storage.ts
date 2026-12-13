@@ -1,17 +1,21 @@
 import type { Level } from "../data/vocab";
 
 export type ClaudeModel = "claude-opus-5-5" | "claude-haiku-5-5";
+/** Cümle kontrolü yolu: Claude Pro üyeliği (Claude Code üzerinden) ya da API anahtarı. */
+export type Checker = "claude-code" | "api";
 
 export interface Settings {
   levels: Level[];
   newPerDay: number;
   model: ClaudeModel;
+  checker: Checker;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
   levels: ["B2"],
   newPerDay: 10,
   model: "claude-opus-5-5",
+  checker: "claude-code",
 };
 
 /** Basit anahtar–değer deposu. Testlerde bellek içi sürüm kullanılır. */
