@@ -26,32 +26,78 @@ export function isIrregular(w: Word): boolean {
 const norm = (s: string) =>
   s.trim().toLowerCase().replace(/\s+/g, " ").replace(/ß/g, "ss")
     .replace(/ae/g, "ä").replace(/oe/g, "ö").replace(/ue/g, "ü")
-    .replace(/^(er|sie|es|man) /, "");
+    .replace(/^(ich|du|er|sie|es|wir|ihr|man) /, "");
+
+/** Kişiler; çekim dizilerindeki sıra budur. */
+export const PERSONS = ["ich", "du", "er/sie/es", "wir", "ihr", "sie/Sie"] as const;
+export type Person = 0 | 1 | 2 | 3 | 4 | 5;
+export const ER: Person = 2;
+
+/**
+ * Präteritum'un kişiye göre kabul edilen biçimleri; veri setindeki 3. tekil biçimden kuralla üretilir.
+ * -e ile biten (zayıf: spielte, wurde): -st, -n, -t. Güçlü (ging): ich/er eksiz; du -st, wir/sie -en, ihr -t;
+ * kökü t/d ile bitende du -est (fandest; fandst da kabul) ve ihr -et (fandet); s/ß/z ile bitende du -est (aßest).
+ * Ayrılan ön ek sona kalır: fuhr ab → fuhren ab.
+ */
+export function preteriteFor(w: Word, person: Person): string[] {
+  const [t, ...particle] = (w.v?.pt ?? "").split(" ");
+  const tail = particle.length ? ` ${particle.join(" ")}` : "";
+  let forms: string[];
+  if (t.endsWith("e")) {
+    forms = [[t], [`${t}st`], [t], [`${t}n`], [`${t}t`], [`${t}n`]][person];
+  } else {
+    const td = /[td]$/.test(t);
+    const sz = /[sßxz]$/.test(t);
+    forms = [
+      [t],
+      td ? [`${t}est`, `${t}st`] : sz ? [`${t}est`] : [`${t}st`],
+      [t],
+      [`${t}en`],
+      [td ? `${t}et` : `${t}t`],
+      [`${t}en`],
+    ][person];
+  }
+  return forms.map((f) => f + tail);
+}
+
+const AUX_FORMS = {
+  haben: ["habe", "hast", "hat", "haben", "habt", "haben"],
+  sein: ["bin", "bist", "ist", "sind", "seid", "sind"],
+} as const;
 
 export interface FormCheck { ok: boolean; expected: string; hint?: string }
 
-/** Kabul edilen Perfekt biçimleri: yardımcı fiil haben/sein ise ikisi de. */
-export function perfectForms(w: Word): string[] {
+/** Kabul edilen Perfekt biçimleri (kişiye göre); yardımcı fiil haben/sein ise ikisi de. */
+export function perfectForms(w: Word, person: Person = ER): string[] {
   const p2 = w.v?.p2 ?? "";
   const aux = w.v?.aux ?? "haben";
-  return [aux.includes("haben") ? `hat ${p2}` : null, aux.includes("sein") ? `ist ${p2}` : null].filter((x): x is string => !!x);
+  return (["haben", "sein"] as const).filter((a) => aux.includes(a)).map((a) => `${AUX_FORMS[a][person]} ${p2}`);
 }
 
-/** Yazılan Präteritum ve Perfekt'i (er/sie/es) kontrol eder; zamir yazmak isteğe bağlı. */
-export function checkVerbForms(w: Word, pt: string, pf: string): { pt: FormCheck; pf: FormCheck } {
-  const expectedPt = w.v?.pt ?? "";
-  const pfs = perfectForms(w);
-  const ptOk = norm(pt) === norm(expectedPt);
+/** Tek bir kişinin Präteritum'unu kontrol eder. */
+export function checkPreterite(w: Word, person: Person, typed: string): FormCheck {
+  const accepted = preteriteFor(w, person);
+  return { ok: accepted.some((f) => norm(f) === norm(typed)), expected: accepted[0] };
+}
+
+/** Yazılan Präteritum ve Perfekt'i verilen kişi için kontrol eder; zamir yazmak isteğe bağlı. */
+export function checkVerbForms(w: Word, pt: string, pf: string, person: Person = ER): { pt: FormCheck; pf: FormCheck } {
+  const pfs = perfectForms(w, person);
   const typedPf = norm(pf);
   const pfOk = pfs.some((f) => norm(f) === typedPf);
   let hint: string | undefined;
   if (!pfOk) {
     const p2 = norm(w.v?.p2 ?? "");
     const [aux, ...rest] = typedPf.split(" ");
+    const right = pfs.map((f) => f.split(" ")[0]);
+    const anyAux = [...AUX_FORMS.haben, ...AUX_FORMS.sein] as string[];
     if (typedPf === p2) hint = "Yardımcı fiil eksik";
-    else if (rest.join(" ") === p2 && (aux === "hat" || aux === "ist")) hint = `Yardımcı fiil: ${pfs.map((f) => f.split(" ")[0]).join(" / ")}`;
+    else if (rest.join(" ") === p2 && anyAux.includes(aux)) {
+      const sameFamily = (w.v?.aux ?? "haben").split("/").some((a) => (AUX_FORMS[a as "haben" | "sein"] as readonly string[]).includes(aux));
+      hint = sameFamily ? `Yardımcı fiilin çekimi: ${right.join(" / ")}` : `Yardımcı fiil: ${right.join(" / ")}`;
+    }
   }
-  return { pt: { ok: ptOk, expected: expectedPt }, pf: { ok: pfOk, expected: pfs.join(" / "), hint } };
+  return { pt: checkPreterite(w, person, pt), pf: { ok: pfOk, expected: pfs.join(" / "), hint } };
 }
 
 /** Günde açılan yeni fiil formu kartı sayısı. */

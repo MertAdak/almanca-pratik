@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { WORDS, type Word } from "../../data/vocab";
-import { AUX_VERBS, buildVerbQueue, checkVerbForms, isIrregular, regularPreterite, VERBS } from "../verbs";
+import { AUX_VERBS, buildVerbQueue, checkPreterite, checkVerbForms, isIrregular, perfectForms, preteriteFor, regularPreterite, VERBS, type Person } from "../verbs";
 import { cardKey, EMPTY_STATE, grade, Rating } from "../srs";
 
 const byLemma = (l: string) => WORDS.find((w) => w.l === l && w.p === "verb")!;
@@ -11,6 +11,14 @@ describe("veri", () => {
     expect(byLemma("müssen").v?.pt).toBe("musste");
     expect(byLemma("aufpassen").v?.pt).toBe("passte auf");
     expect(byLemma("heißen").v?.pt).toBe("hieß");
+    expect(byLemma("essen").v?.pt).toBe("aß");
+    expect(byLemma("wissen").v?.p2).toBe("gewusst");
+    expect(byLemma("ausschließen").v?.pt).toBe("schloss aus");
+    expect(byLemma("müssen").v?.pr).toBe("muss");
+    expect(byLemma("reißen").v?.pt).toBe("riss");
+    expect(byLemma("lassen").v?.pt).toBe("ließ");
+    expect(byLemma("sitzen").v?.pt).toBe("saß");
+    expect(byLemma("wissen").v?.pr).toBe("weiß");
   });
   it("haben/sein turunda yalnızca doğrulanmış fiiller", () => {
     expect(AUX_VERBS.length).toBeGreaterThan(300);
@@ -71,3 +79,37 @@ describe("buildVerbQueue", () => {
     expect(s.newIntroduced["2026-12-13"]).toBeUndefined();
   });
 });
+
+describe("kişiye göre Präteritum", () => {
+  const all = (l: string) => ([0, 1, 2, 3, 4, 5] as Person[]).map((p) => preteriteFor(byLemma(l), p)[0]);
+  it.each([
+    ["gehen", ["ging", "gingst", "ging", "gingen", "gingt", "gingen"]],
+    ["spielen", ["spielte", "spieltest", "spielte", "spielten", "spieltet", "spielten"]],
+    ["finden", ["fand", "fandest", "fand", "fanden", "fandet", "fanden"]],
+    ["essen", ["aß", "aßest", "aß", "aßen", "aßt", "aßen"]],
+    ["sein", ["war", "warst", "war", "waren", "wart", "waren"]],
+    ["werden", ["wurde", "wurdest", "wurde", "wurden", "wurdet", "wurden"]],
+    ["müssen", ["musste", "musstest", "musste", "mussten", "musstet", "mussten"]],
+    ["abfahren", ["fuhr ab", "fuhrst ab", "fuhr ab", "fuhren ab", "fuhrt ab", "fuhren ab"]],
+    ["bitten", ["bat", "batest", "bat", "baten", "batet", "baten"]],
+  ])("%s", (l, forms) => {
+    expect(all(l)).toEqual(forms);
+  });
+  it("du fandst da kabul", () => {
+    expect(checkPreterite(byLemma("finden"), 1, "du fandst").ok).toBe(true);
+    expect(checkPreterite(byLemma("gehen"), 1, "ging").ok).toBe(false);
+  });
+});
+
+describe("kişiye göre Perfekt", () => {
+  it("yardımcı fiili kişiye göre çeker", () => {
+    expect(perfectForms(byLemma("gehen"), 1)).toEqual(["bist gegangen"]);
+    expect(perfectForms(byLemma("spielen"), 4)).toEqual(["habt gespielt"]);
+  });
+  it("çekim ile yardımcı fiil hatasını ayırır", () => {
+    expect(checkVerbForms(byLemma("gehen"), "gingst", "du ist gegangen", 1).pf.hint).toBe("Yardımcı fiilin çekimi: bist");
+    expect(checkVerbForms(byLemma("gehen"), "gingst", "du hast gegangen", 1).pf.hint).toBe("Yardımcı fiil: bist");
+    expect(checkVerbForms(byLemma("gehen"), "gingst", "du bist gegangen", 1)).toMatchObject({ pt: { ok: true }, pf: { ok: true } });
+  });
+});
+

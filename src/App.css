@@ -249,8 +249,10 @@ h3 { font-size: .82rem; font-weight: 700; color: var(--ink-2); margin: 0 0 8px; 
 
 /* Fiiller */
 .forms { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 460px; text-align: left; }
-.form-row { display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: 10px; }
+.form-row { display: grid; grid-template-columns: 130px 1fr; align-items: center; gap: 10px; }
 .form-label { font-size: .85rem; font-weight: 700; color: var(--ink-2); }
+.person { padding: 4px 12px; border: 1.5px dashed var(--ink-2); border-radius: 8px; color: var(--ink-2); }
+.person b { color: var(--ink); font-size: 1.05rem; }
 .forms .pen-line { line-height: 1.5; }
 .grade.suggested { box-shadow: inset 0 0 0 2px var(--ink); }
 .toggle { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; }

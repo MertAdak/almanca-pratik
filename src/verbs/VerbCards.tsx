@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { Grade } from "ts-fsrs";
 import { grade, previewIntervals, Rating, type QueueItem, type SrsState } from "../lib/srs";
 import type { Settings } from "../lib/storage";
-import { buildVerbQueue, checkVerbForms, isIrregular, VERB_NEW_PER_DAY, type VerbPrefs } from "../lib/verbs";
+import { buildVerbQueue, checkVerbForms, isIrregular, PERSONS, VERB_NEW_PER_DAY, type Person, type VerbPrefs } from "../lib/verbs";
 import { Lemma } from "../components/WordDetails";
 import { Stamp } from "../components/Pen";
 
@@ -48,7 +48,10 @@ export function VerbCards(props: {
   const pfRef = useRef<HTMLInputElement>(null);
   const item = queue[0];
   const w = item?.word;
-  const result = useMemo(() => (w && checked ? checkVerbForms(w, pt, pf) : null), [w, checked, pt, pf]);
+  // Her kartta kişi rastgele değişir; böylece zamanla her fiil farklı eklerle yazılır.
+  const person = useMemo(() => Math.floor(Math.random() * 6) as Person, [w?.id, done]); // eslint-disable-line react-hooks/exhaustive-deps
+  const pron = PERSONS[person];
+  const result = useMemo(() => (w && checked ? checkVerbForms(w, pt, pf, person) : null), [w, checked, pt, pf, person]);
   const intervals = useMemo(() => (item ? previewIntervals(srs, item.word.id, "verb-forms") : null), [item, srs]);
   const total = done + queue.length;
 
@@ -105,23 +108,24 @@ export function VerbCards(props: {
       <div className="card" key={`${w.id}|${done}`}>
         <Lemma word={w} />
         <div className="meaning">{w.tr.slice(0, 3).join(", ")}</div>
+        <div className="person">Kişi: <b lang="de">{pron}</b></div>
         {!checked ? (
           <form className="forms" onSubmit={(e) => { e.preventDefault(); setChecked(true); }}>
             <label className="form-row">
               <span className="form-label">Präteritum</span>
-              <input autoFocus lang="de" placeholder="er/sie/es …" value={pt} onChange={(e) => setPt(e.target.value)}
+              <input autoFocus lang="de" placeholder={`${pron} …`} value={pt} onChange={(e) => setPt(e.target.value)}
                 onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); pfRef.current?.focus(); } }} />
             </label>
             <label className="form-row">
               <span className="form-label">Perfekt</span>
-              <input ref={pfRef} lang="de" placeholder="er/sie/es hat/ist …" value={pf} onChange={(e) => setPf(e.target.value)} />
+              <input ref={pfRef} lang="de" placeholder={`${pron} … (haben/sein + Partizip II)`} value={pf} onChange={(e) => setPf(e.target.value)} />
             </label>
             <button type="submit" className="sr-only">Kontrol et</button>
           </form>
         ) : result ? (
           <div className="reveal forms" aria-live="polite">
-            <FormRow label="Präteritum" typed={pt} {...result.pt} />
-            <FormRow label="Perfekt" typed={pf} {...result.pf} />
+            <FormRow label={`Präteritum · ${pron}`} typed={pt} {...result.pt} />
+            <FormRow label={`Perfekt · ${pron}`} typed={pf} {...result.pf} />
             {w.v?.g ? <p className="small muted" style={{ margin: 0 }}>Bu fiilde haben/sein kuralla tahmin edildi; emin değilsen sözlüğe bak.</p> : null}
           </div>
         ) : null}

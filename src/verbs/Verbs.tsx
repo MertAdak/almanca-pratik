@@ -5,11 +5,12 @@ import { AUX_VERBS, buildVerbQueue, DEFAULT_VERB_PREFS, isIrregular, VERB_NEW_PE
 import { loadGameStats } from "../games/pick";
 import { AuxRound } from "./AuxRound";
 import { VerbCards } from "./VerbCards";
+import { TableRound } from "./TableRound";
 
 export const loadVerbPrefs = () => load<VerbPrefs>(browserKV, "verbPrefs", DEFAULT_VERB_PREFS);
 
 export function Verbs(props: { settings: Settings; srs: SrsState; setSrs: (s: SrsState) => void; start?: "cards" }) {
-  const [mode, setMode] = useState<"home" | "cards" | "aux">(props.start ?? "home");
+  const [mode, setMode] = useState<"home" | "cards" | "aux" | "table">(props.start ?? "home");
   const [prefs, setPrefsState] = useState<VerbPrefs>(loadVerbPrefs);
   const setPrefs = (p: VerbPrefs) => { save(browserKV, "verbPrefs", p); setPrefsState(p); };
   const { settings, srs } = props;
@@ -25,10 +26,11 @@ export function Verbs(props: { settings: Settings; srs: SrsState; setSrs: (s: Sr
 
   if (mode === "cards") return <VerbCards {...props} prefs={prefs} onDone={() => setMode("home")} onAux={() => setMode("aux")} />;
   if (mode === "aux") return <AuxRound {...props} onBack={() => setMode("home")} />;
+  if (mode === "table") return <TableRound {...props} onBack={() => setMode("home")} />;
 
   const due = queue.filter((q) => !q.isNew).length;
   const fresh = queue.length - due;
-  const auxBest = loadGameStats().best.aux;
+  const { aux: auxBest, table: tableBest } = loadGameStats().best;
   return (
     <>
       <header className="page-head"><h2>Fiiller</h2></header>
@@ -42,7 +44,7 @@ export function Verbs(props: { settings: Settings; srs: SrsState; setSrs: (s: Sr
           <span className="n" aria-hidden>1</span>
           <span className="t">
             <b>Fiil formları</b>
-            <span>{queue.length ? `${due ? `${due} tekrar` : ""}${due && fresh ? " · " : ""}${fresh ? `${fresh} yeni fiil` : ""}` : "Bugünlük bitti"} · Präteritum ve Perfekt'i yaz</span>
+            <span>{queue.length ? `${due ? `${due} tekrar` : ""}${due && fresh ? " · " : ""}${fresh ? `${fresh} yeni fiil` : ""}` : "Bugünlük bitti"} · her kartta farklı bir kişi için Präteritum ve Perfekt</span>
           </span>
           <span className="min">{queue.length ? `~${Math.ceil(queue.length * 0.7)} dk` : "bitti"}</span>
           {queue.length ? <button className="go" onClick={() => setMode("cards")}>Başla</button> : <span />}
@@ -55,6 +57,15 @@ export function Verbs(props: { settings: Settings; srs: SrsState; setSrs: (s: Sr
           </span>
           <span className="min">{auxBest != null ? `En iyi: ${auxBest}/15` : ""}</span>
           <button onClick={() => setMode("aux")}>Oyna</button>
+        </li>
+        <li className="step">
+          <span className="n" aria-hidden>3</span>
+          <span className="t">
+            <b>Präteritum tablosu</b>
+            <span>4 düzensiz fiil, altı kişinin hepsi (ich … sie). Tuzaklı fiiller öncelikli: fandest, aßest, wart.</span>
+          </span>
+          <span className="min">{tableBest != null ? `En iyi: ${tableBest}/24` : ""}</span>
+          <button onClick={() => setMode("table")}>Oyna</button>
         </li>
       </ol>
     </>
