@@ -8,7 +8,8 @@ import { Stamp } from "../components/Pen";
 import { loadGameStats, recordRound } from "../games/pick";
 
 const ROUND = 15;
-const OK_MS = 700, BAD_MS = 2000;
+/** Doğruda kısa bir duraklama; yanlışta kullanıcı Boşluk/Enter ya da "Devam" ile geçer. */
+const OK_MS = 700;
 type Aux = "haben" | "sein";
 const SHORT: Record<Aux, string> = { haben: "hat", sein: "ist" };
 
@@ -50,15 +51,24 @@ export function AuxRound(props: { settings: Settings; srs: SrsState; setSrs: (s:
       const s = markWeak(props.srs, w.id, new Date(), "verb-forms");
       if (s !== props.srs) props.setSrs(s);
     }
-    setTimeout(() => {
-      setFeedback(null);
-      if (i + 1 >= words.length) setOver({ record: recordRound("aux", nextScore, false) });
-      else setI(i + 1);
-    }, ok ? OK_MS : BAD_MS);
+    if (ok) setTimeout(() => advance(nextScore), OK_MS);
+  }
+
+  /** Sonraki fiile geç (yanlıştan sonra kullanıcı ister). */
+  function advance(currentScore = score) {
+    setFeedback(null);
+    if (i + 1 >= words.length) setOver({ record: recordRound("aux", currentScore, false) });
+    else setI(i + 1);
   }
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
+      if (over) return;
+      // Yanlış cevaptan sonra düzeltme okunana kadar bekle: Boşluk ya da Enter ile devam.
+      if (feedback && !feedback.ok) {
+        if (e.key === " " || e.key === "Enter") { e.preventDefault(); advance(); }
+        return;
+      }
       const a: Aux | undefined = e.key === "ArrowLeft" || e.key === "1" ? "haben" : e.key === "ArrowRight" || e.key === "2" ? "sein" : undefined;
       if (!a || over) return;
       e.preventDefault();
@@ -127,6 +137,11 @@ export function AuxRound(props: { settings: Settings; srs: SrsState; setSrs: (s:
           </button>
         ))}
       </div>
+      {feedback && !feedback.ok ? (
+        <div className="actions">
+          <button className="primary wide" autoFocus onClick={() => advance()}>Devam <kbd>Boşluk</kbd></button>
+        </div>
+      ) : null}
     </>
   );
 }
