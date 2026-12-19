@@ -2,7 +2,7 @@ mod claude_code;
 
 use keyring::{Entry, Error};
 
-// Anthropic API anahtarı işletim sisteminin anahtar deposunda tutulur (macOS: Anahtar Zinciri).
+// Anthropic API anahtarı işletim sisteminin anahtar deposunda tutulur (macOS: Anahtar Zinciri, Windows: Kimlik Bilgisi Yöneticisi).
 const SERVICE: &str = "app.almancapratik.desktop";
 const ACCOUNT: &str = "anthropic-api-key";
 

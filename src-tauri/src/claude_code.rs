@@ -10,6 +10,7 @@ use tokio::process::Command;
 const TIMEOUT: Duration = Duration::from_secs(120);
 
 /// Masaüstü uygulamaları kabuğun PATH'ini almaz; bilinen kurulum yerlerine bakılır.
+#[cfg(not(windows))]
 fn find_claude() -> Option<PathBuf> {
     let home = std::env::var_os("HOME").map(PathBuf::from);
     let mut candidates: Vec<PathBuf> = Vec::new();
@@ -25,11 +26,42 @@ fn find_claude() -> Option<PathBuf> {
     candidates.into_iter().find(|p| p.is_file())
 }
 
+/// Windows'ta yalnızca `claude.exe` çalıştırılır: `.cmd` sarmalayıcısı satır sonu ve tırnak içeren
+/// argümanları (sistem prompt'u, şema) taşıyamaz.
+#[cfg(windows)]
+fn find_claude() -> Option<PathBuf> {
+    // npm ile kurulumda gerçek exe paketin içindedir.
+    const NPM_EXE: &str = r"node_modules\@anthropic-ai\claude-code\bin\claude.exe";
+    let mut candidates: Vec<PathBuf> = Vec::new();
+    if let Some(home) = std::env::var_os("USERPROFILE").map(PathBuf::from) {
+        candidates.push(home.join(r".local\bin\claude.exe"));
+    }
+    if let Some(appdata) = std::env::var_os("APPDATA").map(PathBuf::from) {
+        candidates.push(appdata.join("npm").join(NPM_EXE));
+    }
+    if let Some(paths) = std::env::var_os("PATH") {
+        for dir in std::env::split_paths(&paths) {
+            candidates.push(dir.join("claude.exe"));
+            candidates.push(dir.join(NPM_EXE));
+        }
+    }
+    candidates.into_iter().find(|p| p.is_file())
+}
+
+fn claude_command(bin: PathBuf) -> Command {
+    #[allow(unused_mut)]
+    let mut cmd = Command::new(bin);
+    // Her kontrolde konsol penceresi açılıp kapanmasın (CREATE_NO_WINDOW).
+    #[cfg(windows)]
+    cmd.creation_flags(0x0800_0000);
+    cmd
+}
+
 /// Kurulu sürüm (ör. "2.1.300 (Claude Code)"); bulunamazsa hata "CLAUDE_NOT_FOUND".
 #[tauri::command]
 pub async fn claude_code_version() -> Result<String, String> {
     let bin = find_claude().ok_or("CLAUDE_NOT_FOUND")?;
-    let out = tokio::time::timeout(Duration::from_secs(15), Command::new(bin).arg("--version").kill_on_drop(true).output())
+    let out = tokio::time::timeout(Duration::from_secs(15), claude_command(bin).arg("--version").kill_on_drop(true).output())
         .await
         .map_err(|_| "TIMEOUT".to_string())?
         .map_err(|e| e.to_string())?;
@@ -40,7 +72,7 @@ pub async fn claude_code_version() -> Result<String, String> {
 #[tauri::command]
 pub async fn claude_code_check(system: String, prompt: String, schema: String, model: String) -> Result<String, String> {
     let bin = find_claude().ok_or("CLAUDE_NOT_FOUND")?;
-    let child = Command::new(bin)
+    let child = claude_command(bin)
         // Proje CLAUDE.md dosyaları yüklenmesin diye boş bir klasörde çalıştırılır.
         .current_dir(std::env::temp_dir())
         .args(["-p", "--output-format", "json", "--json-schema", &schema])

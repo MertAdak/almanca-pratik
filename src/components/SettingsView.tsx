@@ -1,6 +1,8 @@
 import { useRef, useState } from "react";
+import { COVERS } from "../lib/covers";
 import { MODEL_LABELS, MODEL_LABELS_PRO } from "../lib/claude";
 import { claudeCodeStatus, INSTALL_COMMAND } from "../lib/claudeCode";
+import { isWindows, KEY_STORE, TERMINAL } from "../lib/platform";
 import { browserKV, exportAll, importAll, type ClaudeModel, type Settings } from "../lib/storage";
 
 interface PendingRestore { name: string; json: string; cards: number }
@@ -28,7 +30,7 @@ export function SettingsView(props: {
       setKeyMsg(keyDraft ? "Anahtar kaydedildi." : "Anahtar silindi.");
       setKeyDraft(null);
     } catch {
-      setKeyMsg("Anahtar Anahtar Zinciri'ne kaydedilemedi. macOS izin sorduysa izin verip tekrar dene.");
+      setKeyMsg(`Anahtar kaydedilemedi (${KEY_STORE}).${isWindows ? "" : " macOS izin sorduysa izin ver."} Tekrar dene.`);
     }
   }
 
@@ -71,11 +73,20 @@ export function SettingsView(props: {
           onChange={(e) => props.setSettings({ ...settings, newPerDay: Math.min(100, Math.max(0, Number(e.target.value) || 0)) })} />
       </label>
 
+      <h3>Görünüm</h3>
+      <div className="swatches" role="group" aria-label="Kenar çubuğu rengi">
+        {COVERS.map((c) => (
+          <button key={c.id} aria-pressed={settings.cover === c.id} onClick={() => props.setSettings({ ...settings, cover: c.id })}>
+            <i style={{ background: c.swatch }} aria-hidden />{c.label}
+          </button>
+        ))}
+      </div>
+
       <h3>Cümle kontrolü</h3>
       <div className="choice" role="radiogroup" aria-label="Cümle kontrolü yolu">
         <label>
           <input type="radio" name="checker" checked={pro} onChange={() => props.setSettings({ ...settings, checker: "claude-code" })} />
-          <span><b>Claude Pro üyeliğim</b><span className="small muted">Bu Mac'te kurulu Claude Code ile; ek ücret yok, Pro sınırından yer.</span></span>
+          <span><b>Claude Pro üyeliğim</b><span className="small muted">Bu bilgisayarda kurulu Claude Code ile; ek ücret yok, Pro sınırından yer.</span></span>
         </label>
         <label>
           <input type="radio" name="checker" checked={!pro} onChange={() => props.setSettings({ ...settings, checker: "api" })} />
@@ -91,7 +102,7 @@ export function SettingsView(props: {
       {pro ? (
         <>
           <p className="small muted">
-            Bir kez kurulum: Terminal'de <code>{INSTALL_COMMAND}</code> çalıştır, sonra <code>claude</code> yazıp Pro
+            Bir kez kurulum: {TERMINAL}'de <code>{INSTALL_COMMAND}</code> çalıştır, sonra <code>claude</code> yazıp Pro
             hesabınla giriş yap. Uygulama giriş bilgilerine dokunmaz; Claude Code kendi oturumunu kullanır.
           </p>
           <div className="row start">
@@ -104,8 +115,8 @@ export function SettingsView(props: {
       ) : (
         <>
       <p className="small muted">
-        API, claude.ai aboneliğinden ayrı ve kullandıkça ücretlendirilir. Anahtar bu bilgisayarın Anahtar
-        Zinciri'nde saklanır, yedeğe yazılmaz ve sadece Anthropic'e gönderilir.
+        API, claude.ai aboneliğinden ayrı ve kullandıkça ücretlendirilir. Anahtar bu bilgisayarda
+        güvenli depoda ({KEY_STORE}) saklanır, yedeğe yazılmaz ve sadece Anthropic'e gönderilir.
       </p>
       {props.apiKeyError ? <div className="bad small" role="alert">{props.apiKeyError}</div> : null}
       <label className="field">

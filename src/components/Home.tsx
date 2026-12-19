@@ -4,6 +4,7 @@ import { LEVELS } from "../data/vocab";
 import { buildQueue, dayKey, levelProgress, streak, type SrsState } from "../lib/srs";
 import type { Settings } from "../lib/storage";
 import { topErrors, type Submission } from "../lib/store";
+import { dayLabel, FIX_DAYS, recentFixes } from "../lib/history";
 import { dayPlan, type StepId } from "../lib/plan";
 import type { Tab } from "../App";
 import type { ReviewMode } from "./Review";
@@ -53,7 +54,7 @@ export function Home(props: {
   const allDone = nowIdx < 0;
   const left = steps.reduce((a, s) => a + s.minutes, 0);
   const progress = useMemo(() => levelProgress(srs), [srs]);
-  const lastFix = useMemo(() => [...subs].reverse().find((s) => s.result?.errors.length), [subs]);
+  const [lastFix, ...olderFixes] = useMemo(() => recentFixes(subs), [subs]);
   const errs = topErrors(subs);
   const xp = xpOn(new Date());
   const week = xpWeek();
@@ -128,8 +129,23 @@ export function Home(props: {
               <p className="pen-note" style={{ margin: 0 }}>{lastFix.result.errors[0].explanation_tr}</p>
             </>
           ) : (
-            <p className="small muted" style={{ margin: 0 }}>Claude'un düzelttiği cümleler burada, kırmızı kalemle görünür.</p>
+            <p className="small muted" style={{ margin: 0 }}>Son {FIX_DAYS} günde Claude'un düzelttiği cümleler burada, kırmızı kalemle görünür.</p>
           )}
+          {olderFixes.length ? (
+            <details className="fix-history">
+              <summary>Son {FIX_DAYS} günün diğer düzeltmeleri ({olderFixes.length})</summary>
+              {olderFixes.map((f, i) => {
+                const day = dayLabel(f.at);
+                return (
+                  <div key={f.at}>
+                    {i === 0 || dayLabel(olderFixes[i - 1].at) !== day ? <div className="fix-day">{day}</div> : null}
+                    <PenLine sentence={f.sentence} fixes={f.result!.errors} corrected={f.result!.corrected} />
+                    {f.result!.errors.map((e, j) => <p key={j} className="small muted" style={{ margin: 0 }}>{e.explanation_tr}</p>)}
+                  </div>
+                );
+              })}
+            </details>
+          ) : null}
           {errs.length ? (
             <p className="small muted" style={{ margin: "8px 0 0" }}>
               En sık: {errs.slice(0, 3).map(([t, n]) => `${t.replace(/_/g, " ")} (${n})`).join(", ")}

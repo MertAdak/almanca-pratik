@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { SUBMIT_KEYS } from "../lib/platform";
 import { WORDS, type Word } from "../data/vocab";
 import { ClaudeError, type SentenceCheck } from "../lib/claude";
 import { canCheck, checkWith } from "../lib/check";
@@ -115,7 +116,7 @@ export function Writing(props: { settings: Settings; apiKey: string; srs: SrsSta
         />
         <div className="row">
           <button className="primary" disabled={busy || !text.trim() || text === sent} onClick={submit}>
-            {busy ? "Kontrol ediliyor…" : hasKey ? "Kontrol et" : "Kaydet"} <kbd>⌘↵</kbd>
+            {busy ? "Kontrol ediliyor…" : hasKey ? "Kontrol et" : "Kaydet"} <kbd>{SUBMIT_KEYS}</kbd>
           </button>
           {result && !ok ? (
             <button onClick={() => { setResult(null); }}>Düzeltip tekrar dene</button>

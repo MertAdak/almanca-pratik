@@ -4,7 +4,7 @@ Bu dosya, bu repoda çalışan Claude oturumları için proje bağlamıdır. Yol
 
 ## Proje
 
-Almanca Pratik: Türkçe konuşan bir öğrencinin (Mert) A1–C1 Almanca kelime, fiil zamanları, gramer ve konuşma çalışması için kişisel masaüstü uygulaması. Önce macOS masaüstü, ileride telefon.
+Almanca Pratik: Türkçe konuşan bir öğrencinin (Mert) A1–C1 Almanca kelime, fiil zamanları, gramer ve konuşma çalışması için kişisel masaüstü uygulaması. Masaüstü: macOS ve Windows; ileride telefon.
 
 - Kullanıcıyla **Türkçe** konuş. Arayüz metinleri ve kod yorumları Türkçe; tanımlayıcılar (değişken, fonksiyon adları) İngilizce.
 - Kullanıcı data engineer, teknik açıdan güçlü. Kısa ve net açıklama yeterli.
@@ -15,7 +15,7 @@ Almanca Pratik: Türkçe konuşan bir öğrencinin (Mert) A1–C1 Almanca kelime
 
 | Katman | Seçim |
 | --- | --- |
-| Masaüstü kabuğu | Tauri 2 (`src-tauri/`); Rust tarafında sadece API anahtarı komutları (`get_api_key`, `set_api_key`, `keyring` crate) |
+| Masaüstü kabuğu | Tauri 2 (`src-tauri/`); Rust tarafında API anahtarı komutları (`get_api_key`, `set_api_key`, `keyring` crate) ve Claude Code komutları (`claude_code.rs`) |
 | Arayüz | React 19 + TypeScript + Vite, düz CSS (`src/App.css`) |
 | Aralıklı tekrar | `ts-fsrs` (FSRS v6), sarmalayıcı `src/lib/srs.ts` |
 | Kalıcı veri | Webview `localStorage`, `src/lib/storage.ts` içindeki `KV` arayüzü üzerinden (ileride SQLite'a taşınacak, bkz. PLAN.md) |
@@ -26,10 +26,16 @@ Almanca Pratik: Türkçe konuşan bir öğrencinin (Mert) A1–C1 Almanca kelime
 
 ```
 src/
-  App.tsx, App.css        sekmeler: Ana sayfa, Kartlar, Cümle yaz, Ayarlar
-  components/             Home, Review (kartlar), Writing (cümle yazma), SettingsView, WordDetails
+  App.tsx, App.css        sekmeler: Bugün, Kartlar, Fiiller, Cümle yaz, Oyunlar, Gramer, İlerleme, Ayarlar
+  components/             Home, Review (kartlar), Writing (cümle yazma), SettingsView, WordDetails, Pen
   data/vocab.json         10.510 kelime (A1–C1), scripts/prepare_vocab.py ile üretilir
   data/vocab.ts           Word tipi, LEVELS, WORDS, WORDS_BY_ID
+  data/examples*.json     Claude ile üretilen örnek cümleler ve çeviriler (scripts/*.mjs)
+  data/verb_fixes.json    veri setinde eksik fiil formları
+  data/grammar.json       gramer konuları ve soruları
+  grammar/, progress/     Gramer ve İlerleme sekmeleri
+  lib/covers.ts, history.ts, dashboard.ts, shuffle.ts  renk seçenekleri, son düzeltmeler, pano serileri, karıştırma
+  lib/xp.ts, voices.ts, diff.ts, check.ts  günlük XP, Almanca ses seçimi, dinle-yaz farkı, cümle kontrol yolu
   lib/srs.ts              kuyruk kurma, puanlama, ilerleme, seri
   lib/claude.ts           cümle kontrolü (structured output, zod şeması)
   lib/storage.ts          ayarlar, KV soyutlaması, yedekleme
@@ -39,22 +45,34 @@ src/
   lib/pen.ts, answer.ts   kırmızı kalem parçaları, yazılı cevap kontrolü
   lib/claudeCode.ts       Claude Pro yolu: Claude Code (claude -p) ile kontrol
   games/                  Oyunlar sekmesi: pick.ts (kelime seçimi, skorlar), Match, ArticleRain
-  verbs/                  Fiiller sekmesi: VerbCards (Präteritum/Perfekt kartları), AuxRound (haben/sein)
+  verbs/                  Fiiller sekmesi: Verbs, VerbCards (Präteritum/Perfekt kartları), AuxRound (haben/sein), TableRound (çekim tablosu), Patterns (desen grupları)
   lib/verbs.ts            fiil listesi, düzensiz tespiti, form kontrolü, fiil kart kuyruğu
+  lib/platform.ts         Windows/macOS ayrımı (arayüz metinleri, kısayol etiketi)
   lib/patterns.ts         düzensiz fiillerin ünlü desenleri (i–a–u …), desen grupları
 scripts/prepare_vocab.py  ham veri setini kompakt JSON'a çevirir
-src-tauri/                Tauri yapılandırması (tauri.conf.json, CSP), src/lib.rs (anahtar komutları)
+src-tauri/                Tauri yapılandırması (tauri.conf.json, CSP), src/lib.rs (anahtar komutları), src/claude_code.rs (claude -p; claude'u işletim sistemine göre bulur)
 ```
 
-## Çalıştırma (macOS)
+## Çalıştırma
 
-Bir kerelik:
+Bir kerelik (macOS):
 
 ```bash
 xcode-select --install
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh    # Rust (rustup)
 brew install node                                                 # Node 20+
 ```
+
+Bir kerelik (Windows, PowerShell):
+
+```powershell
+winget install Rustlang.Rustup      # Rust
+winget install OpenJS.NodeJS.LTS    # Node 20+
+```
+
+Ayrıca Visual Studio Build Tools ("Desktop development with C++") ve WebView2 gerekir (Windows 11'de hazır gelir).
+
+Repo OneDrive altındaysa `src-tauri/target` (birkaç GB) eşitlenir ve derleme sırasında dosya kilitlenebilir; `CARGO_TARGET_DIR` ortam değişkenini OneDrive dışına ayarla.
 
 Sonra:
 
@@ -64,7 +82,7 @@ npm run tauri dev      # masaüstü uygulaması, hot reload
 npm run dev            # sadece tarayıcı: http://localhost:1420
 npm test               # vitest
 npx tsc --noEmit       # tip kontrolü
-npm run tauri build    # .app/.dmg: src-tauri/target/release/bundle/
+npm run tauri build    # macOS: .app/.dmg, Windows: .msi/.exe; src-tauri/target/release/bundle/ (CARGO_TARGET_DIR ayarlıysa onun altında)
 ```
 
 Bir değişikliği bitirmeden önce `npm test` ve `npx tsc --noEmit` temiz geçmeli.
@@ -74,12 +92,12 @@ Bir değişikliği bitirmeden önce `npm test` ve `npx tsc --noEmit` temiz geçm
 - Kayıt şeması (`src/data/vocab.ts` → `Word`): `id`, `l` (lemma), `lv` (A1..C1), `p` (noun|verb|other), `tr[]` (Türkçe anlamlar), `a` (artikel), `pl` (çoğul), `v` (fiil formları: `pr` Präsens 3sg, `pt` Präteritum 3sg, `p2` Partizip II, `pf` Perfekt 3sg, `aux` haben/sein, `g` yardımcı fiil tahmini mi), `ex[]` (örnek cümle `de`/`en`), `u` (Türkçe anlam doğrulanmamış).
 - Kısa alan adları dosya boyutunu küçük tutmak için; yeni alan eklerken aynı stili koru ve `prepare_vocab.py` ile `Word` tipini birlikte güncelle.
 - Kaynaklar: Goethe A1/A2/B1 Wortliste, FreeDict deu-tur (GPL), german-nouns ve german-verbs-dict (CC BY-SA), FrequencyWords (CC BY-SA). B2/C1 seviyeleri frekansa göre **tahmin** (Goethe B2/C1 listesi yayınlamıyor).
-- Bilinen eksikler: B2/C1'de örnek cümle yok; 525 Türkçe anlam doğrulanmamış (`u`); 2.078 fiilde haben/sein kuralla tahmin edildi (`v.g`); FreeDict anlamları bazen hatalı.
+- Bilinen eksikler: örnek cümleler `scripts/gen_examples.mjs` ile tamamlanıyor (vocab.json'da değil, examples.json'da); 525 Türkçe anlam doğrulanmamış (`u`); 2.078 fiilde haben/sein kuralla tahmin edildi (`v.g`); FreeDict anlamları bazen hatalı.
 
 ## Lisans ve gizlilik
 
 - **Repo private kalmalı.** Goethe listesinden türetilen içerik herkese açık dağıtılamaz.
-- API anahtarı macOS Anahtar Zinciri'nde saklanır (`src/lib/secret.ts` → Rust `get_api_key`/`set_api_key`); ayarlara ve yedeğe yazılmaz, sadece Anthropic'e gönderilir. Sadece tarayıcıda (`npm run dev`) çalışırken `localStorage`'a düşer. Anahtarı asla koda, loglara veya repoya yazma.
+- API anahtarı işletim sisteminin güvenli deposunda (macOS Anahtar Zinciri, Windows Kimlik Bilgisi Yöneticisi) saklanır (`src/lib/secret.ts` → Rust `get_api_key`/`set_api_key`); ayarlara ve yedeğe yazılmaz, sadece Anthropic'e gönderilir. Sadece tarayıcıda (`npm run dev`) çalışırken `localStorage`'a düşer. Anahtarı asla koda, loglara veya repoya yazma.
 - Production CSP `tauri.conf.json` içinde: dışarıya sadece `https://api.anthropic.com`. Yeni bir dış adres gerekirse `connect-src`'a ekle.
 
 ## Claude API kullanımı
@@ -92,6 +110,7 @@ Bir değişikliği bitirmeden önce `npm test` ve `npx tsc --noEmit` temiz geçm
 
 ## Kurallar
 
+- macOS ve Windows birlikte desteklenir: yol, kabuk komutu, kısayol veya sistem adı içeren her değişikliği iki sistem için de yaz (`src/lib/platform.ts`, Rust'ta `cfg(windows)`).
 - Arayüz Türkçe; Almanca içerik olduğu gibi gösterilir. İsimlerde artikel rengi: der mavi, die kırmızı, das yeşil (`.art-der/.art-die/.art-das`).
 - SRS kart anahtarı `${wordId}|${direction}`; yeni kart tipleri (fiil formu, gramer) aynı `SrsState.cards` içinde ayrı bir yön/tip son ekiyle tutulmalı.
 - `localStorage` anahtarları `ap.v1.` önekli. Şema değişirse sürümü artır ve geçiş kodu yaz; kullanıcının ilerlemesini kaybetme.

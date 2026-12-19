@@ -22,7 +22,7 @@ const GAMES: { id: GameId; title: string; detail: string; best: (n: number) => s
   {
     id: "dictation",
     title: "Dinle-yaz",
-    detail: "Mac'in Almanca sesi bir kelime ya da kısa cümle okur, duyduğunu yazarsın. ↑ tekrar dinle, ⇧↑ yavaş.",
+    detail: "Bilgisayarın Almanca sesi bir kelime ya da kısa cümle okur, duyduğunu yazarsın. ↑ tekrar dinle, ⇧↑ yavaş.",
     best: (n) => `En iyi: ${n}/10`,
   },
 ];

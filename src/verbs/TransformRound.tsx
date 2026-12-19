@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { SUBMIT_KEYS } from "../lib/platform";
 import type { Word } from "../data/vocab";
 import { ClaudeError, type SentenceCheck } from "../lib/claude";
 import { canCheck, checkWith } from "../lib/check";
@@ -101,7 +102,7 @@ export function TransformRound(props: {
         />
         <div className="row">
           <button className="primary" disabled={busy || !text.trim() || text === sent} onClick={submit}>
-            {busy ? "Kontrol ediliyor…" : checkable ? "Kontrol et" : "Kaydet"} <kbd>⌘↵</kbd>
+            {busy ? "Kontrol ediliyor…" : checkable ? "Kontrol et" : "Kaydet"} <kbd>{SUBMIT_KEYS}</kbd>
           </button>
           <button onClick={next}>{result || selfCheck ? "Sonraki cümle" : "Başka cümle"}</button>
         </div>

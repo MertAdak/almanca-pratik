@@ -1,6 +1,6 @@
 import { invoke, isTauri } from "@tauri-apps/api/core";
 
-// Uygulamada API anahtarı işletim sisteminin anahtar deposunda (macOS: Anahtar Zinciri) tutulur.
+// Uygulamada API anahtarı işletim sisteminin anahtar deposunda (macOS: Anahtar Zinciri, Windows: Kimlik Bilgisi Yöneticisi) tutulur.
 // Sadece tarayıcıda (`npm run dev`) çalışırken o depo yok; o zaman localStorage kullanılır.
 const DEV_KEY = "ap.v1.apiKey";
 

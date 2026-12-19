@@ -1,0 +1,234 @@
+{
+ "de-00433": {
+  "pr": "möchte",
+  "pt": "wollte",
+  "p2": "gewollt",
+  "pf": "hat gewollt",
+  "aux": "haben",
+  "g": false
+ },
+ "de-00539": {
+  "pr": "ist zu",
+  "pt": "war zu",
+  "p2": "zu gewesen",
+  "pf": "ist zu gewesen",
+  "aux": "sein",
+  "g": false
+ },
+ "de-00753": {
+  "pr": "chattet",
+  "pt": "chattete",
+  "p2": "gechattet",
+  "pf": "hat gechattet",
+  "aux": "haben",
+  "g": false
+ },
+ "de-00758": {
+  "pr": "ist dabei",
+  "pt": "war dabei",
+  "p2": "dabei gewesen",
+  "pf": "ist dabei gewesen",
+  "aux": "sein",
+  "g": false
+ },
+ "de-00759": {
+  "pr": "ist dafür",
+  "pt": "war dafür",
+  "p2": "dafür gewesen",
+  "pf": "ist dafür gewesen",
+  "aux": "sein",
+  "g": false
+ },
+ "de-00796": {
+  "pr": "ist erkältet",
+  "pt": "war erkältet",
+  "p2": "erkältet gewesen",
+  "pf": "ist erkältet gewesen",
+  "aux": "sein",
+  "g": false
+ },
+ "de-00797": {
+  "pr": "ist erlaubt",
+  "pt": "war erlaubt",
+  "p2": "erlaubt gewesen",
+  "pf": "ist erlaubt gewesen",
+  "aux": "sein",
+  "g": false
+ },
+ "de-00804": {
+  "pr": "fährt ab",
+  "pt": "fuhr ab",
+  "p2": "abgefahren",
+  "pf": "ist abgefahren",
+  "aux": "sein",
+  "g": false
+ },
+ "de-00816": {
+  "pr": "ist fertig",
+  "pt": "war fertig",
+  "p2": "fertig gewesen",
+  "pf": "ist fertig gewesen",
+  "aux": "sein",
+  "g": false
+ },
+ "de-00820": {
+  "pr": "ist fit",
+  "pt": "war fit",
+  "p2": "fit gewesen",
+  "pf": "ist fit gewesen",
+  "aux": "sein",
+  "g": false
+ },
+ "de-00862": {
+  "pr": "ist gültig",
+  "pt": "war gültig",
+  "p2": "gültig gewesen",
+  "pf": "ist gültig gewesen",
+  "aux": "sein",
+  "g": false
+ },
+ "de-00879": {
+  "pr": "lädt herunter",
+  "pt": "lud herunter",
+  "p2": "heruntergeladen",
+  "pf": "hat heruntergeladen",
+  "aux": "haben",
+  "g": false
+ },
+ "de-00938": {
+  "pr": "tut leid",
+  "pt": "tat leid",
+  "p2": "leidgetan",
+  "pf": "hat leidgetan",
+  "aux": "haben",
+  "g": false
+ },
+ "de-01112": {
+  "pr": "geht spazieren",
+  "pt": "ging spazieren",
+  "p2": "spazieren gegangen",
+  "pf": "ist spazieren gegangen",
+  "aux": "sein",
+  "g": false
+ },
+ "de-01148": {
+  "pr": "tauscht aus",
+  "pt": "tauschte aus",
+  "p2": "ausgetauscht",
+  "pf": "hat ausgetauscht",
+  "aux": "haben",
+  "g": false
+ },
+ "de-01191": {
+  "pr": "ist unterwegs",
+  "pt": "war unterwegs",
+  "p2": "unterwegs gewesen",
+  "pf": "ist unterwegs gewesen",
+  "aux": "sein",
+  "g": false
+ },
+ "de-01195": {
+  "pr": "vereinbart",
+  "pt": "vereinbarte",
+  "p2": "vereinbart",
+  "pf": "hat vereinbart",
+  "aux": "haben",
+  "g": false
+ },
+ "de-01235": {
+  "pr": "tut weh",
+  "pt": "tat weh",
+  "p2": "wehgetan",
+  "pf": "hat wehgetan",
+  "aux": "haben",
+  "g": false
+ },
+ "de-01264": {
+  "pr": "zieht an",
+  "pt": "zog an",
+  "p2": "angezogen",
+  "pf": "hat angezogen",
+  "aux": "haben/sein",
+  "g": false
+ },
+ "de-01815": {
+  "pr": "lässt gefallen",
+  "pt": "ließ gefallen",
+  "p2": "gefallen lassen",
+  "pf": "hat gefallen lassen",
+  "aux": "haben",
+  "g": false
+ },
+ "de-02011": {
+  "pr": "kauft",
+  "pt": "kaufte",
+  "p2": "gekauft",
+  "pf": "hat gekauft",
+  "aux": "haben",
+  "g": false
+ },
+ "de-02036": {
+  "pr": "klickt",
+  "pt": "klickte",
+  "p2": "geklickt",
+  "pf": "hat geklickt",
+  "aux": "haben",
+  "g": false
+ },
+ "de-02119": {
+  "pr": "tut leid",
+  "pt": "tat leid",
+  "p2": "leidgetan",
+  "pf": "hat leidgetan",
+  "aux": "haben",
+  "g": false
+ },
+ "de-02146": {
+  "pr": "fährt los",
+  "pt": "fuhr los",
+  "p2": "losgefahren",
+  "pf": "ist losgefahren",
+  "aux": "sein",
+  "g": false
+ },
+ "de-02293": {
+  "pr": "parkiert",
+  "pt": "parkierte",
+  "p2": "parkiert",
+  "pf": "hat parkiert",
+  "aux": "haben",
+  "g": false
+ },
+ "de-02449": {
+  "pr": "lässt scheiden",
+  "pt": "ließ scheiden",
+  "p2": "scheiden lassen",
+  "pf": "hat scheiden lassen",
+  "aux": "haben",
+  "g": false
+ },
+ "de-02864": {
+  "pr": "hat vor",
+  "pt": "hatte vor",
+  "p2": "vorgehabt",
+  "pf": "hat vorgehabt",
+  "aux": "haben",
+  "g": false
+ },
+ "de-07729": {
+  "pr": "schreitet",
+  "pt": "schritt",
+  "p2": "geschritten",
+  "pf": "ist geschritten",
+  "aux": "sein",
+  "g": false
+ },
+ "de-09095": {
+  "pr": "schreitet ein",
+  "pt": "schritt ein",
+  "p2": "eingeschritten",
+  "pf": "ist eingeschritten",
+  "aux": "sein",
+  "g": false
+ }
+}

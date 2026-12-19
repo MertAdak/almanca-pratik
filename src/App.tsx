@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./App.css";
 import { Home } from "./components/Home";
 import { Review, type ReviewMode } from "./components/Review";
@@ -6,21 +6,26 @@ import { Writing } from "./components/Writing";
 import { SettingsView } from "./components/SettingsView";
 import { Games } from "./games/Games";
 import { Verbs } from "./verbs/Verbs";
+import { Grammar } from "./grammar/Grammar";
+import { Progress } from "./progress/Progress";
 import { useAppState } from "./lib/store";
 
-export type Tab = "home" | "review" | "verbs" | "write" | "games" | "settings";
+export type Tab = "home" | "review" | "verbs" | "write" | "games" | "grammar" | "progress" | "settings";
 const TABS: [Tab, string][] = [
   ["home", "Bugün"],
   ["review", "Kartlar"],
   ["verbs", "Fiiller"],
   ["write", "Cümle yaz"],
   ["games", "Oyunlar"],
+  ["grammar", "Gramer"],
+  ["progress", "İlerleme"],
   ["settings", "Ayarlar"],
 ];
 
 export default function App() {
   const app = useAppState();
   const [tab, setTab] = useState<Tab>("home");
+  useEffect(() => { document.documentElement.dataset.cover = app.settings.cover; }, [app.settings.cover]);
   const [mode, setMode] = useState<ReviewMode>("all");
   // Her sekme açılışında bileşeni sıfırlamak için anahtar
   const [nonce, setNonce] = useState(0);
@@ -55,6 +60,8 @@ export default function App() {
           <Verbs settings={app.settings} srs={app.srs} setSrs={app.setSrs} apiKey={app.apiKey} addSubmission={app.addSubmission} start={verbStart} />
         )}
         {tab === "games" && <Games settings={app.settings} srs={app.srs} setSrs={app.setSrs} />}
+        {tab === "grammar" && <Grammar />}
+        {tab === "progress" && <Progress srs={app.srs} subs={app.subs} />}
         {tab === "settings" && (
           <SettingsView settings={app.settings} setSettings={app.setSettings}
             apiKey={app.apiKey} setApiKey={app.setApiKey} apiKeyError={app.apiKeyError} />

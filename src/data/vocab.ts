@@ -1,5 +1,7 @@
 import raw from "./vocab.json";
-// B2/C1 örnek cümleleri: scripts/gen_examples.mjs ile Claude (Pro) kullanılarak üretildi.
+// Veri setinde eksik olan fiil formları; vocab.json yeniden üretilse de korunur.
+import verbFixes from "./verb_fixes.json";
+// Veri setinde örneği olmayan kelimelerin cümleleri: scripts/gen_examples.mjs ile Claude (Pro) kullanılarak üretildi.
 import generated from "./examples.json";
 // A1–B1 örneklerinin Türkçe çevirileri: scripts/translate_examples.mjs ile Claude (Pro) kullanılarak yapıldı.
 import translated from "./examples_tr.json";
@@ -29,7 +31,7 @@ export interface Word {
   v?: VerbForms;
   /** Örnek cümle; en: İngilizce (orijinal veri), tr: Türkçe (üretilen), form: kelimenin cümlede geçtiği biçim. */
   ex?: Example[];
-  /** Örnekler Claude ile üretildi (B2/C1). */
+  /** Örnekler Claude ile üretildi. */
   exGen?: 1;
   /** Örneklerin Türkçe çevirisi Claude ile yapıldı (A1–B1). */
   exTr?: 1;
@@ -70,7 +72,10 @@ export function withExamples(
   return { ...w, ex: w.ex.map((e, i) => ({ ...e, tr: tr[i] })), exTr: 1 };
 }
 
-export const WORDS = (raw as Word[]).map(modernizeVerb).map((w) => withExamples(w));
+const VERB_FIXES = verbFixes as Record<string, VerbForms>;
+const fixVerb = (w: Word): Word => (VERB_FIXES[w.id] ? { ...w, v: VERB_FIXES[w.id] } : w);
+
+export const WORDS = (raw as Word[]).map(fixVerb).map(modernizeVerb).map((w) => withExamples(w));
 export const WORDS_BY_ID = new Map(WORDS.map((w) => [w.id, w]));
 
 export function displayLemma(w: Word): string {

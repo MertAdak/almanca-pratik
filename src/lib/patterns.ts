@@ -19,7 +19,8 @@ const OUTSIDE = new Set(["sein", "haben", "werden", "tun"]);
 export function patternOf(w: Word): string | null {
   const pt = (w.v?.pt ?? "").split(" ")[0];
   const p2 = w.v?.p2 ?? "";
-  if (!pt || !p2 || OUTSIDE.has(w.l) || pt.endsWith("e") || !p2.endsWith("en")) return null;
+  // "fit sein" gibi öbekler desene girmez.
+  if (!pt || !p2 || w.l.includes(" ") || OUTSIDE.has(w.l) || pt.endsWith("e") || !p2.endsWith("en")) return null;
   const a = lastVowel(stripInf(w.l)), b = lastVowel(pt), c = lastVowel(p2.slice(0, -2));
   return a && b && c ? `${a}–${b}–${c}` : null;
 }

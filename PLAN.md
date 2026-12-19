@@ -1,6 +1,6 @@
 # Yol haritası
 
-Son güncelleme: 2026-12-12. Tasarım dokümanı: https://claude.ai/artifact/LP1LR6v7hidkKuK3rEwK4b
+Son güncelleme: 2026-12-19. Tasarım dokümanı: https://claude.ai/artifact/LP1LR6v7hidkKuK3rEwK4b
 
 Her faz tek başına kullanılabilir bir uygulama bırakır. Bir faz bitince kullanıcı en az birkaç gün kullanıp geri bildirim verir, sonra sonraki faza geçilir.
 
@@ -8,9 +8,9 @@ Her faz tek başına kullanılabilir bir uygulama bırakır. Bir faz bitince kul
 | --- | --- | --- |
 | 0 | Kelime veri seti (A1–C1, Türkçe anlamlı) | Bitti (v0.1, 10.510 kelime) |
 | 1 | MVP: seviye seçimi, kartlar + FSRS, cümle yazma + Claude kontrolü | Bitti |
-| 2 | Oyunlar + Präteritum/Perfekt alıştırmaları | **Sıradaki** |
+| 2 | Oyunlar + Präteritum/Perfekt alıştırmaları | **Sürüyor** |
 | 3 | Konuşma pratiği (önce yazılı, sonra sesli) | Bekliyor |
-| 4 | Gramer modülü | Bekliyor |
+| 4 | Gramer modülü | **Başladı** |
 | 5 | Telefon (Tauri mobil) + cihazlar arası senkron | Bekliyor |
 
 ## Faz 1: MVP (bitti)
@@ -23,9 +23,9 @@ Her faz tek başına kullanılabilir bir uygulama bırakır. Bir faz bitince kul
 - [x] Ayarlar: günlük yeni kelime, API anahtarı, model seçimi, yedekle/geri yükle
 - [x] Vitest testleri (SRS kuyruğu, puanlama, prompt)
 
-Kullanıcı geri bildirimi bekleniyor: ilk Mac çalıştırması (`npm run tauri dev`) henüz yapılmadı.
+Kullanıcı geri bildirimi bekleniyor: ilk masaüstü çalıştırması (`npm run tauri dev`) henüz doğrulanmadı.
 
-## Faz 2: Oyunlar ve fiil zamanları (sıradaki)
+## Faz 2: Oyunlar ve fiil zamanları (sürüyor)
 
 Ortak kural: her oyun 2–5 dakikalık bir tur, seçili seviyelerden kelime çeker, API kullanmaz. Oyunda yanlış yapılan kelime SRS'te öne alınır (ilgili kartın `due` değeri şimdiye çekilir ya da `Again` ile puanlanır, hangisi daha az bozucuysa).
 
@@ -44,7 +44,7 @@ Ortak kural: her oyun 2–5 dakikalık bir tur, seçili seviyelerden kelime çek
 - [x] **Artikel yağmuru:** İsimler yukarıdan düşer, ←/↓/→ tuşları der/die/das. Hız giderek artar, 3 can. Sadece `a` alanı olan isimler.
 - [ ] **Boşluk doldurma:** Örnek cümlede hedef kelime boş, 4 şıktan seç (çeldiriciler aynı seviye ve aynı türden). Sadece `ex` olan kelimeler (A1–B1).
 - [ ] **Cümle dizme:** Örnek cümlenin kelimeleri karışık, tıklayarak doğru sıraya diz. V2 ve yan cümlede fiil sonda pratiği.
-- [x] Dinle-yaz (macOS Almanca sesi, `speechSynthesis`). Sonra (isteğe bağlı): harf karıştırma, (Web Speech API `speechSynthesis` ile `de-DE` sesi), hayatta kalma modu.
+- [x] Dinle-yaz (sistemin Almanca sesi, `speechSynthesis`). Sonra (isteğe bağlı): harf karıştırma, (Web Speech API `speechSynthesis` ile `de-DE` sesi), hayatta kalma modu.
 
 ### 2c. Präteritum ve Perfekt
 
@@ -58,7 +58,7 @@ Veri: `Word.v` içinde `pt` (Präteritum 3sg), `p2` (Partizip II), `pf` (Perfekt
 - [x] Form kartında her seferinde rastgele kişi (ich … sie); Perfekt de o kişiyle çekilir.
 - [x] **Präteritum çekim tablosu:** ich/du/er/wir/ihr/sie için boşluk doldurma (kuralla üretim: düzenli fiillerde -te ekleri, düzensizlerde kök + ekler; ilk sürüm sadece 3sg verisi olan fiillerde kural tabanlı).
 - [x] **Cümle dönüştürme (API'li, isteğe bağlı):** Präsens cümle → Perfekt'e çevir; mevcut `checkSentence` hattıyla, görev metni değişerek.
-- [x] Testler: form karşılaştırma, kart anahtarları (desen gruplama testleri o adımla gelecek).
+- [x] Testler: form karşılaştırma, kart anahtarları, desen gruplama.
 - Not: veri setinde 2.076 fiilin haben/sein'ı kuralla tahmin edilmiş ve bazen yanlış (krabbeln → "hat"); haben/sein turu yalnızca doğrulanmış ~350 fiili kullanır. Eski yazım ("mußte") yüklemede "musste"ye çevrilir.
 
 ## Faz 3: Konuşma pratiği
@@ -81,13 +81,31 @@ Veri: `Word.v` içinde `pt` (Präteritum 3sg), `p2` (Partizip II), `pf` (Perfekt
 - [ ] Tauri mobil (iOS) derlemesi, dokunmatik uyumlu düzen
 - [ ] Cihazlar arası senkron için küçük bulut depo (Turso/libSQL veya Supabase), o zaman seçilecek
 
+## Kullanıcı istekleri (2026-12-19), kolaydan zora
+
+- [x] Kenar çubuğu rengi Ayarlar → Görünüm'den seçilir (`src/lib/covers.ts`)
+- [x] Son düzeltme: son 3 günün hataları açılıp görülebilir (`src/lib/history.ts`)
+- [x] Dinle-yaz: Petra (Premium) varsa o seçilir; "Yavaş" kelime kelime okur (Mac'te denenecek)
+- [x] Eksik Präteritum/Perfekt formları (29 fiil, `src/data/verb_fixes.json`)
+- [x] İlerleme panosu (`src/progress/`)
+- [ ] Gramer modülü: ilk 4 konu hazır (`src/data/grammar.json`, `src/grammar/`); kalan konular ve yanlışların SRS'e eklenmesi sırada
+- [ ] Örneği olmayan kelimelere örnek cümle üretimi (`node scripts/gen_examples.mjs`, kaldığı yerden devam eder)
+
+## Windows desteği
+
+- [x] Claude Code'u Windows'ta bulma (`claude.exe`), konsol penceresi açmadan çalıştırma
+- [x] Arayüzde işletim sistemine göre metin ve kısayol (`src/lib/platform.ts`)
+- [x] Windows kurulum adımları (README, CLAUDE.md)
+- [ ] Windows'ta ilk `npm run tauri dev`: Rust kodu derleniyor (`cargo build` geçti); anahtar kaydetme ve Claude Pro kontrolü elle denenecek
+- [ ] `npm run tauri build` ile `.msi`/`.exe` paketi
+
 ## Teknik borç ve iyileştirmeler
 
 - [ ] İlerlemeyi `localStorage`'dan SQLite'a taşı (`tauri-plugin-sql`), `KV` arayüzünü koruyarak; tek seferlik geçiş
-- [x] API anahtarını macOS Keychain'de sakla (Rust tarafında küçük bir komut)
+- [x] API anahtarını işletim sisteminin anahtar deposunda (Keychain / Windows Credential Manager) sakla (Rust tarafında küçük bir komut)
 - [x] Production CSP; günlük açılan TR→DE kartı sayısı `newPerDay` ile sınırlı
 - [ ] `vocab.json`'u ayrı chunk olarak yükle (şu an ana bundle ~2,5 MB)
 - [ ] Kart arkasında "anlamı düzelt" butonu: kullanıcı düzeltmeleri ayrı bir override tablosunda tutulur
-- [ ] Veri kalitesi: B2/C1 için örnek cümleler (Tatoeba, CC BY), Wiktionary (kaikki.org) ile Türkçe anlam ve haben/sein doğrulaması
+- [ ] Veri kalitesi: Wiktionary (kaikki.org) ile Türkçe anlam ve haben/sein doğrulaması
 - [x] Varsayılan Tauri `greet` komutu silindi
 - [ ] `tauri-plugin-opener` kullanılmıyor; temizlenebilir

@@ -15,6 +15,28 @@ A1–C1 Almanca kelime çalışması için masaüstü uygulaması (Tauri 2 + Rea
 
 İlerleme uygulamanın kendi yerel deposunda (webview localStorage) tutulur; API anahtarı hariç. İleride SQLite'a taşınacak.
 
+## Windows'ta çalıştırma
+
+Bir kerelik kurulum (PowerShell):
+
+```powershell
+winget install Rustlang.Rustup
+winget install OpenJS.NodeJS.LTS   # yoksa
+```
+
+Visual Studio Build Tools ("Desktop development with C++") de gerekir; WebView2 Windows 11'de hazır gelir. Sonra yeni bir PowerShell penceresinde, repo klasöründe:
+
+```powershell
+# Bir kez: OneDrive dışında derle (bu kullanıcının tüm cargo projeleri için geçerli olur), sonra yeni pencere aç
+[Environment]::SetEnvironmentVariable("CARGO_TARGET_DIR", "$env:LOCALAPPDATA\almanca-pratik-target", "User")
+npm install
+npm run tauri dev
+```
+
+`npm run tauri build` `.msi` / `.exe` kurulum dosyalarını `$env:CARGO_TARGET_DIR\release\bundle\` altına üretir.
+
+İlerleme her bilgisayarda ayrıdır; Mac ile Windows arasında Ayarlar → Yedek ile taşınır.
+
 ## Mac'te çalıştırma
 
 Bir kerelik kurulum:
@@ -39,14 +61,14 @@ Sadece tarayıcıda denemek istersen: `npm run dev` ve http://localhost:1420.
 
 İki yol var; Ayarlar → Cümle kontrolü'nden seçilir.
 
-**Claude Pro üyeliği (Claude Code ile, ek ücret yok):** Bir kez Terminal'de `curl -fsSL https://claude.ai/install.sh | bash` ile Claude Code'u kur, sonra `claude` yazıp Pro hesabınla giriş yap. Uygulama cümleyi bu Mac'teki Claude Code'a (`claude -p`) verir; giriş bilgilerine dokunmaz. Pro kullanım sınırından yer, kontrol birkaç saniye sürer. Yalnızca kişisel kullanım içindir: başkasına verirsen her kişi kendi aboneliğiyle giriş yapmalı ya da API anahtarı kullanmalı.
+**Claude Pro üyeliği (Claude Code ile, ek ücret yok):** Bir kez Mac'te Terminal'de `curl -fsSL https://claude.ai/install.sh | bash`, Windows'ta PowerShell'de `irm https://claude.ai/install.ps1 | iex` ile Claude Code'u kur, sonra `claude` yazıp Pro hesabınla giriş yap. Uygulama cümleyi bu bilgisayardaki Claude Code'a (`claude -p`) verir; giriş bilgilerine dokunmaz. Pro kullanım sınırından yer, kontrol birkaç saniye sürer. Yalnızca kişisel kullanım içindir: başkasına verirsen her kişi kendi aboneliğiyle giriş yapmalı ya da API anahtarı kullanmalı.
 
 **API anahtarı:**
 
 1. https://console.anthropic.com adresinden bir API anahtarı al ve kredi yükle. API, claude.ai aboneliğinden ayrı ve kullandıkça ücretlendirilir.
 2. Uygulamada Ayarlar → API anahtarı alanına yapıştır, modeli seç, Kaydet.
 
-Model seçenekleri (yaklaşık maliyet, cümle başına): Claude Opus 5.5 yaklaşık 1 sent, Claude Haiku 5.5 yaklaşık 0,03 sent. Anahtar macOS Anahtar Zinciri'nde saklanır ("app.almancapratik.desktop" kaydı), yedeğe yazılmaz ve istekler doğrudan Anthropic'e gider. Eski sürümde ayarlara kaydedilmiş anahtar ilk açılışta oraya taşınır. Sadece tarayıcıda (`npm run dev`) çalışırken anahtar localStorage'da durur.
+Model seçenekleri (yaklaşık maliyet, cümle başına): Claude Opus 5.5 yaklaşık 1 sent, Claude Haiku 5.5 yaklaşık 0,03 sent. Anahtar macOS Anahtar Zinciri'nde ya da Windows Kimlik Bilgisi Yöneticisi'nde saklanır ("app.almancapratik.desktop" kaydı), yedeğe yazılmaz ve istekler doğrudan Anthropic'e gider. Eski sürümde ayarlara kaydedilmiş anahtar ilk açılışta oraya taşınır. Sadece tarayıcıda (`npm run dev`) çalışırken anahtar localStorage'da durur.
 
 ## Kelime verisini güncelleme
 
@@ -63,7 +85,9 @@ node scripts/gen_examples.mjs            # kaldığı yerden devam eder; --model
 node scripts/translate_examples.mjs      # A1–B1 örneklerinin Türkçe çevirisi → src/data/examples_tr.json
 ```
 
-Bilinen eksikler: bazı Türkçe anlamlar otomatik üretildi (sarı "doğrulanmadı" rozeti); bazı fiillerde haben/sein kuralla tahmin edildi ("haben/sein tahmini" rozeti).
+Windows'ta `python3` yoksa: `py -3 -I scripts/prepare_vocab.py <girdi> src/data/vocab.json`.
+
+Bilinen eksikler: bazı kelimelerde örnek cümle henüz yok; bazı Türkçe anlamlar otomatik üretildi (sarı "doğrulanmadı" rozeti); bazı fiillerde haben/sein kuralla tahmin edildi ("haben/sein tahmini" rozeti).
 
 ## Geliştirme
 

@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// B2/C1 kelimelerine örnek cümle üretir: bu Mac'teki Claude Code'u (Claude Pro oturumu) `claude -p` ile çağırır.
+// Örneği olmayan kelimelere (A1–C1) örnek cümle üretir: bu bilgisayardaki Claude Code'u (Claude Pro oturumu) `claude -p` ile çağırır.
 // Kaldığı yerden devam eder: sonuçlar her istekten sonra çıktı dosyasına yazılır, var olan kelimeler atlanır.
 //
 // Kullanım: node scripts/gen_examples.mjs [--limit N] [--batch 50] [--model sonnet] [--out src/data/examples.json]
 
 import { spawn } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync, renameSync } from "node:fs";
-import { homedir } from "node:os";
+import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
 
 const arg = (name, def) => {
@@ -17,14 +17,19 @@ const LIMIT = Number(arg("limit", "100000"));
 const BATCH = Number(arg("batch", "50"));
 const MODEL = arg("model", "sonnet");
 const OUT = arg("out", "src/data/examples.json");
-const CLAUDE = [join(homedir(), ".local/bin/claude"), "/opt/homebrew/bin/claude", "/usr/local/bin/claude"].find(existsSync);
+// Windows'ta yalnızca claude.exe çalıştırılır (.cmd sarmalayıcısı argümanları bozar).
+const CANDIDATES = process.platform === "win32"
+  ? [join(homedir(), ".local/bin/claude.exe"), join(process.env.APPDATA ?? "", "npm/node_modules/@anthropic-ai/claude-code/bin/claude.exe")]
+  : [join(homedir(), ".local/bin/claude"), "/opt/homebrew/bin/claude", "/usr/local/bin/claude"];
+const CLAUDE = CANDIDATES.find(existsSync);
 if (!CLAUDE) { console.error("Claude Code bulunamadı."); process.exit(1); }
 
 const SYSTEM = `Sen Türkçe konuşan, TELC C1'e hazırlanan bir öğrenci için Almanca örnek cümle yazan bir öğretmensin.
+Her satırda kelimenin CEFR seviyesi verilir; cümlenin sözcük ve yapı zorluğu o seviyeyi aşmasın.
 Her kelime için 2 örnek cümle yaz.
 Kurallar:
 - Cümle, verilen Türkçe anlamdaki kullanımı göstersin (kelimenin başka anlamını değil).
-- Doğal, güncel Almanca; günlük hayat, iş, haberler, toplum gibi TELC C1 konularından bağlamlar. 7–16 kelime.
+- Doğal, güncel Almanca; günlük hayat, iş, haberler, toplum gibi bağlamlar. A1–A2 için 4–9 kelimelik basit cümle, B1 için 6–12, B2–C1 için 7–16 kelime.
 - Kelime cümlede mutlaka geçsin (çekimli hali olabilir). "form" alanına cümlede geçtiği biçimi AYNEN, bitişik tek parça olarak yaz.
   Ayrılan ön ekli fiillerde ilk cümlede fiili ayrılmayacak şekilde kullan (ör. Perfekt ya da yan cümle), böylece form bitişik olsun.
 - İsimlerde artikelin doğru kullanıldığından emin ol.
@@ -66,7 +71,7 @@ function run(prompt) {
       "--system-prompt", SYSTEM, "--model", MODEL,
       "--tools", "", "--disallowedTools", "mcp__*", "--max-turns", "4", "--no-session-persistence",
       prompt,
-    ], { cwd: "/tmp", stdio: ["ignore", "pipe", "pipe"] });
+    ], { cwd: tmpdir(), windowsHide: true, stdio: ["ignore", "pipe", "pipe"] });
     let out = "", err = "";
     child.stdout.on("data", (d) => (out += d));
     child.stderr.on("data", (d) => (err += d));
@@ -86,7 +91,7 @@ function run(prompt) {
 
 const vocab = JSON.parse(readFileSync("src/data/vocab.json", "utf8"));
 const done = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : {};
-const todo = vocab.filter((w) => (w.lv === "B2" || w.lv === "C1") && !w.ex?.length && !done[w.id]).slice(0, LIMIT);
+const todo = vocab.filter((w) => !w.ex?.length && !done[w.id]).slice(0, LIMIT);
 console.log(`${Object.keys(done).length} kelime hazır, ${todo.length} kelime kaldı. Model: ${MODEL}`);
 
 const save = () => {
@@ -99,9 +104,9 @@ for (let i = 0; i < todo.length; i += BATCH) {
   const batch = todo.slice(i, i + BATCH);
   const lines = batch.map((w) => {
     const head = w.p === "noun" && w.a ? `${w.a} ${w.l}` : w.l;
-    return `${w.id}\t${head}\t(${w.p})\t${w.tr.slice(0, 3).join(", ")}`;
+    return `${w.id}\t${w.lv}\t${head}\t(${w.p})\t${w.tr.slice(0, 3).join(", ")}`;
   });
-  const prompt = `Şu kelimeler için örnek cümle yaz (id, kelime, tür, Türkçe anlam):\n${lines.join("\n")}`;
+  const prompt = `Şu kelimeler için örnek cümle yaz (id, seviye, kelime, tür, Türkçe anlam):\n${lines.join("\n")}`;
   for (let attempt = 1; ; attempt++) {
     try {
       const items = await run(prompt);

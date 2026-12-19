@@ -1,0 +1,577 @@
+{
+ "topics": [
+  {
+   "id": "akkusativ",
+   "level": "A1",
+   "title": "Artikel ve Akkusativ",
+   "intro": "Fiilin doğrudan nesnesi Akkusativ olur. Yalnızca eril (der) artikel değişir: der → den, ein → einen.",
+   "table": [
+    [
+     "",
+     "der",
+     "die",
+     "das",
+     "çoğul"
+    ],
+    [
+     "Nominativ",
+     "der / ein",
+     "die / eine",
+     "das / ein",
+     "die"
+    ],
+    [
+     "Akkusativ",
+     "den / einen",
+     "die / eine",
+     "das / ein",
+     "die"
+    ]
+   ],
+   "examples": [
+    "Ich kaufe einen Apfel.",
+    "Er sieht die Frau.",
+    "Wir brauchen das Auto."
+   ],
+   "questions": [
+    {
+     "text": "Ich habe ___ Bruder.",
+     "options": [
+      "einen",
+      "ein",
+      "eine",
+      "einem"
+     ],
+     "why": "der Bruder, nesne: einen."
+    },
+    {
+     "text": "___ Mann liest ein Buch.",
+     "options": [
+      "Der",
+      "Den",
+      "Dem",
+      "Das"
+     ],
+     "why": "Özne Nominativ: der Mann."
+    },
+    {
+     "text": "Siehst du ___ Hund dort?",
+     "options": [
+      "den",
+      "der",
+      "dem",
+      "das"
+     ],
+     "why": "sehen + Akkusativ: den Hund."
+    },
+    {
+     "text": "Wir nehmen ___ Suppe.",
+     "options": [
+      "die",
+      "den",
+      "der",
+      "dem"
+     ],
+     "why": "die Suppe Akkusativ'de değişmez."
+    },
+    {
+     "text": "Sie kauft ___ Kleid.",
+     "options": [
+      "ein",
+      "einen",
+      "eine",
+      "einem"
+     ],
+     "why": "das Kleid: ein."
+    },
+    {
+     "text": "Er trinkt ___ Kaffee.",
+     "options": [
+      "einen",
+      "ein",
+      "eine",
+      "einer"
+     ],
+     "why": "der Kaffee: einen."
+    },
+    {
+     "text": "Das Geschenk ist für ___ Vater.",
+     "options": [
+      "den",
+      "der",
+      "dem",
+      "des"
+     ],
+     "why": "für her zaman Akkusativ ister."
+    },
+    {
+     "text": "Ich gehe durch ___ Park.",
+     "options": [
+      "den",
+      "dem",
+      "der",
+      "das"
+     ],
+     "why": "durch + Akkusativ: den Park."
+    },
+    {
+     "text": "Es gibt hier ___ Supermarkt.",
+     "options": [
+      "einen",
+      "ein",
+      "einem",
+      "eine"
+     ],
+     "why": "es gibt + Akkusativ: einen Supermarkt."
+    },
+    {
+     "text": "Hast du ___ Zeit?",
+     "options": [
+      "keine",
+      "keinen",
+      "kein",
+      "keinem"
+     ],
+     "why": "die Zeit: keine."
+    }
+   ]
+  },
+  {
+   "id": "dativ",
+   "level": "A2",
+   "title": "Dativ",
+   "intro": "Dolaylı nesne (kime?) Dativ olur. mit, nach, aus, zu, von, bei, seit her zaman Dativ ister; helfen, danken, gefallen gibi fiiller de öyle.",
+   "table": [
+    [
+     "",
+     "der",
+     "die",
+     "das",
+     "çoğul"
+    ],
+    [
+     "Dativ",
+     "dem / einem",
+     "der / einer",
+     "dem / einem",
+     "den + -n"
+    ]
+   ],
+   "examples": [
+    "Ich helfe dem Kind.",
+    "Sie fährt mit der Bahn.",
+    "Er gibt den Kindern Schokolade."
+   ],
+   "questions": [
+    {
+     "text": "Ich fahre mit ___ Bus.",
+     "options": [
+      "dem",
+      "den",
+      "der",
+      "das"
+     ],
+     "why": "mit + Dativ: dem Bus."
+    },
+    {
+     "text": "Kannst du ___ Frau helfen?",
+     "options": [
+      "der",
+      "die",
+      "den",
+      "dem"
+     ],
+     "why": "helfen + Dativ: der Frau."
+    },
+    {
+     "text": "Er kommt aus ___ Schweiz.",
+     "options": [
+      "der",
+      "die",
+      "dem",
+      "den"
+     ],
+     "why": "die Schweiz, Dativ: der."
+    },
+    {
+     "text": "Das Buch gefällt ___ .",
+     "options": [
+      "mir",
+      "mich",
+      "ich",
+      "mein"
+     ],
+     "why": "gefallen + Dativ: mir."
+    },
+    {
+     "text": "Wir wohnen seit ___ Jahr hier.",
+     "options": [
+      "einem",
+      "ein",
+      "einen",
+      "einer"
+     ],
+     "why": "seit + Dativ: einem Jahr."
+    },
+    {
+     "text": "Sie spielt mit ___ Kindern.",
+     "options": [
+      "den",
+      "die",
+      "der",
+      "dem"
+     ],
+     "why": "Çoğul Dativ: den Kindern."
+    },
+    {
+     "text": "Ich gehe zu ___ Ärztin.",
+     "options": [
+      "der",
+      "die",
+      "den",
+      "dem"
+     ],
+     "why": "zu + Dativ: der Ärztin."
+    },
+    {
+     "text": "Er dankt ___ Lehrer.",
+     "options": [
+      "dem",
+      "den",
+      "der",
+      "das"
+     ],
+     "why": "danken + Dativ: dem Lehrer."
+    },
+    {
+     "text": "Nach ___ Essen gehen wir spazieren.",
+     "options": [
+      "dem",
+      "das",
+      "den",
+      "der"
+     ],
+     "why": "nach + Dativ: dem Essen."
+    },
+    {
+     "text": "Schenkst du ___ Mutter Blumen?",
+     "options": [
+      "deiner",
+      "deine",
+      "deinen",
+      "deinem"
+     ],
+     "why": "Kime? die Mutter, Dativ: deiner."
+    }
+   ]
+  },
+  {
+   "id": "nebensatz",
+   "level": "B1",
+   "title": "Yan cümle: fiil sonda",
+   "intro": "weil, dass, wenn, obwohl, ob, als, bevor gibi bağlaçlarla başlayan cümlede çekimli fiil en sona gider. Yan cümle başta gelirse ana cümle fiille başlar.",
+   "table": [
+    [
+     "Ana cümle",
+     "Bağlaç",
+     "…",
+     "Fiil (sonda)"
+    ],
+    [
+     "Ich bleibe zu Hause,",
+     "weil",
+     "ich krank",
+     "bin."
+    ]
+   ],
+   "examples": [
+    "Ich glaube, dass er heute kommt.",
+    "Wenn es regnet, bleiben wir hier.",
+    "Sie fragt, ob du Zeit hast."
+   ],
+   "questions": [
+    {
+     "text": "Ich lerne Deutsch, weil ich in Berlin ___ .",
+     "options": [
+      "arbeiten möchte",
+      "möchte arbeiten",
+      "arbeite möchte",
+      "möchten arbeite"
+     ],
+     "why": "Modal fiil çekimli olan, en sona: arbeiten möchte."
+    },
+    {
+     "text": "Er sagt, dass er morgen ___ .",
+     "options": [
+      "kommt",
+      "kommen",
+      "er kommt",
+      "kommt an er"
+     ],
+     "why": "dass: fiil sonda."
+    },
+    {
+     "text": "Wenn ich Zeit habe, ___ .",
+     "options": [
+      "rufe ich dich an",
+      "ich rufe dich an",
+      "ich dich anrufe",
+      "anrufe ich dich"
+     ],
+     "why": "Yan cümle 1. sırada, ana cümle fiille başlar."
+    },
+    {
+     "text": "___ es kalt ist, geht sie schwimmen.",
+     "options": [
+      "Obwohl",
+      "Weil",
+      "Deshalb",
+      "Trotzdem"
+     ],
+     "why": "Zıtlık: obwohl (-e rağmen)."
+    },
+    {
+     "text": "___ ich ein Kind war, wohnte ich in Izmir.",
+     "options": [
+      "Als",
+      "Wenn",
+      "Wann",
+      "Ob"
+     ],
+     "why": "Geçmişte bir kez/dönem: als."
+    },
+    {
+     "text": "Ich weiß nicht, ___ er heute kommt.",
+     "options": [
+      "ob",
+      "wenn",
+      "als",
+      "weil"
+     ],
+     "why": "Evet/hayır sorusu: ob."
+    },
+    {
+     "text": "Sie ist müde, weil sie wenig ___ .",
+     "options": [
+      "geschlafen hat",
+      "hat geschlafen",
+      "schlafen hat",
+      "ist geschlafen"
+     ],
+     "why": "Yan cümlede yardımcı fiil en sona."
+    },
+    {
+     "text": "Ich bleibe im Bett, denn ich ___ krank.",
+     "options": [
+      "bin",
+      "sein",
+      "ist",
+      "bist"
+     ],
+     "why": "denn yan cümle kurmaz; V2 sırası korunur."
+    },
+    {
+     "text": "Ruf mich an, bevor du ___ .",
+     "options": [
+      "losfährst",
+      "fährst los",
+      "losfahren",
+      "los fährst du"
+     ],
+     "why": "Yan cümlede ayrılan fiil bitişik yazılır."
+    },
+    {
+     "text": "Er ist zu spät, ___ er den Bus verpasst hat.",
+     "options": [
+      "weil",
+      "denn",
+      "deshalb",
+      "aber"
+     ],
+     "why": "Fiil sonda olduğu için weil."
+    }
+   ]
+  },
+  {
+   "id": "konjunktiv2",
+   "level": "B2",
+   "title": "Konjunktiv II",
+   "intro": "Gerçek olmayan durum, dilek ve kibar rica. Çoğu fiilde würde + mastar; sein → wäre, haben → hätte, modal fiiller → könnte, müsste, dürfte, sollte.",
+   "table": [
+    [
+     "",
+     "ich",
+     "du",
+     "er/sie/es",
+     "wir/sie"
+    ],
+    [
+     "sein",
+     "wäre",
+     "wärst",
+     "wäre",
+     "wären"
+    ],
+    [
+     "haben",
+     "hätte",
+     "hättest",
+     "hätte",
+     "hätten"
+    ],
+    [
+     "werden",
+     "würde",
+     "würdest",
+     "würde",
+     "würden"
+    ]
+   ],
+   "examples": [
+    "Wenn ich reich wäre, würde ich reisen.",
+    "Könnten Sie mir helfen?",
+    "Ich hätte gern einen Kaffee."
+   ],
+   "questions": [
+    {
+     "text": "Wenn ich mehr Zeit ___, würde ich Klavier lernen.",
+     "options": [
+      "hätte",
+      "habe",
+      "hatte",
+      "hättest"
+     ],
+     "why": "Gerçek olmayan koşul: hätte."
+    },
+    {
+     "text": "Wenn er hier ___, wäre alles einfacher.",
+     "options": [
+      "wäre",
+      "war",
+      "ist",
+      "würde"
+     ],
+     "why": "sein → wäre."
+    },
+    {
+     "text": "___ Sie mir bitte das Salz geben?",
+     "options": [
+      "Könnten",
+      "Konnten",
+      "Kannten",
+      "Könntet"
+     ],
+     "why": "Kibar rica: Könnten Sie."
+    },
+    {
+     "text": "An deiner Stelle ___ ich zum Arzt gehen.",
+     "options": [
+      "würde",
+      "wurde",
+      "werde",
+      "wäre"
+     ],
+     "why": "Tavsiye: würde + mastar."
+    },
+    {
+     "text": "Ich ___ gern ein Glas Wasser.",
+     "options": [
+      "hätte",
+      "hatte",
+      "wäre",
+      "habe gewesen"
+     ],
+     "why": "Kibar istek: Ich hätte gern."
+    },
+    {
+     "text": "Du ___ weniger rauchen.",
+     "options": [
+      "solltest",
+      "sollst gewesen",
+      "solltet",
+      "würdest sollen"
+     ],
+     "why": "Tavsiye: du solltest."
+    },
+    {
+     "text": "Wenn ich das gewusst ___, wäre ich gekommen.",
+     "options": [
+      "hätte",
+      "habe",
+      "würde",
+      "wäre"
+     ],
+     "why": "Geçmiş: hätte + Partizip II."
+    },
+    {
+     "text": "Er tut so, als ob er alles ___ .",
+     "options": [
+      "wüsste",
+      "weiß gewesen",
+      "wissen würde sein",
+      "wusstet"
+     ],
+     "why": "als ob + Konjunktiv II: wüsste."
+    },
+    {
+     "text": "Wenn wir früher losgefahren ___, hätten wir den Zug bekommen.",
+     "options": [
+      "wären",
+      "hätten",
+      "würden",
+      "waren"
+     ],
+     "why": "losfahren sein alır: wären."
+    },
+    {
+     "text": "Es ___ schön, wenn du kommen könntest.",
+     "options": [
+      "wäre",
+      "hätte",
+      "würdest",
+      "war gewesen"
+     ],
+     "why": "Es wäre schön."
+    }
+   ]
+  }
+ ],
+ "planned": [
+  {
+   "level": "A1",
+   "title": "Modal fiiller"
+  },
+  {
+   "level": "A1",
+   "title": "V2: fiilin yeri"
+  },
+  {
+   "level": "A2",
+   "title": "Wechselpräpositionen"
+  },
+  {
+   "level": "B1",
+   "title": "Relativpronomen"
+  },
+  {
+   "level": "B1",
+   "title": "Passiv"
+  },
+  {
+   "level": "B2",
+   "title": "Genitiv ve -präpositionen"
+  },
+  {
+   "level": "C1",
+   "title": "Konjunktiv I"
+  },
+  {
+   "level": "C1",
+   "title": "Nominalisierung"
+  },
+  {
+   "level": "C1",
+   "title": "Funktionsverbgefüge"
+  }
+ ]
+}

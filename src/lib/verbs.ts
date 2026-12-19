@@ -6,8 +6,10 @@ export const VERBS = WORDS.filter((w) => w.p === "verb" && w.v?.pt && w.v?.pf &&
 
 /** Ayrılan ön ekli fiilde ("fuhr ab") kökü, değilse lemmanın kendisini döner. */
 function baseVerb(w: Word): string {
+  // "(aus)tauschen", "spazieren gehen" gibi lemmalarda çekilen fiil son kelimedir.
+  const last = w.l.replace(/\([^)]*\)/g, "").trim().split(" ").pop()!;
   const parts = (w.v?.pt ?? "").split(" ");
-  return parts.length === 2 && w.l.startsWith(parts[1]) ? w.l.slice(parts[1].length) : w.l;
+  return parts.length === 2 && last.startsWith(parts[1]) ? last.slice(parts[1].length) : last;
 }
 
 /** Kurala uyan (zayıf) Präteritum: kök + -te; t/d ya da ünsüz+m/n ile biten kökte -ete. */
@@ -131,7 +133,7 @@ export function buildVerbQueue(state: SrsState, opts: VerbQueueOpts, now: Date =
 }
 
 /** haben mi sein mi? turu için yalnızca yardımcı fiili doğrulanmış (tahmin edilmemiş) fiiller. */
-export const AUX_VERBS = VERBS.filter((w) => !w.v?.g && (w.v?.aux === "haben" || w.v?.aux === "sein"));
+export const AUX_VERBS = VERBS.filter((w) => !w.v?.g && !/ |^dabei$/.test(w.l) && (w.v?.aux === "haben" || w.v?.aux === "sein"));
 
 const MODALS = /\b(muss|musst|müssen|müsst|kann|kannst|können|könnt|soll|sollst|sollen|sollt|will|willst|wollen|wollt|darf|darfst|dürfen|dürft|möchte|möchtest|möchten|möchtet|mag|magst|mögen)\b/i;
 const PAST = /\b(hat|habe|hast|haben|habt|ist|bin|bist|sind|seid|war|waren|wurde|wurden|hatte|hatten)\b/i;

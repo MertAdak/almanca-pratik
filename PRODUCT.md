@@ -6,7 +6,7 @@
 
 web
 
-Tauri 2 masaüstü uygulaması (macOS, WKWebView içinde React). Pencere varsayılan 900×780, en küçük 640×560. İleride Tauri mobil (iOS) ile telefon; o zaman ayrıca karar verilecek.
+Tauri 2 masaüstü uygulaması (macOS: WKWebView, Windows: WebView2; içinde React). Pencere varsayılan 900×780, en küçük 640×560. İleride Tauri mobil (iOS) ile telefon; o zaman ayrıca karar verilecek.
 
 ## Users
 
@@ -26,9 +26,9 @@ A1–C1 Almanca kelime, fiil zamanları, gramer ve konuşmayı Türkçe açıkla
 
 ## Operating Context
 
-- Mac'te, masada, uzun ve odaklı oturumlar (1 saat+). Klavye birincil giriş: Boşluk çevirir, 1–4 puanlar, Enter yazılı cevabı gönderir, ⌘↵ cümleyi gönderir.
+- Mac veya Windows'ta, masada, uzun ve odaklı oturumlar (1 saat+). Klavye birincil giriş: Boşluk çevirir, 1–4 puanlar, Enter yazılı cevabı gönderir, ⌘↵ (Windows'ta Ctrl+↵) cümleyi gönderir.
 - Bir saati dolduracak çeşitlilik gerekir: kartlar → cümle yazma → (Faz 2) oyunlar ve fiil alıştırmaları → (Faz 3) konuşma → (Faz 4) gramer.
-- İlerleme yerel (localStorage, ileride SQLite); API anahtarı macOS Anahtar Zinciri'nde.
+- İlerleme yerel (localStorage, ileride SQLite); API anahtarı işletim sisteminin güvenli deposunda.
 
 ## Capabilities and Constraints
 

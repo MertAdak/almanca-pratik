@@ -1,14 +1,17 @@
 import { invoke, isTauri } from "@tauri-apps/api/core";
 import { z } from "zod/v4";
 import { ClaudeError, SentenceCheck, SYSTEM_PROMPT } from "./claude";
+import { isWindows, TERMINAL } from "./platform";
 import type { ClaudeModel } from "./storage";
 
 /** Claude Code kurulum komutu (resmi yerel yükleyici). */
-export const INSTALL_COMMAND = "curl -fsSL https://claude.ai/install.sh | bash";
+export const INSTALL_COMMAND = isWindows
+  ? "irm https://claude.ai/install.ps1 | iex"
+  : "curl -fsSL https://claude.ai/install.sh | bash";
 
 export const SENTENCE_SCHEMA = JSON.stringify(z.toJSONSchema(SentenceCheck, { target: "draft-7" }));
 
-const NOT_FOUND = `Claude Code bulunamadı. Terminalde kur: ${INSTALL_COMMAND} — sonra bir kez "claude" yazıp Pro hesabınla giriş yap.`;
+const NOT_FOUND = `Claude Code bulunamadı. ${TERMINAL}'de kur: ${INSTALL_COMMAND} — sonra bir kez "claude" yazıp Pro hesabınla giriş yap.`;
 
 function errorText(raw: unknown): string {
   return typeof raw === "string" ? raw : raw instanceof Error ? raw.message : String(raw);
@@ -35,7 +38,7 @@ export function parseClaudeCodeOutput(stdout: string): SentenceCheck {
   }
   if (data.is_error || !data.structured_output) {
     if (/log ?in|logged|auth|credential|api key/i.test(result)) {
-      throw new ClaudeError('Claude Code\'a giriş yapılmamış. Terminalde "claude" yazıp Pro hesabınla giriş yap, sonra tekrar dene.');
+      throw new ClaudeError(`Claude Code'a giriş yapılmamış. ${TERMINAL}'de "claude" yazıp Pro hesabınla giriş yap, sonra tekrar dene.`);
     }
     if (/limit|usage|rate/i.test(result)) {
       throw new ClaudeError(`Claude Pro kullanım sınırına ulaşıldı: ${result.slice(0, 200)}`);

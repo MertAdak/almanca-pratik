@@ -1,3 +1,4 @@
+import type { CoverId } from "./covers";
 import type { Level } from "../data/vocab";
 
 export type ClaudeModel = "claude-opus-5-5" | "claude-haiku-5-5";
@@ -9,6 +10,7 @@ export interface Settings {
   newPerDay: number;
   model: ClaudeModel;
   checker: Checker;
+  cover: CoverId;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -16,6 +18,7 @@ export const DEFAULT_SETTINGS: Settings = {
   newPerDay: 10,
   model: "claude-opus-5-5",
   checker: "claude-code",
+  cover: "turkuaz",
 };
 
 /** Basit anahtar–değer deposu. Testlerde bellek içi sürüm kullanılır. */
@@ -68,7 +71,7 @@ export function dropLegacyApiKey(kv: KV): void {
   save(kv, "settings", loadSettings(kv));
 }
 
-const BACKUP_KEYS = ["settings", "srs", "submissions", "games", "xp", "verbPrefs"];
+const BACKUP_KEYS = ["settings", "srs", "submissions", "games", "xp", "verbPrefs", "grammar"];
 
 /** Tüm ilerlemeyi tek JSON olarak dışa aktarır (yedek için). API anahtarı yedeğe yazılmaz. */
 export function exportAll(kv: KV): string {

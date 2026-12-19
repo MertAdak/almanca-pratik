@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { displayLemma, type Word } from "../data/vocab";
+import { VOICE_INSTALL, VOICE_UPGRADE } from "../lib/platform";
 import { wordDiff, type DiffPart } from "../lib/diff";
 import { markWeak, type SrsState } from "../lib/srs";
-import { germanVoices } from "../lib/voices";
+import { germanVoices, slowChunks } from "../lib/voices";
 import { browserKV, load, save, type Settings } from "../lib/storage";
 import { addXp, XP } from "../lib/xp";
 import { Stamp } from "../components/Pen";
@@ -26,10 +27,10 @@ function makeRound(srs: SrsState, settings: Settings): Item[] {
   return items.sort(() => Math.random() - 0.5);
 }
 
-/** Mac'teki Almanca sesler (doğal olan önce) ve seçilen ses; liste geç yüklenebilir. */
+/** Sistemdeki Almanca sesler (doğal olan önce) ve seçilen ses; liste geç yüklenebilir. */
 function useGermanVoices() {
   const [voices, setVoices] = useState<SpeechSynthesisVoice[] | undefined>(undefined);
-  const [chosen, setChosen] = useState<string>(() => load(browserKV, "voice", ""));
+  const [chosen, setChosen] = useState<string>(() => load(browserKV, "voicePick", ""));
   useEffect(() => {
     if (!("speechSynthesis" in window)) { setVoices([]); return; }
     const read = () => {
@@ -42,7 +43,7 @@ function useGermanVoices() {
     return () => { speechSynthesis.removeEventListener("voiceschanged", read); clearTimeout(t); };
   }, []);
   const voice = voices === undefined ? undefined : voices.find((v) => v.voiceURI === chosen) ?? voices[0] ?? null;
-  const choose = (uri: string) => { save(browserKV, "voice", uri); setChosen(uri); };
+  const choose = (uri: string) => { save(browserKV, "voicePick", uri); setChosen(uri); };
   return { voice, voices: voices ?? [], choose };
 }
 
@@ -71,14 +72,24 @@ export function Dictation(props: { settings: Settings; srs: SrsState; setSrs: (s
   const inputRef = useRef<HTMLInputElement>(null);
   const item = items[i];
 
+  // Yeni okuma başlayınca ya da ekrandan çıkınca önceki yavaş okumanın devamı iptal edilir.
+  const speakId = useRef(0);
+  useEffect(() => () => { speakId.current++; window.speechSynthesis?.cancel(); }, []);
+
   function speak(slow = false) {
     if (!item || !voice) return;
+    const id = ++speakId.current;
     speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(item.text);
-    u.voice = voice;
-    u.lang = voice.lang;
-    u.rate = slow ? 0.65 : 0.9;
-    speechSynthesis.speak(u);
+    const parts = slow ? slowChunks(item.text) : [item.text];
+    const say = (n: number) => {
+      const u = new SpeechSynthesisUtterance(parts[n]);
+      u.voice = voice;
+      u.lang = voice.lang;
+      u.rate = slow ? 0.55 : 0.9;
+      u.onend = () => { if (n + 1 < parts.length) setTimeout(() => { if (speakId.current === id) say(n + 1); }, 350); };
+      speechSynthesis.speak(u);
+    };
+    say(0);
     inputRef.current?.focus();
   }
 
@@ -116,11 +127,8 @@ export function Dictation(props: { settings: Settings; srs: SrsState; setSrs: (s
     return (
       <>
         <header className="page-head"><h2>Dinle-yaz</h2></header>
-        <p>Bu Mac'te Almanca ses bulunamadı.</p>
-        <p className="small muted">
-          Sistem Ayarları → Erişilebilirlik → Sesli İçerik → Sistem sesi → Sesleri Yönet… bölümünden bir Almanca ses
-          (ör. Anna) indir, sonra uygulamayı yeniden aç.
-        </p>
+        <p>Bu bilgisayarda Almanca ses bulunamadı.</p>
+        <p className="small muted">{VOICE_INSTALL} Sonra uygulamayı yeniden aç.</p>
         <button onClick={props.onBack}>Oyunlara dön</button>
       </>
     );
@@ -167,10 +175,9 @@ export function Dictation(props: { settings: Settings; srs: SrsState; setSrs: (s
             </select>
           ) : null}
         </div>
-        {!/premium|enhanced|gelişmiş/i.test(`${voice.voiceURI} ${voice.name}`) ? (
+        {!/premium|enhanced|gelişmiş|yüksek kalite|natural/i.test(`${voice.voiceURI} ${voice.name}`) ? (
           <p className="small muted" style={{ margin: 0 }}>
-            Daha doğal ses için: Sistem Ayarları → Erişilebilirlik → Sesli İçerik → Sistem sesi → Sesleri Yönet →
-            Almanca → Anna (Gelişmiş) ya da Petra (Premium) indir, sonra uygulamayı yeniden aç.
+            Daha doğal ses için: {VOICE_UPGRADE} Sonra uygulamayı yeniden aç.
           </p>
         ) : null}
         <form className="dictation" onSubmit={(e) => { e.preventDefault(); if (res) next(); else check(); }}>
