@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { COVERS } from "../lib/covers";
+import { THEMES } from "../lib/theme";
 import { MODEL_LABELS, MODEL_LABELS_PRO } from "../lib/claude";
 import { claudeCodeStatus, INSTALL_COMMAND } from "../lib/claudeCode";
 import { isWindows, KEY_STORE, TERMINAL } from "../lib/platform";
@@ -74,6 +75,11 @@ export function SettingsView(props: {
       </label>
 
       <h3>Görünüm</h3>
+      <div className="swatches" role="group" aria-label="Tema" style={{ marginBottom: 8 }}>
+        {THEMES.map((t) => (
+          <button key={t.id} aria-pressed={settings.theme === t.id} onClick={() => props.setSettings({ ...settings, theme: t.id })}>{t.label}</button>
+        ))}
+      </div>
       <div className="swatches" role="group" aria-label="Kenar çubuğu rengi">
         {COVERS.map((c) => (
           <button key={c.id} aria-pressed={settings.cover === c.id} onClick={() => props.setSettings({ ...settings, cover: c.id })}>

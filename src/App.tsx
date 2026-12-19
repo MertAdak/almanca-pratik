@@ -8,6 +8,7 @@ import { Games } from "./games/Games";
 import { Verbs } from "./verbs/Verbs";
 import { Grammar } from "./grammar/Grammar";
 import { Progress } from "./progress/Progress";
+import { resolveTheme } from "./lib/theme";
 import { useAppState } from "./lib/store";
 
 export type Tab = "home" | "review" | "verbs" | "write" | "games" | "grammar" | "progress" | "settings";
@@ -26,6 +27,13 @@ export default function App() {
   const app = useAppState();
   const [tab, setTab] = useState<Tab>("home");
   useEffect(() => { document.documentElement.dataset.cover = app.settings.cover; }, [app.settings.cover]);
+  useEffect(() => {
+    const dark = window.matchMedia("(prefers-color-scheme: dark)");
+    const apply = () => { document.documentElement.dataset.theme = resolveTheme(app.settings.theme, dark.matches); };
+    apply();
+    dark.addEventListener("change", apply);
+    return () => dark.removeEventListener("change", apply);
+  }, [app.settings.theme]);
   const [mode, setMode] = useState<ReviewMode>("all");
   // Her sekme açılışında bileşeni sıfırlamak için anahtar
   const [nonce, setNonce] = useState(0);

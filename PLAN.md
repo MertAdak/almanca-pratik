@@ -84,6 +84,7 @@ Veri: `Word.v` içinde `pt` (Präteritum 3sg), `p2` (Partizip II), `pf` (Perfekt
 ## Kullanıcı istekleri (2026-12-19), kolaydan zora
 
 - [x] Kenar çubuğu rengi Ayarlar → Görünüm'den seçilir (`src/lib/covers.ts`)
+- [x] Tema seçimi: Sistem / Açık / Koyu (`src/lib/theme.ts`)
 - [x] Son düzeltme: son 3 günün hataları açılıp görülebilir (`src/lib/history.ts`)
 - [x] Dinle-yaz: Petra (Premium) varsa o seçilir; "Yavaş" kelime kelime okur (Mac'te denenecek)
 - [x] Eksik Präteritum/Perfekt formları (29 fiil, `src/data/verb_fixes.json`)

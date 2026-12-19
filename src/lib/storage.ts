@@ -1,4 +1,5 @@
 import type { CoverId } from "./covers";
+import type { ThemeId } from "./theme";
 import type { Level } from "../data/vocab";
 
 export type ClaudeModel = "claude-opus-5-5" | "claude-haiku-5-5";
@@ -11,6 +12,7 @@ export interface Settings {
   model: ClaudeModel;
   checker: Checker;
   cover: CoverId;
+  theme: ThemeId;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -19,6 +21,7 @@ export const DEFAULT_SETTINGS: Settings = {
   model: "claude-opus-5-5",
   checker: "claude-code",
   cover: "turkuaz",
+  theme: "system",
 };
 
 /** Basit anahtar–değer deposu. Testlerde bellek içi sürüm kullanılır. */
