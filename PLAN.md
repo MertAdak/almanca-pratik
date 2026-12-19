@@ -35,7 +35,7 @@ Ortak kural: her oyun 2–5 dakikalık bir tur, seçili seviyelerden kelime çek
 - [x] `src/games/` klasörü (ortak hook yerine `pick.ts`: kelime seçimi, skor kaydı; her oyun kendi süresini tutuyor)
 - [x] Kelime seçimi önceliği: çok unutulan ve düşük kararlılıklı çalışılmış kelimeler, sonra seçili seviyeden rastgele
 - [x] Yanlışları SRS'e geri bildiren `markWeak(wordId)` fonksiyonu (`src/lib/srs.ts`) + testi (vadeyi şimdiye çeker, puanlamaz)
-- [ ] Günlük XP: kart, cümle ve oyunlardan puan; ana sayfada gösterim
+- [x] Günlük XP: kart, cümle ve oyunlardan puan; ana sayfada gösterim (hedef 300 XP ≈ 1 saat)
 - [x] Günün planına "Bir oyun turu" adımı
 
 ### 2b. Oyunlar (öncelik sırasıyla)
@@ -44,7 +44,7 @@ Ortak kural: her oyun 2–5 dakikalık bir tur, seçili seviyelerden kelime çek
 - [x] **Artikel yağmuru:** İsimler yukarıdan düşer, ←/↓/→ tuşları der/die/das. Hız giderek artar, 3 can. Sadece `a` alanı olan isimler.
 - [ ] **Boşluk doldurma:** Örnek cümlede hedef kelime boş, 4 şıktan seç (çeldiriciler aynı seviye ve aynı türden). Sadece `ex` olan kelimeler (A1–B1).
 - [ ] **Cümle dizme:** Örnek cümlenin kelimeleri karışık, tıklayarak doğru sıraya diz. V2 ve yan cümlede fiil sonda pratiği.
-- [ ] Sonra (isteğe bağlı): harf karıştırma, dinle-yaz (Web Speech API `speechSynthesis` ile `de-DE` sesi), hayatta kalma modu.
+- [x] Dinle-yaz (macOS Almanca sesi, `speechSynthesis`). Sonra (isteğe bağlı): harf karıştırma, (Web Speech API `speechSynthesis` ile `de-DE` sesi), hayatta kalma modu.
 
 ### 2c. Präteritum ve Perfekt
 
@@ -57,7 +57,7 @@ Veri: `Word.v` içinde `pt` (Präteritum 3sg), `p2` (Partizip II), `pf` (Perfekt
 - [x] **Desen grupları:** Aynı ünlü değişimine sahip düzensiz fiiller birlikte (finden–fand–gefunden, trinken–trank–getrunken). Grupları `pt`/`p2` kökünden otomatik çıkar.
 - [x] Form kartında her seferinde rastgele kişi (ich … sie); Perfekt de o kişiyle çekilir.
 - [x] **Präteritum çekim tablosu:** ich/du/er/wir/ihr/sie için boşluk doldurma (kuralla üretim: düzenli fiillerde -te ekleri, düzensizlerde kök + ekler; ilk sürüm sadece 3sg verisi olan fiillerde kural tabanlı).
-- [ ] **Cümle dönüştürme (API'li, isteğe bağlı):** Präsens cümle → Perfekt'e çevir; mevcut `checkSentence` hattıyla, görev metni değişerek.
+- [x] **Cümle dönüştürme (API'li, isteğe bağlı):** Präsens cümle → Perfekt'e çevir; mevcut `checkSentence` hattıyla, görev metni değişerek.
 - [x] Testler: form karşılaştırma, kart anahtarları (desen gruplama testleri o adımla gelecek).
 - Not: veri setinde 2.076 fiilin haben/sein'ı kuralla tahmin edilmiş ve bazen yanlış (krabbeln → "hat"); haben/sein turu yalnızca doğrulanmış ~350 fiili kullanır. Eski yazım ("mußte") yüklemede "musste"ye çevrilir.
 

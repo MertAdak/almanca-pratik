@@ -56,7 +56,14 @@ Veri seti `src/data/vocab.json` içinde. Ham veri setinden yeniden üretmek içi
 npm run vocab -- /yol/vocab_de_tr.json src/data/vocab.json
 ```
 
-Bilinen eksikler: B2/C1 kelimelerinde örnek cümle yok; bazı Türkçe anlamlar otomatik üretildi (sarı "doğrulanmadı" rozeti); bazı fiillerde haben/sein kuralla tahmin edildi ("haben/sein tahmini" rozeti).
+B2/C1 kelimelerinin örnek cümleleri (Türkçe çevirili) `src/data/examples.json` içinde; Claude Code (Pro) ile üretildi:
+
+```bash
+node scripts/gen_examples.mjs            # kaldığı yerden devam eder; --model, --batch, --limit
+node scripts/translate_examples.mjs      # A1–B1 örneklerinin Türkçe çevirisi → src/data/examples_tr.json
+```
+
+Bilinen eksikler: bazı Türkçe anlamlar otomatik üretildi (sarı "doğrulanmadı" rozeti); bazı fiillerde haben/sein kuralla tahmin edildi ("haben/sein tahmini" rozeti).
 
 ## Geliştirme
 

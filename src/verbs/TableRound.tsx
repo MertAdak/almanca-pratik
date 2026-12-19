@@ -6,6 +6,7 @@ import { checkPreterite, isIrregular, PERSONS, VERBS, type FormCheck, type Perso
 import { Lemma } from "../components/WordDetails";
 import { Stamp } from "../components/Pen";
 import { loadGameStats, recordRound } from "../games/pick";
+import { addXp, XP } from "../lib/xp";
 
 const ROUND = 4;
 const SPECIAL = new Set(["sein", "werden", "haben", "können", "müssen", "dürfen", "sollen", "wollen", "mögen", "wissen"]);
@@ -53,6 +54,7 @@ export function TableRound(props: { settings: Settings; srs: SrsState; setSrs: (
 
   function next() {
     if (i + 1 >= words.length) {
+      addXp(XP.gameRound + score * XP.point);
       setOver({ record: recordRound("table", score, false) });
       return;
     }

@@ -6,6 +6,7 @@ import { AUX_VERBS } from "../lib/verbs";
 import { Lemma } from "../components/WordDetails";
 import { Stamp } from "../components/Pen";
 import { loadGameStats, recordRound } from "../games/pick";
+import { addXp, XP } from "../lib/xp";
 
 const ROUND = 15;
 /** Doğruda kısa bir duraklama; yanlışta kullanıcı Boşluk/Enter ya da "Devam" ile geçer. */
@@ -57,7 +58,10 @@ export function AuxRound(props: { settings: Settings; srs: SrsState; setSrs: (s:
   /** Sonraki fiile geç (yanlıştan sonra kullanıcı ister). */
   function advance(currentScore = score) {
     setFeedback(null);
-    if (i + 1 >= words.length) setOver({ record: recordRound("aux", currentScore, false) });
+    if (i + 1 >= words.length) {
+      addXp(XP.gameRound + currentScore * XP.point);
+      setOver({ record: recordRound("aux", currentScore, false) });
+    }
     else setI(i + 1);
   }
 

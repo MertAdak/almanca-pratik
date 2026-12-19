@@ -5,6 +5,7 @@ import type { Settings } from "../lib/storage";
 import { buildVerbQueue, checkVerbForms, isIrregular, PERSONS, VERB_NEW_PER_DAY, type Person, type VerbPrefs } from "../lib/verbs";
 import { Lemma } from "../components/WordDetails";
 import { Stamp } from "../components/Pen";
+import { addXp, XP } from "../lib/xp";
 
 const BUTTONS: { r: Grade; label: string; key: string }[] = [
   { r: Rating.Again, label: "Tekrar", key: "1" },
@@ -58,6 +59,7 @@ export function VerbCards(props: {
   function answer(r: Grade) {
     if (!item) return;
     setSrs(grade(srs, item.word.id, "verb-forms", r));
+    addXp(XP.verbCard);
     setQueue((q) => (r === Rating.Again ? [...q.slice(1), { ...q[0], isNew: false }] : q.slice(1)));
     setPt(""); setPf(""); setChecked(false); setDone((d) => d + 1);
   }

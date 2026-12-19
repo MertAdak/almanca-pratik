@@ -33,11 +33,13 @@ export function WordDetails({ word, showMeaning = true }: { word: Word; showMean
           {word.ex.map((e) => (
             <li key={e.de}>
               <div lang="de">{e.de}</div>
-              {e.en ? <div className="muted small" lang="en">EN: {e.en}</div> : null}
+              {e.tr ? <div className="muted small">{e.tr}</div> : e.en ? <div className="muted small" lang="en">EN: {e.en}</div> : null}
             </li>
           ))}
         </ul>
       ) : null}
+      {word.ex?.length && word.exGen ? <div className="muted small">Örnek cümleler Claude ile üretildi.</div> : null}
+      {word.ex?.length && word.exTr ? <div className="muted small">Türkçe çeviriler Claude ile yapıldı.</div> : null}
     </div>
   );
 }

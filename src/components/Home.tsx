@@ -9,6 +9,7 @@ import type { Tab } from "../App";
 import type { ReviewMode } from "./Review";
 import { PenLine, Stamp } from "./Pen";
 import { loadGameStats } from "../games/pick";
+import { DAILY_XP_GOAL, xpOn, xpWeek } from "../lib/xp";
 import { buildVerbQueue, VERB_NEW_PER_DAY } from "../lib/verbs";
 import { loadVerbPrefs } from "../verbs/Verbs";
 
@@ -54,6 +55,8 @@ export function Home(props: {
   const progress = useMemo(() => levelProgress(srs), [srs]);
   const lastFix = useMemo(() => [...subs].reverse().find((s) => s.result?.errors.length), [subs]);
   const errs = topErrors(subs);
+  const xp = xpOn(new Date());
+  const week = xpWeek();
 
   function start(i: number) {
     const [tab, mode] = STEP_TARGET[steps[i].id];
@@ -84,6 +87,10 @@ export function Home(props: {
         <h2>Bugünün planı</h2>
         <span className="date">{today()}</span>
         <span className="streak"><b>{streak(srs)}</b> gün seri</span>
+        <span className="xp" title={`Son 7 gün: ${week.join(", ")} XP`}>
+          <span><b>{xp}</b>/{DAILY_XP_GOAL} XP</span>
+          <span className="xp-bar" aria-hidden><span style={{ width: `${Math.min(100, (100 * xp) / DAILY_XP_GOAL)}%` }} /></span>
+        </span>
       </header>
       <p className="meta">
         {allDone ? "Bugünkü ödevlerin bitti." : `Kalan: yaklaşık ${left} dk · sıradaki: ${steps[nowIdx].title.toLowerCase()}`}

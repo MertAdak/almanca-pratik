@@ -3,6 +3,7 @@ import type { SrsState } from "../lib/srs";
 import type { Settings } from "../lib/storage";
 import { ArticleRain } from "./ArticleRain";
 import { Match } from "./Match";
+import { Dictation } from "./Dictation";
 import { loadGameStats, type GameId } from "./pick";
 
 const GAMES: { id: GameId; title: string; detail: string; best: (n: number) => string }[] = [
@@ -18,6 +19,12 @@ const GAMES: { id: GameId; title: string; detail: string; best: (n: number) => s
     detail: "İsimler düşer, yere değmeden der / die / das seç. ← ↓ → tuşları. Hız giderek artar, 3 can.",
     best: (n) => `En iyi: ${n} doğru`,
   },
+  {
+    id: "dictation",
+    title: "Dinle-yaz",
+    detail: "Mac'in Almanca sesi bir kelime ya da kısa cümle okur, duyduğunu yazarsın. ↑ tekrar dinle, ⇧↑ yavaş.",
+    best: (n) => `En iyi: ${n}/10`,
+  },
 ];
 
 export function Games(props: { settings: Settings; srs: SrsState; setSrs: (s: SrsState) => void }) {
@@ -25,6 +32,7 @@ export function Games(props: { settings: Settings; srs: SrsState; setSrs: (s: Sr
   const back = () => setGame(null);
   if (game === "match") return <Match {...props} onBack={back} />;
   if (game === "rain") return <ArticleRain {...props} onBack={back} />;
+  if (game === "dictation") return <Dictation {...props} onBack={back} />;
 
   const stats = loadGameStats();
   return (

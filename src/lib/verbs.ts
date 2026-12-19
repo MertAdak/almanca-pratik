@@ -132,3 +132,26 @@ export function buildVerbQueue(state: SrsState, opts: VerbQueueOpts, now: Date =
 
 /** haben mi sein mi? turu için yalnızca yardımcı fiili doğrulanmış (tahmin edilmemiş) fiiller. */
 export const AUX_VERBS = VERBS.filter((w) => !w.v?.g && (w.v?.aux === "haben" || w.v?.aux === "sein"));
+
+const MODALS = /\b(muss|musst|müssen|müsst|kann|kannst|können|könnt|soll|sollst|sollen|sollt|will|willst|wollen|wollt|darf|darfst|dürfen|dürft|möchte|möchtest|möchten|möchtet|mag|magst|mögen)\b/i;
+const PAST = /\b(hat|habe|hast|haben|habt|ist|bin|bist|sind|seid|war|waren|wurde|wurden|hatte|hatten)\b/i;
+
+/**
+ * Cümle dönüştürme için Präsens örnek cümlesi: fiilin Präsens çekimi (ayrılan ön ekiyle) cümlede geçer,
+ * modal fiil ve geçmiş zaman yardımcısı yoktur. Uygun cümle yoksa null.
+ */
+export function presentSentence(w: Word): string | null {
+  const [stem, ...particle] = (w.v?.pr ?? "").split(" ");
+  if (!stem || !w.ex?.length) return null;
+  const forms = new Set([stem, w.l]); // er-çekimi ve mastar/çoğul (wir/sie fahren)
+  const stemRe = new RegExp(`(^|[^\\p{L}])(${[...forms].join("|")})([^\\p{L}]|$)`, "u");
+  for (const e of w.ex) {
+    const s = e.de;
+    if (MODALS.test(s) || PAST.test(s) || !stemRe.test(s)) continue;
+    if (particle.length && !new RegExp(`\\b${particle.join(" ")}[.!?,]?$|\\b${particle.join(" ")}\\b`, "u").test(s)) continue;
+    // Ayrılmayan fiilde mastar hâli Präsens çoğul olabilir; "zu" ile mastar kullanımı hariç.
+    if (!s.includes(stem) && new RegExp(`\\bzu ${w.l}\\b`).test(s)) continue;
+    return s;
+  }
+  return null;
+}

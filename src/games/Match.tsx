@@ -5,6 +5,7 @@ import type { Settings } from "../lib/storage";
 import { articleClass } from "../components/WordDetails";
 import { Stamp } from "../components/Pen";
 import { loadGameStats, pickGameWords, recordRound } from "./pick";
+import { addXp, XP } from "../lib/xp";
 
 const PAIRS = 6;
 
@@ -102,6 +103,7 @@ export function Match(props: { settings: Settings; srs: SrsState; setSrs: (s: Sr
         const sec = Math.round((Date.now() - start) / 1000);
         setFinishing(true);
         setNow(start + sec * 1000);
+        addXp(XP.gameRound + words.length * XP.point);
         setTimeout(() => setResult({ sec, record: recordRound("match", sec, true) }), 900);
       }
     } else {

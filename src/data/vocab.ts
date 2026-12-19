@@ -1,4 +1,8 @@
 import raw from "./vocab.json";
+// B2/C1 örnek cümleleri: scripts/gen_examples.mjs ile Claude (Pro) kullanılarak üretildi.
+import generated from "./examples.json";
+// A1–B1 örneklerinin Türkçe çevirileri: scripts/translate_examples.mjs ile Claude (Pro) kullanılarak yapıldı.
+import translated from "./examples_tr.json";
 
 export const LEVELS = ["A1", "A2", "B1", "B2", "C1"] as const;
 export type Level = (typeof LEVELS)[number];
@@ -12,6 +16,8 @@ export interface VerbForms {
   g?: boolean; // yardımcı fiil kuralla tahmin edildi
 }
 
+export interface Example { de: string; en?: string; tr?: string; form?: string }
+
 export interface Word {
   id: string;
   l: string; // lemma
@@ -21,7 +27,12 @@ export interface Word {
   a?: "der" | "die" | "das" | string;
   pl?: string;
   v?: VerbForms;
-  ex?: { de: string; en: string }[];
+  /** Örnek cümle; en: İngilizce (orijinal veri), tr: Türkçe (üretilen), form: kelimenin cümlede geçtiği biçim. */
+  ex?: Example[];
+  /** Örnekler Claude ile üretildi (B2/C1). */
+  exGen?: 1;
+  /** Örneklerin Türkçe çevirisi Claude ile yapıldı (A1–B1). */
+  exTr?: 1;
   u?: 1; // Türkçe anlam doğrulanmadı
 }
 
@@ -43,7 +54,23 @@ export function modernizeVerb(w: Word): Word {
   return { ...w, v: { ...w.v, pr: fix(w.v.pr), pt: fix(w.v.pt), p2: fix(w.v.p2), pf: fix(w.v.pf) } };
 }
 
-export const WORDS = (raw as Word[]).map(modernizeVerb);
+const GENERATED = generated as Record<string, Example[]>;
+const TRANSLATED = translated as Record<string, string[]>;
+
+/** Örneği olmayan kelimeye üretilmiş örnekleri, örneği olana Türkçe çevirileri ekler. */
+export function withExamples(
+  w: Word,
+  extra: Record<string, Example[]> = GENERATED,
+  trs: Record<string, string[]> = TRANSLATED,
+): Word {
+  const ex = extra[w.id];
+  if (!w.ex?.length) return ex?.length ? { ...w, ex, exGen: 1 } : w;
+  const tr = trs[w.id];
+  if (!tr?.length || tr.length !== w.ex.length) return w;
+  return { ...w, ex: w.ex.map((e, i) => ({ ...e, tr: tr[i] })), exTr: 1 };
+}
+
+export const WORDS = (raw as Word[]).map(modernizeVerb).map((w) => withExamples(w));
 export const WORDS_BY_ID = new Map(WORDS.map((w) => [w.id, w]));
 
 export function displayLemma(w: Word): string {

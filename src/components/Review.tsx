@@ -9,6 +9,7 @@ import { judgeAnswer } from "../lib/answer";
 import { isNewWord } from "../lib/plan";
 import { Lemma, WordDetails } from "./WordDetails";
 import { Stamp } from "./Pen";
+import { addXp, XP } from "../lib/xp";
 
 /** all: bugünkü tüm kartlar; due: tekrar ve ters kartlar; new: yeni kelimeler. */
 export type ReviewMode = "all" | "due" | "new";
@@ -62,6 +63,7 @@ export function Review(props: {
     if (!item) return;
     setPrev({ srs, queue, done, typed });
     setSrs(grade(srs, item.word.id, item.dir, r));
+    addXp(XP.card);
     setQueue((q) => (r === Rating.Again ? [...q.slice(1), { ...q[0], isNew: false }] : q.slice(1)));
     setFlipped(false);
     setTyped("");
@@ -71,6 +73,7 @@ export function Review(props: {
   function undo() {
     if (!prev) return;
     setSrs(prev.srs);
+    addXp(-XP.card);
     setQueue(prev.queue);
     setDone(prev.done);
     setTyped(prev.typed);

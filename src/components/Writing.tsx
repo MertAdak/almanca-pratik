@@ -1,12 +1,13 @@
 import { useMemo, useState } from "react";
 import { WORDS, type Word } from "../data/vocab";
-import { buildUserMessage, checkSentence, ClaudeError, type SentenceCheck } from "../lib/claude";
-import { checkWithClaudeCode } from "../lib/claudeCode";
+import { ClaudeError, type SentenceCheck } from "../lib/claude";
+import { canCheck, checkWith } from "../lib/check";
+import { CheckResult } from "./CheckResult";
+import { addXp, XP } from "../lib/xp";
 import { cardKey, type SrsState } from "../lib/srs";
 import type { Settings } from "../lib/storage";
 import type { Submission } from "../lib/store";
 import { Lemma, WordDetails } from "./WordDetails";
-import { PenLine } from "./Pen";
 import { SENTENCE_GOAL } from "../lib/plan";
 import { dayKey } from "../lib/srs";
 
@@ -41,7 +42,7 @@ export function Writing(props: { settings: Settings; apiKey: string; srs: SrsSta
   // Aynı metin iki kez gönderilmesin.
   const [sent, setSent] = useState<string | null>(null);
   // Claude Pro yolunda anahtar gerekmez; kurulum/giriş sorunları kontrol anında açıklanır.
-  const hasKey = settings.checker === "claude-code" || props.apiKey.trim().length > 0;
+  const hasKey = canCheck(settings, props.apiKey);
 
   // "Önceki cümleler": bu kelime ekrana gelmeden önce yazılanlar; şimdiki denemeler listede görünmez.
   const [shownAt, setShownAt] = useState(() => Date.now());
@@ -66,18 +67,18 @@ export function Writing(props: { settings: Settings; apiKey: string; srs: SrsSta
     if (!hasKey) {
       setSent(text);
       props.addSubmission({ at: Date.now(), wordId: word.id, sentence: text });
+      addXp(XP.sentence);
       setShowHelp(true);
       return;
     }
     setBusy(true);
     setError(null);
     try {
-      const r = settings.checker === "claude-code"
-        ? await checkWithClaudeCode(settings.model, buildUserMessage(word, text, word.lv, context))
-        : await checkSentence({ apiKey: props.apiKey, model: settings.model, word, sentence: text, level: word.lv, context });
+      const r = await checkWith(settings, props.apiKey, word, text, context);
       setResult(r);
       setSent(text);
       props.addSubmission({ at: Date.now(), wordId: word.id, sentence: text, result: r });
+      addXp(r.correct && r.errors.length === 0 ? XP.sentenceCorrect : XP.sentence);
     } catch (e) {
       setError(e instanceof ClaudeError ? e.message : String(e));
     } finally {
@@ -138,24 +139,7 @@ export function Writing(props: { settings: Settings; apiKey: string; srs: SrsSta
             </div>
           </div>
         ) : null}
-        {result ? (
-          <div className={`result ${ok ? "ok-box" : "bad-box"}`}>
-            <div className="headline">{ok ? "Doğru!" : result.used_target_word ? "Öğretmenin düzeltmeleri" : "Hedef kelimeyi kullanmadın"}</div>
-            {!ok ? <PenLine sentence={sent ?? text} fixes={result.errors} corrected={result.corrected} write /> : null}
-            {!ok && result.errors.length === 0 ? <p className="pen-line" lang="de">{result.corrected}</p> : null}
-            <div className="err-list write-note">
-              {result.errors.map((e, i) => (
-                <div key={i} className="err small">
-                  <span className="tag">{e.type.replace(/_/g, " ")}</span>{e.explanation_tr}
-                </div>
-              ))}
-            </div>
-            {result.natural_alternative && result.natural_alternative !== result.corrected ? (
-              <div className="small">Daha doğal: <i>{result.natural_alternative}</i></div>
-            ) : null}
-            {result.tip_tr ? <div className="small muted">İpucu: {result.tip_tr}</div> : null}
-          </div>
-        ) : null}
+        {result ? <CheckResult result={result} sentence={sent ?? text} /> : null}
         {showHelp ? <WordDetails word={word} showMeaning={false} /> : null}
         {history.length ? (
           <div className="history small muted">

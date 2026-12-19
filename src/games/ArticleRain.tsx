@@ -5,6 +5,7 @@ import { markWeak, type SrsState } from "../lib/srs";
 import type { Settings } from "../lib/storage";
 import { Stamp } from "../components/Pen";
 import { loadGameStats, pickGameWords, recordRound } from "./pick";
+import { addXp, XP } from "../lib/xp";
 
 const ARTS = ["der", "die", "das"] as const;
 type Art = (typeof ARTS)[number];
@@ -51,6 +52,7 @@ export function ArticleRain(props: { settings: Settings; srs: SrsState; setSrs: 
     setTimeout(() => {
       setFeedback(null);
       if (livesLeft <= 0) {
+        addXp(XP.gameRound + (ok ? score + 1 : score) * XP.point);
         setOver({ record: recordRound("rain", ok ? score + 1 : score, false) });
       } else {
         setI((n) => n + 1);

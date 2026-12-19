@@ -90,6 +90,10 @@ kbd { font: inherit; font-size: .78em; opacity: .75; font-weight: 500; }
 .page-head .streak { margin-left: auto; font-weight: 700; }
 @media (max-width: 760px) { .page-head .date { order: 3; flex-basis: 100%; } }
 .page-head .streak b { font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.page-head .xp { display: inline-flex; flex-direction: column; align-items: flex-end; gap: 3px; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.page-head .xp b { color: var(--ink); font-size: 1.35rem; }
+.xp-bar { width: 84px; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.xp-bar span { display: block; height: 100%; background: var(--cover-deep); }
 .meta { color: var(--ink-2); margin: 6px 0 20px; }
 h3 { font-size: .82rem; font-weight: 700; color: var(--ink-2); margin: 0 0 8px; }
 .sheet > h3 { font-size: 1.05rem; color: var(--ink); margin: 32px 0 6px; }
@@ -103,7 +107,7 @@ h3 { font-size: .82rem; font-weight: 700; color: var(--ink-2); margin: 0 0 8px; 
 .step .t b { display: block; font-size: 1.02rem; }
 .step .t span { color: var(--ink-2); font-size: .85rem; }
 .step .min { color: var(--ink-2); font-variant-numeric: tabular-nums; font-size: .9rem; }
-.step.done .t b { color: var(--ink-2); background: linear-gradient(var(--ink), var(--ink)) no-repeat 0 58% / 100% 2px; display: inline-block; }
+.step.done .t b { color: var(--ink-2); background: linear-gradient(var(--ink), var(--ink)) no-repeat 0 58% / 100% 2px; width: fit-content; }
 .step.done .n { background: var(--ink); border-color: var(--ink); color: var(--page); }
 .step.skip { border-style: dashed; }
 .step.skip .t b { color: var(--ink-2); }
@@ -270,6 +274,13 @@ h3 { font-size: .82rem; font-weight: 700; color: var(--ink-2); margin: 0 0 8px; 
 .pattern-head { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; padding: 10px 14px; border: 1.5px dashed var(--ink-2); border-radius: 12px; }
 .pattern-head .pattern-key { font-size: 2.1rem; }
 .pattern-ex + .pattern-ex::before { content: " · "; }
+
+.source-line { width: 100%; text-align: left; font-size: 1.15rem; margin: 4px 0; padding: 10px 12px; background: var(--wash); border-radius: 12px; }
+.source-line .form-label { margin-right: 8px; }
+
+.dictation { width: 100%; max-width: 560px; }
+.dictation input { font-size: 1.15rem; }
+.voice-select { font: inherit; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 9px; background: var(--page); color: var(--ink); }
 
 /* Ayarlar */
 .choice { display: flex; flex-direction: column; gap: 8px; max-width: 620px; margin: 8px 0 4px; }

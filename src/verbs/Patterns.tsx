@@ -7,6 +7,7 @@ import { checkPreterite, ER, type FormCheck } from "../lib/verbs";
 import { Lemma } from "../components/WordDetails";
 import { Stamp } from "../components/Pen";
 import { recordRound } from "../games/pick";
+import { addXp, XP } from "../lib/xp";
 
 const norm = (s: string) => s.trim().toLowerCase().replace(/\s+/g, " ").replace(/ß/g, "ss");
 
@@ -53,6 +54,7 @@ function Round(props: { group: PatternGroup; settings: Settings; srs: SrsState; 
   function next() {
     if (i + 1 >= words.length) {
       recordRound("pattern", score, false);
+      addXp(XP.gameRound + score * XP.point);
       setOver(true);
       return;
     }

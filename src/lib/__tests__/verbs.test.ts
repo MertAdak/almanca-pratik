@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { WORDS, type Word } from "../../data/vocab";
-import { AUX_VERBS, buildVerbQueue, checkPreterite, checkVerbForms, isIrregular, perfectForms, preteriteFor, regularPreterite, VERBS, type Person } from "../verbs";
+import { AUX_VERBS, buildVerbQueue, checkPreterite, presentSentence, checkVerbForms, isIrregular, perfectForms, preteriteFor, regularPreterite, VERBS, type Person } from "../verbs";
 import { cardKey, EMPTY_STATE, grade, Rating } from "../srs";
 
 const byLemma = (l: string) => WORDS.find((w) => w.l === l && w.p === "verb")!;
@@ -113,3 +113,17 @@ describe("kişiye göre Perfekt", () => {
   });
 });
 
+
+describe("presentSentence", () => {
+  const mk = (l: string, pr: string, ex: string[]): Word => ({ id: "t", l, lv: "B2", p: "verb", tr: ["x"], v: { pr, pt: "x", p2: "x", pf: "x" }, ex: ex.map((de) => ({ de })) });
+  it("Präsens cümleyi seçer, modal ve geçmiş zamanı atlar", () => {
+    const w = mk("abgeben", "gibt ab", ["Ich muss den Schlüssel abgeben.", "Er hat ihn abgegeben.", "Sie gibt den Antrag heute ab."]);
+    expect(presentSentence(w)).toBe("Sie gibt den Antrag heute ab.");
+  });
+  it("ayrılan ön ek yoksa atlar", () => {
+    expect(presentSentence(mk("abgeben", "gibt ab", ["Er gibt nicht auf."]))).toBeNull();
+  });
+  it("veride yeterince dönüştürülecek cümle var", () => {
+    expect(VERBS.filter((w) => presentSentence(w)).length).toBeGreaterThan(150);
+  });
+});

@@ -51,7 +51,9 @@ export default function App() {
             onDone={() => go("home")} onWrite={() => go("write")} />
         )}
         {tab === "write" && <Writing settings={app.settings} apiKey={app.apiKey} srs={app.srs} subs={app.subs} addSubmission={app.addSubmission} />}
-        {tab === "verbs" && <Verbs settings={app.settings} srs={app.srs} setSrs={app.setSrs} start={verbStart} />}
+        {tab === "verbs" && (
+          <Verbs settings={app.settings} srs={app.srs} setSrs={app.setSrs} apiKey={app.apiKey} addSubmission={app.addSubmission} start={verbStart} />
+        )}
         {tab === "games" && <Games settings={app.settings} srs={app.srs} setSrs={app.setSrs} />}
         {tab === "settings" && (
           <SettingsView settings={app.settings} setSettings={app.setSettings}
