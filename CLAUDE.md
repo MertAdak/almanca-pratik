@@ -34,7 +34,7 @@ src/
   data/vocab.ts           Word tipi, LEVELS, WORDS, WORDS_BY_ID
   data/examples*.json     Claude ile üretilen örnek cümleler ve çeviriler (scripts/*.mjs)
   data/verb_fixes.json    veri setinde eksik fiil formları
-  data/wiktionary_fixes.json, meaning_review.json  Wiktionary doğrulaması ve anlam incelemesi (scripts/verify_wiktionary.mjs, review_meanings.mjs)
+  data/wiktionary_fixes.json, meaning_review.json  Wiktionary doğrulaması ve anlam incelemesi (scripts/verify_wiktionary.mjs, review_meanings.mjs, audit_meanings.mjs)
   data/grammar.json       gramer konuları ve soruları
   grammar/, progress/     Gramer ve İlerleme sekmeleri
   data/grammar_lessons.json  ayrıntılı konu anlatımları (scripts/gen_lessons.mjs)
@@ -105,7 +105,7 @@ Bir değişikliği bitirmeden önce `npm test` ve `npx tsc --noEmit` temiz geçm
 - Kayıt şeması (`src/data/vocab.ts` → `Word`): `id`, `l` (lemma), `lv` (A1..C1), `p` (noun|verb|other), `tr[]` (Türkçe anlamlar), `a` (artikel), `pl` (çoğul), `v` (fiil formları: `pr` Präsens 3sg, `pt` Präteritum 3sg, `p2` Partizip II, `pf` Perfekt 3sg, `aux` haben/sein, `g` yardımcı fiil tahmini mi), `ex[]` (örnek cümle `de`/`en`), `u` (Türkçe anlam doğrulanmamış).
 - Kısa alan adları dosya boyutunu küçük tutmak için; yeni alan eklerken aynı stili koru ve `prepare_vocab.py` ile `Word` tipini birlikte güncelle.
 - Kaynaklar: Goethe A1/A2/B1 Wortliste, FreeDict deu-tur (GPL), german-nouns ve german-verbs-dict (CC BY-SA), FrequencyWords (CC BY-SA). B2/C1 seviyeleri frekansa göre **tahmin** (Goethe B2/C1 listesi yayınlamıyor).
-- Bilinen eksikler: örnek cümleler `scripts/gen_examples.mjs` ile tamamlanıyor (vocab.json'da değil, examples.json'da); 525 Türkçe anlam doğrulanmamış (`u`); 2.078 fiilde haben/sein kuralla tahmin edildi (`v.g`); FreeDict anlamları bazen hatalı.
+- Bilinen eksikler: örnek cümleler `scripts/gen_examples.mjs` ile tamamlanıyor (vocab.json'da değil, examples.json'da); `vocab.json` içindeki ham FreeDict anlamları bazen hatalı, düzeltmeler `meaning_review.json` ile üstüne yazılır (`scripts/audit_meanings.mjs`); haben/sein tahminleri (`v.g`) Wiktionary ile doğrulandı.
 
 ## Lisans ve gizlilik
 

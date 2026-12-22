@@ -42,7 +42,7 @@ Ortak kural: her oyun 2–5 dakikalık bir tur, seçili seviyelerden kelime çek
 - [x] Kartlarda, testte ve örnek cümlelerde seslendirme; yazma alanlarında ä ö ü ß tuşları
 - [x] Günlük planda Test ve gramer tekrarı adımları
 - [x] 1155 ek kelime (sık geçen ama eksik olanlar) ve eş/zıt anlamlı, kelime ailesi bağları
-- [ ] Türkçe anlam denetimi yarım kaldı: `node scripts/audit_meanings.mjs <klasör>` kaldığı yerden sürer (Windows: `~/almanca-pratik-denetim`)
+- [x] 10.510 kelimenin Türkçe anlamı Claude ile denetlendi, 3445 düzeltme (`scripts/audit_meanings.mjs`)
 - [ ] telc C1 okuma ve dinleme metinleri (kullanıcı erteledi)
 
 ### 2b. Oyunlar (öncelik sırasıyla)
