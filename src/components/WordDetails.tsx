@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { displayLemma, type Word } from "../data/vocab";
+import { setMeaning } from "../lib/meanings";
 import { articlesOf } from "../lib/answer";
 
 /** Tek artikelli isimlere renk verir; "der/das" gibi çiftler renksiz kalır. */
@@ -11,16 +13,44 @@ export function Lemma({ word }: { word: Word }) {
   return <span className={`lemma ${articleClass(word)}`}>{displayLemma(word)}</span>;
 }
 
+/** Türkçe anlam; kullanıcı yanlış bulduğunu düzeltebilir (boş bırakırsa eski anlam döner). */
+function Meaning({ word }: { word: Word }) {
+  const [draft, setDraft] = useState<string | null>(null);
+  if (draft === null) {
+    return (
+      <div className="meaning">
+        {word.tr.join(", ")}
+        {word.u ? <span className="badge">doğrulanmadı</span> : null}
+        <button type="button" className="link small" style={{ marginLeft: 10 }} onClick={() => setDraft(word.tr.join(", "))}>anlamı düzelt</button>
+      </div>
+    );
+  }
+  const commit = () => { setMeaning(word, draft); setDraft(null); };
+  return (
+    <div className="row start">
+      <input
+        autoFocus
+        aria-label="Türkçe anlam (virgülle ayır)"
+        value={draft}
+        onChange={(e) => setDraft(e.target.value)}
+        onKeyDown={(e) => {
+          // Kart kısayolları bu kutudaki tuşları görmesin.
+          e.stopPropagation();
+          if (e.key === "Enter") commit();
+          else if (e.key === "Escape") setDraft(null);
+        }}
+      />
+      <button type="button" onClick={commit}>Kaydet</button>
+      <button type="button" className="link" onClick={() => setDraft(null)}>Vazgeç</button>
+    </div>
+  );
+}
+
 /** `showMeaning` false: anlam zaten soru olarak gösterildiyse tekrar yazılmaz. */
 export function WordDetails({ word, showMeaning = true }: { word: Word; showMeaning?: boolean }) {
   return (
     <div className="details">
-      {showMeaning ? (
-        <div className="meaning">
-          {word.tr.join(", ")}
-          {word.u ? <span className="badge">doğrulanmadı</span> : null}
-        </div>
-      ) : null}
+      {showMeaning ? <Meaning key={word.id} word={word} /> : null}
       {word.pl ? <div className="muted">Çoğul: die {word.pl}</div> : null}
       {word.v ? (
         <div className="verb">

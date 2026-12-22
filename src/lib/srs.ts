@@ -2,8 +2,8 @@ import { createEmptyCard, fsrs, Rating, State, type Card, type Grade } from "ts-
 import { WORDS, type Level, type Word } from "../data/vocab";
 import { load, save, type KV } from "./storage";
 
-/** de-tr / tr-de: kelime kartları; verb-forms: fiilin Präteritum ve Perfekt formları. */
-export type Direction = "de-tr" | "tr-de" | "verb-forms";
+/** de-tr / tr-de: kelime kartları; verb-forms: fiilin Präteritum ve Perfekt formları; grammar: yanlış yapılan gramer sorusu. */
+export type Direction = "de-tr" | "tr-de" | "verb-forms" | "grammar";
 export { Rating };
 
 /** Kaydedilen kart: ts-fsrs Card, tarihler sayı olarak. */

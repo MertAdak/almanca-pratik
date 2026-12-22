@@ -7,16 +7,18 @@ import { SettingsView } from "./components/SettingsView";
 import { Games } from "./games/Games";
 import { Verbs } from "./verbs/Verbs";
 import { Grammar } from "./grammar/Grammar";
+import { Chat } from "./chat/Chat";
 import { Progress } from "./progress/Progress";
 import { resolveTheme } from "./lib/theme";
 import { useAppState } from "./lib/store";
 
-export type Tab = "home" | "review" | "verbs" | "write" | "games" | "grammar" | "progress" | "settings";
+export type Tab = "home" | "review" | "verbs" | "write" | "chat" | "games" | "grammar" | "progress" | "settings";
 const TABS: [Tab, string][] = [
   ["home", "Bugün"],
   ["review", "Kartlar"],
   ["verbs", "Fiiller"],
   ["write", "Cümle yaz"],
+  ["chat", "Konuşma"],
   ["games", "Oyunlar"],
   ["grammar", "Gramer"],
   ["progress", "İlerleme"],
@@ -67,8 +69,9 @@ export default function App() {
         {tab === "verbs" && (
           <Verbs settings={app.settings} srs={app.srs} setSrs={app.setSrs} apiKey={app.apiKey} addSubmission={app.addSubmission} start={verbStart} />
         )}
+        {tab === "chat" && <Chat settings={app.settings} apiKey={app.apiKey} srs={app.srs} addSubmission={app.addSubmission} />}
         {tab === "games" && <Games settings={app.settings} srs={app.srs} setSrs={app.setSrs} />}
-        {tab === "grammar" && <Grammar />}
+        {tab === "grammar" && <Grammar srs={app.srs} setSrs={app.setSrs} subs={app.subs} />}
         {tab === "progress" && <Progress srs={app.srs} subs={app.subs} />}
         {tab === "settings" && (
           <SettingsView settings={app.settings} setSettings={app.setSettings}

@@ -26,7 +26,7 @@ Almanca Pratik: Türkçe konuşan bir öğrencinin (Mert) A1–C1 Almanca kelime
 
 ```
 src/
-  App.tsx, App.css        sekmeler: Bugün, Kartlar, Fiiller, Cümle yaz, Oyunlar, Gramer, İlerleme, Ayarlar
+  App.tsx, App.css        sekmeler: Bugün, Kartlar, Fiiller, Cümle yaz, Konuşma, Oyunlar, Gramer, İlerleme, Ayarlar
   components/             Home, Review (kartlar), Writing (cümle yazma), SettingsView, WordDetails, Pen
   data/vocab.json         10.510 kelime (A1–C1), scripts/prepare_vocab.py ile üretilir
   data/vocab.ts           Word tipi, LEVELS, WORDS, WORDS_BY_ID
@@ -34,6 +34,11 @@ src/
   data/verb_fixes.json    veri setinde eksik fiil formları
   data/grammar.json       gramer konuları ve soruları
   grammar/, progress/     Gramer ve İlerleme sekmeleri
+  chat/                   Konuşma sekmesi (yazılı sohbet)
+  lib/chat.ts             senaryolar, sohbet isteği ve seans özeti
+  lib/sentences.ts        boşluk doldurma ve cümle dizme alıştırması üretimi
+  lib/grammar.ts          yanlış gramer sorularının tekrar kartları (`g:konu:soru|grammar`)
+  lib/meanings.ts         kullanıcının düzelttiği Türkçe anlamlar (`ap.v1.meanings`)
   lib/covers.ts, history.ts, dashboard.ts, shuffle.ts  renk seçenekleri, son düzeltmeler, pano serileri, karıştırma
   lib/xp.ts, voices.ts, diff.ts, check.ts  günlük XP, Almanca ses seçimi, dinle-yaz farkı, cümle kontrol yolu
   lib/srs.ts              kuyruk kurma, puanlama, ilerleme, seri
@@ -44,7 +49,7 @@ src/
   lib/plan.ts             günün planı (ödev adımları)
   lib/pen.ts, answer.ts   kırmızı kalem parçaları, yazılı cevap kontrolü
   lib/claudeCode.ts       Claude Pro yolu: Claude Code (claude -p) ile kontrol
-  games/                  Oyunlar sekmesi: pick.ts (kelime seçimi, skorlar), Match, ArticleRain
+  games/                  Oyunlar sekmesi: pick.ts (kelime seçimi, skorlar), Match, ArticleRain, Dictation, Sentences
   verbs/                  Fiiller sekmesi: Verbs, VerbCards (Präteritum/Perfekt kartları), AuxRound (haben/sein), TableRound (çekim tablosu), Patterns (desen grupları)
   lib/verbs.ts            fiil listesi, düzensiz tespiti, form kontrolü, fiil kart kuyruğu
   lib/platform.ts         Windows/macOS ayrımı (arayüz metinleri, kısayol etiketi)

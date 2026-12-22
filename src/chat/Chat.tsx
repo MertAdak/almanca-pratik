@@ -1,0 +1,125 @@
+// Konuşma sekmesi: senaryo seç, Almanca yazış, her mesaj için düzeltme al.
+import { useEffect, useRef, useState } from "react";
+import { CheckResult } from "../components/CheckResult";
+import { askChat, buildChatMessage, SCENARIOS, summarize, toSentenceCheck, weekScenario, weekWords, type ChatTurn, type Message, type Scenario } from "../lib/chat";
+import { canCheck } from "../lib/check";
+import { ClaudeError } from "../lib/claude";
+import type { Settings } from "../lib/storage";
+import type { Submission } from "../lib/store";
+import type { SrsState } from "../lib/srs";
+import { addXp, XP } from "../lib/xp";
+import { LEVELS } from "../data/vocab";
+
+interface Entry extends Message { turn?: ChatTurn }
+
+interface Props { settings: Settings; apiKey: string; addSubmission: (s: Submission) => void }
+
+function Session({ scenario, onBack, ...props }: Props & { scenario: Scenario; onBack: () => void }) {
+  const live = canCheck(props.settings, props.apiKey);
+  // Seçili seviyelerin en yükseği.
+  const level = [...LEVELS].reverse().find((l) => props.settings.levels.includes(l)) ?? "B1";
+  const [log, setLog] = useState<Entry[]>([{ from: "claude", text: scenario.opening }]);
+  const [text, setText] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [done, setDone] = useState(false);
+  const endRef = useRef<HTMLDivElement>(null);
+  useEffect(() => { if (log.length > 1) endRef.current?.scrollIntoView({ block: "nearest" }); }, [log, busy]);
+
+  const mine = log.filter((m) => m.from === "me").length;
+
+  async function send() {
+    const message = text.trim();
+    if (!message || busy) return;
+    if (!live) {
+      const q = scenario.questions[mine];
+      setLog([...log, { from: "me", text: message }, ...(q ? [{ from: "claude" as const, text: q }] : [])]);
+      props.addSubmission({ at: Date.now(), wordId: "chat", sentence: message });
+      addXp(XP.sentence);
+      setText("");
+      if (!q) setDone(true);
+      return;
+    }
+    setBusy(true);
+    setError(null);
+    try {
+      const turn = await askChat(props.settings, props.apiKey, buildChatMessage(scenario, level, log, message));
+      setLog([...log, { from: "me", text: message, turn }, { from: "claude", text: turn.reply }]);
+      props.addSubmission({ at: Date.now(), wordId: "chat", sentence: message, result: toSentenceCheck(turn) });
+      addXp(turn.check.correct ? XP.sentenceCorrect : XP.sentence);
+      setText("");
+    } catch (e) {
+      setError(e instanceof ClaudeError ? e.message : `Beklenmeyen hata: ${e}`);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  // Claude cevabının Türkçesi: önceki öğrenci mesajının turunda saklı.
+  const translation = (i: number) => (i > 0 ? log[i - 1].turn?.reply_tr : undefined);
+  const turns = log.flatMap((m) => (m.turn ? [m.turn] : []));
+
+  return (
+    <>
+      <div className="topline">
+        <b>{scenario.title}</b><span>{level}</span><span className="spacer" />
+        <button className="link" onClick={done || !mine ? onBack : () => setDone(true)}>{done || !mine ? "Senaryolara dön" : "Sohbeti bitir"}</button>
+      </div>
+      {!live ? <p className="small muted">Claude kapalı: sorular sabit, düzeltme yok. Ayarlardan açabilirsin.</p> : null}
+      <div className="chat">
+        {log.map((m, i) => (
+          <div key={i} className={`bubble ${m.from}`}>
+            <div lang="de">{m.text}</div>
+            {m.from === "claude" && translation(i) ? <details className="small muted"><summary>Türkçesi</summary>{translation(i)}</details> : null}
+            {m.turn ? <CheckResult result={toSentenceCheck(m.turn)} sentence={m.text} /> : null}
+          </div>
+        ))}
+        {busy ? <p className="muted small" role="status">Cevap yazılıyor…</p> : null}
+        <div ref={endRef} />
+      </div>
+      {done ? (
+        <div className="card">
+          <b>Seans özeti</b>
+          <p className="small" style={{ margin: 0 }}>
+            {mine} mesaj yazdın.
+            {live ? (summarize(turns).length
+              ? ` En sık hatalar: ${summarize(turns).slice(0, 3).map(([t, n]) => `${t.replace(/_/g, " ")} (${n})`).join(", ")}.`
+              : " Hata yok.") : ""}
+          </p>
+          <div className="row start"><button className="primary" onClick={onBack}>Yeni sohbet</button></div>
+        </div>
+      ) : (
+        <form onSubmit={(e) => { e.preventDefault(); void send(); }}>
+          {error ? <p className="small" role="alert">{error}</p> : null}
+          <div className="row">
+            <input autoFocus lang="de" aria-label="Mesajın" placeholder="Almanca yaz, Enter" value={text} onChange={(e) => setText(e.target.value)} className="chat-input" />
+            <button className="primary" type="submit" disabled={busy || !text.trim()}>Gönder</button>
+          </div>
+        </form>
+      )}
+    </>
+  );
+}
+
+export function Chat(props: Props & { srs: SrsState }) {
+  const [scenario, setScenario] = useState<Scenario | null>(null);
+  if (scenario) return <Session {...props} scenario={scenario} onBack={() => setScenario(null)} />;
+  const words = weekWords(props.srs);
+  const scenarios = words.length >= 3 ? [weekScenario(words), ...SCENARIOS] : SCENARIOS;
+  return (
+    <>
+      <header className="page-head"><h2>Konuşma</h2></header>
+      <p className="meta">Bir durum seç ve Almanca yazış. Claude açıksa her mesajın düzeltilir.</p>
+      <ol className="plan">
+        {scenarios.map((s, i) => (
+          <li key={s.id} className="step">
+            <span className="n" aria-hidden>{i + 1}</span>
+            <span className="t"><b>{s.title}</b><span lang="de">{s.opening}</span></span>
+            <span className="min" />
+            <button className="go" onClick={() => setScenario(s)}>Başla</button>
+          </li>
+        ))}
+      </ol>
+    </>
+  );
+}

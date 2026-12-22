@@ -4,6 +4,7 @@ import type { Settings } from "../lib/storage";
 import { ArticleRain } from "./ArticleRain";
 import { Match } from "./Match";
 import { Dictation } from "./Dictation";
+import { GapFill, Ordering } from "./Sentences";
 import { loadGameStats, type GameId } from "./pick";
 
 const GAMES: { id: GameId; title: string; detail: string; best: (n: number) => string }[] = [
@@ -20,6 +21,18 @@ const GAMES: { id: GameId; title: string; detail: string; best: (n: number) => s
     best: (n) => `En iyi: ${n} doğru`,
   },
   {
+    id: "gap",
+    title: "Boşluk doldurma",
+    detail: "Örnek cümledeki boşluğa uyan kelimeyi 4 şıktan seç.",
+    best: (n) => `En iyi: ${n}/10`,
+  },
+  {
+    id: "order",
+    title: "Cümle dizme",
+    detail: "Karışık kelimelerden cümleyi kur. Fiilin yeri pratiği.",
+    best: (n) => `En iyi: ${n}/10`,
+  },
+  {
     id: "dictation",
     title: "Dinle-yaz",
     detail: "Bilgisayarın Almanca sesi bir kelime ya da kısa cümle okur, duyduğunu yazarsın. ↑ tekrar dinle, ⇧↑ yavaş.",
@@ -32,6 +45,8 @@ export function Games(props: { settings: Settings; srs: SrsState; setSrs: (s: Sr
   const back = () => setGame(null);
   if (game === "match") return <Match {...props} onBack={back} />;
   if (game === "rain") return <ArticleRain {...props} onBack={back} />;
+  if (game === "gap") return <GapFill {...props} onBack={back} />;
+  if (game === "order") return <Ordering {...props} onBack={back} />;
   if (game === "dictation") return <Dictation {...props} onBack={back} />;
 
   const stats = loadGameStats();

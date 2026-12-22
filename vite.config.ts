@@ -8,6 +8,14 @@ const host = process.env.TAURI_DEV_HOST;
 export default defineConfig(() => ({
   plugins: [react()],
 
+  // Büyük veri dosyaları uygulama kodundan ayrı parçada dursun.
+  build: {
+    rolldownOptions: {
+      output: { codeSplitting: { groups: [{ name: "data", test: /src[\\/]data[\\/].*\.json$/ }] } },
+    },
+    chunkSizeWarningLimit: 12000,
+  },
+
   // Vite options tailored for Tauri development and only applied in `tauri dev` or `tauri build`
   //
   // 1. prevent Vite from obscuring rust errors

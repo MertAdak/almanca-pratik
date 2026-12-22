@@ -1,6 +1,6 @@
 # Yol haritası
 
-Son güncelleme: 2026-12-19. Tasarım dokümanı: https://claude.ai/artifact/LP1LR6v7hidkKuK3rEwK4b
+Son güncelleme: 2026-12-22. Tasarım dokümanı: https://claude.ai/artifact/LP1LR6v7hidkKuK3rEwK4b
 
 Her faz tek başına kullanılabilir bir uygulama bırakır. Bir faz bitince kullanıcı en az birkaç gün kullanıp geri bildirim verir, sonra sonraki faza geçilir.
 
@@ -9,7 +9,7 @@ Her faz tek başına kullanılabilir bir uygulama bırakır. Bir faz bitince kul
 | 0 | Kelime veri seti (A1–C1, Türkçe anlamlı) | Bitti (v0.1, 10.510 kelime) |
 | 1 | MVP: seviye seçimi, kartlar + FSRS, cümle yazma + Claude kontrolü | Bitti |
 | 2 | Oyunlar + Präteritum/Perfekt alıştırmaları | **Sürüyor** |
-| 3 | Konuşma pratiği (önce yazılı, sonra sesli) | Bekliyor |
+| 3 | Konuşma pratiği (önce yazılı, sonra sesli) | **Yazılı hazır**, sesli bekliyor |
 | 4 | Gramer modülü | **Başladı** |
 | 5 | Telefon (Tauri mobil) + cihazlar arası senkron | Bekliyor |
 
@@ -42,8 +42,8 @@ Ortak kural: her oyun 2–5 dakikalık bir tur, seçili seviyelerden kelime çek
 
 - [x] **Eşleştirme:** 6 Almanca + 6 Türkçe kutu, süreye karşı eşleştir. Yanlış eşleşme kısa kırmızı yanıp sönme.
 - [x] **Artikel yağmuru:** İsimler yukarıdan düşer, ←/↓/→ tuşları der/die/das. Hız giderek artar, 3 can. Sadece `a` alanı olan isimler.
-- [ ] **Boşluk doldurma:** Örnek cümlede hedef kelime boş, 4 şıktan seç (çeldiriciler aynı seviye ve aynı türden). Sadece `ex` olan kelimeler (A1–B1).
-- [ ] **Cümle dizme:** Örnek cümlenin kelimeleri karışık, tıklayarak doğru sıraya diz. V2 ve yan cümlede fiil sonda pratiği.
+- [x] **Boşluk doldurma:** Örnek cümlede hedef kelime boş, 4 şıktan seç (çeldiriciler aynı seviye, tür ve artikel).
+- [x] **Cümle dizme:** Örnek cümlenin kelimeleri karışık, tıklayarak doğru sıraya diz. V2 ve yan cümlede fiil sonda pratiği.
 - [x] Dinle-yaz (sistemin Almanca sesi, `speechSynthesis`). Sonra (isteğe bağlı): harf karıştırma, (Web Speech API `speechSynthesis` ile `de-DE` sesi), hayatta kalma modu.
 
 ### 2c. Präteritum ve Perfekt
@@ -63,18 +63,22 @@ Veri: `Word.v` içinde `pt` (Präteritum 3sg), `p2` (Partizip II), `pf` (Perfekt
 
 ## Faz 3: Konuşma pratiği
 
-- [ ] Sohbet ekranı: solda Almanca sohbet, sağda her mesaj için düzeltme paneli (düzeltilmiş hali, hata türü, Türkçe açıklama, "kart olarak kaydet")
-- [ ] Senaryolar: serbest sohbet, rol yapma (doktor, Bürgeramt, kafe, ev sahibi), iş Almancası (data engineer olarak proje anlatma), Goethe B1/B2 Sprechen provası, haftanın kelimelerini kullandıran mod
-- [ ] Seans sonu özeti: en sık 3 hata, kullanılan yeni kelimeler, öneri
+- [x] Sohbet ekranı ("Konuşma" sekmesi): her mesajın altında düzeltme (`src/chat/`, `src/lib/chat.ts`); Claude kapalıyken sabit sorular. Claude ile masaüstünde elle denenecek
+- [ ] Sohbetten "kart olarak kaydet"
+- [x] Senaryolar: serbest sohbet, doktor, Bürgeramt, kafe, ev sahibi, iş Almancası, Sprechen provası
+- [x] Haftanın kelimelerini kullandıran mod (son 7 günde çalışılan en az 3 kelime varsa listede çıkar)
+- [x] Seans sonu özeti: en sık 3 hata
+- [ ] Özette kullanılan yeni kelimeler ve öneri
 - [ ] Maliyet: sabit sistem prompt'u önbellekte, uzun sohbetlerde eski mesajları özetle; ayarlarda tahmini maliyet göstergesi
 - [ ] Sesli mod: bas-konuş → konuşma tanıma (önce macOS/Web Speech API, gerekirse yerel faster-whisper sidecar) → Claude → `speechSynthesis` ile sesli cevap. Telaffuz puanlaması kapsam dışı.
 
 ## Faz 4: Gramer
 
 - [ ] CEFR'e göre konu ağacı (A1: artikel, Akkusativ, modal fiiller, V2… C1: Konjunktiv I, Nominalisierung, Funktionsverbgefüge)
+- [x] 13 konu (A1–C1): anlatım + 10 kontrollü soru; yanlış sorular FSRS ile tekrar (`src/lib/grammar.ts`)
 - [ ] Her konu: tek ekranlık anlatım (Türkçe, tablo + 3 örnek) → 10 kontrollü soru (API'siz) → 2–3 serbest cümle (API'li, isteğe bağlı) → yanlışlar SRS'e
 - [ ] Sorular bir kez Claude Batch API ile üretilip `src/data/grammar.json` olarak repoya eklenir (çalışma anında üretim yok)
-- [ ] Cümle yazma hatalarının istatistiğinden "önerilen konu" (ör. son 30 cümlede 7 Dativ hatası)
+- [x] Cümle yazma hatalarının istatistiğinden "önerilen konu" (ör. son 30 cümlede 7 Dativ hatası)
 
 ## Faz 5: Telefon
 
@@ -89,7 +93,7 @@ Veri: `Word.v` içinde `pt` (Präteritum 3sg), `p2` (Partizip II), `pf` (Perfekt
 - [x] Dinle-yaz: Petra (Premium) varsa o seçilir; "Yavaş" kelime kelime okur (Mac'te denenecek)
 - [x] Eksik Präteritum/Perfekt formları (29 fiil, `src/data/verb_fixes.json`)
 - [x] İlerleme panosu (`src/progress/`)
-- [ ] Gramer modülü: ilk 4 konu hazır (`src/data/grammar.json`, `src/grammar/`); kalan konular ve yanlışların SRS'e eklenmesi sırada
+- [x] Gramer modülü: 13 konu (`src/data/grammar.json`, `src/grammar/`), yanlışlar tekrar listesine girer
 - [x] Örneği olmayan kelimelere örnek cümle üretimi (`node scripts/gen_examples.mjs`, 7504 kelime; yeni kelime eklenirse tekrar çalıştırılır)
 
 ## Windows desteği
@@ -98,15 +102,16 @@ Veri: `Word.v` içinde `pt` (Präteritum 3sg), `p2` (Partizip II), `pf` (Perfekt
 - [x] Arayüzde işletim sistemine göre metin ve kısayol (`src/lib/platform.ts`)
 - [x] Windows kurulum adımları (README, CLAUDE.md)
 - [ ] Windows'ta ilk `npm run tauri dev`: Rust kodu derleniyor (`cargo build` geçti); anahtar kaydetme ve Claude Pro kontrolü elle denenecek
-- [ ] `npm run tauri build` ile `.msi`/`.exe` paketi
+- [x] `npm run tauri build -- --no-bundle` ile `.exe` derleniyor
+- [ ] `.msi`/NSIS kurulum paketi (WiX ve NSIS araçları indirilecek)
 
 ## Teknik borç ve iyileştirmeler
 
 - [ ] İlerlemeyi `localStorage`'dan SQLite'a taşı (`tauri-plugin-sql`), `KV` arayüzünü koruyarak; tek seferlik geçiş
 - [x] API anahtarını işletim sisteminin anahtar deposunda (Keychain / Windows Credential Manager) sakla (Rust tarafında küçük bir komut)
 - [x] Production CSP; günlük açılan TR→DE kartı sayısı `newPerDay` ile sınırlı
-- [ ] `vocab.json`'u ayrı chunk olarak yükle (şu an ana bundle ~2,5 MB)
-- [ ] Kart arkasında "anlamı düzelt" butonu: kullanıcı düzeltmeleri ayrı bir override tablosunda tutulur
+- [x] Veri dosyaları ayrı chunk (`vite.config.ts`)
+- [x] Kart arkasında "anlamı düzelt" butonu: kullanıcı düzeltmeleri ayrı bir override tablosunda tutulur
 - [ ] Veri kalitesi: Wiktionary (kaikki.org) ile Türkçe anlam ve haben/sein doğrulaması
 - [x] Varsayılan Tauri `greet` komutu silindi
-- [ ] `tauri-plugin-opener` kullanılmıyor; temizlenebilir
+- [x] Kullanılmayan `tauri-plugin-opener` silindi

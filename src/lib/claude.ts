@@ -60,32 +60,30 @@ export function buildUserMessage(word: Word, sentence: string, level: string, co
 
 export class ClaudeError extends Error {}
 
-export async function checkSentence(opts: {
+/** API'den şemaya uyan cevap ister; hataları Türkçe ClaudeError'a çevirir. */
+export async function askClaude<T extends z.ZodType>(opts: {
   apiKey: string;
   model: ClaudeModel;
-  word: Word;
-  sentence: string;
-  level: string;
-  context?: string;
-}): Promise<SentenceCheck> {
+  system: string;
+  user: string;
+  schema: T;
+}): Promise<z.infer<T>> {
   const client = new Anthropic({ apiKey: opts.apiKey, dangerouslyAllowBrowser: true });
   try {
     const response = await client.messages.parse({
       model: opts.model,
       max_tokens: 8000,
-      output_config: { effort: "low", format: zodOutputFormat(SentenceCheck) },
-      system: [{ type: "text", text: SYSTEM_PROMPT, cache_control: { type: "ephemeral" } }],
-      messages: [
-        { role: "user", content: buildUserMessage(opts.word, opts.sentence, opts.level, opts.context) },
-      ],
+      output_config: { effort: "low", format: zodOutputFormat(opts.schema) },
+      system: [{ type: "text", text: opts.system, cache_control: { type: "ephemeral" } }],
+      messages: [{ role: "user", content: opts.user }],
     });
     if (response.stop_reason === "refusal") {
-      throw new ClaudeError("Claude bu cümleyi değerlendirmedi. Cümleyi değiştirip tekrar dene.");
+      throw new ClaudeError("Claude bu metni değerlendirmedi. Değiştirip tekrar dene.");
     }
     if (!response.parsed_output) {
       throw new ClaudeError("Cevap okunamadı, tekrar dene.");
     }
-    return response.parsed_output;
+    return response.parsed_output as z.infer<T>;
   } catch (e) {
     if (e instanceof ClaudeError) throw e;
     if (e instanceof Anthropic.AuthenticationError) throw new ClaudeError("API anahtarı geçersiz. Ayarlardan kontrol et.");
@@ -96,6 +94,23 @@ export async function checkSentence(opts: {
     if (e instanceof Anthropic.APIError) throw new ClaudeError(`API hatası (${e.status}): ${e.message}`);
     throw e;
   }
+}
+
+export function checkSentence(opts: {
+  apiKey: string;
+  model: ClaudeModel;
+  word: Word;
+  sentence: string;
+  level: string;
+  context?: string;
+}): Promise<SentenceCheck> {
+  return askClaude({
+    apiKey: opts.apiKey,
+    model: opts.model,
+    system: SYSTEM_PROMPT,
+    user: buildUserMessage(opts.word, opts.sentence, opts.level, opts.context),
+    schema: SentenceCheck,
+  });
 }
 
 /** Claude Pro (Claude Code) yolunda ücret yok; modeller Pro kullanım sınırından farklı hızda yer. */

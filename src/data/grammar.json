@@ -137,6 +137,289 @@
    ]
   },
   {
+   "id": "modal",
+   "level": "A1",
+   "title": "Modal fiiller",
+   "intro": "können, müssen, dürfen, sollen, wollen, mögen ikinci sırada çekilir; asıl fiil mastar olarak cümlenin sonuna gider.",
+   "table": [
+    [
+     "",
+     "können",
+     "müssen",
+     "dürfen",
+     "wollen"
+    ],
+    [
+     "ich / er",
+     "kann",
+     "muss",
+     "darf",
+     "will"
+    ],
+    [
+     "du",
+     "kannst",
+     "musst",
+     "darfst",
+     "willst"
+    ],
+    [
+     "wir / sie",
+     "können",
+     "müssen",
+     "dürfen",
+     "wollen"
+    ]
+   ],
+   "examples": [
+    "Ich kann gut schwimmen.",
+    "Du musst heute arbeiten.",
+    "Hier darf man nicht rauchen."
+   ],
+   "questions": [
+    {
+     "text": "Ich ___ sehr gut schwimmen.",
+     "options": [
+      "kann",
+      "kannst",
+      "können",
+      "könnt"
+     ],
+     "why": "ich + können: kann."
+    },
+    {
+     "text": "Du ___ jetzt gehen, der Bus kommt.",
+     "options": [
+      "musst",
+      "muss",
+      "müssen",
+      "müsst"
+     ],
+     "why": "du + müssen: musst."
+    },
+    {
+     "text": "Hier ___ man nicht rauchen.",
+     "options": [
+      "darf",
+      "darfst",
+      "dürfen",
+      "dürft"
+     ],
+     "why": "man üçüncü tekil: darf. İzin yok."
+    },
+    {
+     "text": "Er ___ Arzt werden. Das ist sein Traum.",
+     "options": [
+      "will",
+      "willst",
+      "wollen",
+      "wollt"
+     ],
+     "why": "er + wollen: will (istemek)."
+    },
+    {
+     "text": "Wir ___ heute nicht kommen, wir sind krank.",
+     "options": [
+      "können",
+      "kann",
+      "könnt",
+      "kannst"
+     ],
+     "why": "wir + können: können."
+    },
+    {
+     "text": "___ ihr mir bitte helfen?",
+     "options": [
+      "Könnt",
+      "Kann",
+      "Können",
+      "Kannst"
+     ],
+     "why": "ihr + können: könnt."
+    },
+    {
+     "text": "Der Arzt sagt, ich ___ mehr Wasser trinken.",
+     "options": [
+      "soll",
+      "sollst",
+      "sollen",
+      "sollt"
+     ],
+     "why": "Başkasının tavsiyesi: sollen."
+    },
+    {
+     "text": "Ich kann gut ___.",
+     "options": [
+      "kochen",
+      "koche",
+      "kocht",
+      "gekocht"
+     ],
+     "why": "Modal fiilden sonra mastar sona gider."
+    },
+    {
+     "text": "Du ___ nicht kommen, wenn du keine Zeit hast. (zorunda değilsin)",
+     "options": [
+      "musst",
+      "darfst",
+      "sollst",
+      "willst"
+     ],
+     "why": "nicht müssen: zorunda olmamak. nicht dürfen: yasak."
+    },
+    {
+     "text": "Kinder ___ diesen Film nicht sehen. Er ist verboten.",
+     "options": [
+      "dürfen",
+      "müssen",
+      "wollen",
+      "darf"
+     ],
+     "why": "Yasak: nicht dürfen."
+    }
+   ]
+  },
+  {
+   "id": "v2",
+   "level": "A1",
+   "title": "V2: fiilin yeri",
+   "intro": "Düz cümlede çekimli fiil her zaman ikinci öğedir. Cümle zaman ya da yer ile başlarsa özne fiilden sonra gelir.",
+   "table": [
+    [
+     "1. öğe",
+     "fiil",
+     "devamı"
+    ],
+    [
+     "Ich",
+     "gehe",
+     "heute ins Kino."
+    ],
+    [
+     "Heute",
+     "gehe",
+     "ich ins Kino."
+    ],
+    [
+     "Wann",
+     "gehst",
+     "du ins Kino?"
+    ],
+    [
+     "—",
+     "Gehst",
+     "du heute ins Kino?"
+    ]
+   ],
+   "examples": [
+    "Morgen fahre ich nach Berlin.",
+    "Am Abend liest er ein Buch.",
+    "Wo wohnst du?"
+   ],
+   "questions": [
+    {
+     "text": "Heute ___ ins Kino.",
+     "options": [
+      "gehe ich",
+      "ich gehe",
+      "ich gehen",
+      "gehen ich"
+     ],
+     "why": "Fiil ikinci sırada, özne arkasından."
+    },
+    {
+     "text": "Ich ___ Deutsch.",
+     "options": [
+      "lerne jeden Tag",
+      "jeden Tag lerne",
+      "jeden Tag lernen",
+      "lernen jeden Tag"
+     ],
+     "why": "Özne birinci, fiil ikinci."
+    },
+    {
+     "text": "Am Montag ___ frei.",
+     "options": [
+      "hat er",
+      "er hat",
+      "er haben",
+      "haben er"
+     ],
+     "why": "Am Montag birinci öğe; fiil, sonra özne."
+    },
+    {
+     "text": "Wo ___ ?",
+     "options": [
+      "wohnst du",
+      "du wohnst",
+      "du wohnen",
+      "wohnen du"
+     ],
+     "why": "Soru kelimesi + fiil + özne."
+    },
+    {
+     "text": "___ du Kaffee?",
+     "options": [
+      "Trinkst",
+      "Du trinkst",
+      "Trinken",
+      "Trinkt"
+     ],
+     "why": "Evet/hayır sorusunda fiil başta."
+    },
+    {
+     "text": "Um acht Uhr ___ die Schule.",
+     "options": [
+      "beginnt",
+      "beginnen",
+      "du beginnst",
+      "es beginnt"
+     ],
+     "why": "Saat birinci öğe, fiil ikinci; özne die Schule."
+    },
+    {
+     "text": "Ich komme nicht, denn ___ müde.",
+     "options": [
+      "ich bin",
+      "bin ich",
+      "ich sein",
+      "bin"
+     ],
+     "why": "denn sıralamayı değiştirmez: özne + fiil."
+    },
+    {
+     "text": "Ich bin müde, deshalb ___ nach Hause.",
+     "options": [
+      "gehe ich",
+      "ich gehe",
+      "ich gehen",
+      "gehen ich"
+     ],
+     "why": "deshalb birinci öğe sayılır, fiil hemen arkasında."
+    },
+    {
+     "text": "Er ist arm, aber ___ glücklich.",
+     "options": [
+      "er ist",
+      "ist er",
+      "er sein",
+      "ist"
+     ],
+     "why": "aber sıralamayı değiştirmez."
+    },
+    {
+     "text": "Nach dem Essen ___ spazieren.",
+     "options": [
+      "gehen wir",
+      "wir gehen",
+      "wir geht",
+      "geht wir"
+     ],
+     "why": "Nach dem Essen tek öğedir; fiil ikinci."
+    }
+   ]
+  },
+  {
    "id": "dativ",
    "level": "A2",
    "title": "Dativ",
@@ -266,6 +549,142 @@
    ]
   },
   {
+   "id": "wechsel",
+   "level": "A2",
+   "title": "Wechselpräpositionen",
+   "intro": "in, an, auf, über, unter, vor, hinter, neben, zwischen: yön (wohin?) Akkusativ, konum (wo?) Dativ ister.",
+   "table": [
+    [
+     "soru",
+     "hâl",
+     "der",
+     "die",
+     "das"
+    ],
+    [
+     "Wohin?",
+     "Akkusativ",
+     "in den",
+     "in die",
+     "ins"
+    ],
+    [
+     "Wo?",
+     "Dativ",
+     "im",
+     "in der",
+     "im"
+    ]
+   ],
+   "examples": [
+    "Ich gehe in die Küche.",
+    "Ich bin in der Küche.",
+    "Das Bild hängt an der Wand."
+   ],
+   "questions": [
+    {
+     "text": "Ich gehe in ___ Küche.",
+     "options": [
+      "die",
+      "der",
+      "den",
+      "dem"
+     ],
+     "why": "Wohin? Akkusativ: in die Küche."
+    },
+    {
+     "text": "Die Mutter ist in ___ Küche.",
+     "options": [
+      "der",
+      "die",
+      "den",
+      "das"
+     ],
+     "why": "Wo? Dativ: in der Küche."
+    },
+    {
+     "text": "Er legt das Buch auf ___ Tisch.",
+     "options": [
+      "den",
+      "dem",
+      "der",
+      "das"
+     ],
+     "why": "legen: yön, Akkusativ."
+    },
+    {
+     "text": "Das Buch liegt auf ___ Tisch.",
+     "options": [
+      "dem",
+      "den",
+      "der",
+      "das"
+     ],
+     "why": "liegen: konum, Dativ."
+    },
+    {
+     "text": "Ich hänge das Bild an ___ Wand.",
+     "options": [
+      "die",
+      "der",
+      "den",
+      "dem"
+     ],
+     "why": "hängen (bir yere asmak): Akkusativ."
+    },
+    {
+     "text": "Das Bild hängt an ___ Wand.",
+     "options": [
+      "der",
+      "die",
+      "den",
+      "das"
+     ],
+     "why": "Asılı durmak: Dativ."
+    },
+    {
+     "text": "Die Katze sitzt unter ___ Bett.",
+     "options": [
+      "dem",
+      "das",
+      "den",
+      "der"
+     ],
+     "why": "sitzen: konum, Dativ."
+    },
+    {
+     "text": "Er stellt den Stuhl neben ___ Sofa.",
+     "options": [
+      "das",
+      "dem",
+      "den",
+      "der"
+     ],
+     "why": "stellen: yön, Akkusativ; das Sofa."
+    },
+    {
+     "text": "Wir treffen uns vor ___ Kino.",
+     "options": [
+      "dem",
+      "das",
+      "den",
+      "der"
+     ],
+     "why": "Buluşma yeri: wo? Dativ."
+    },
+    {
+     "text": "Sie fährt das Auto in ___ Garage.",
+     "options": [
+      "die",
+      "der",
+      "den",
+      "dem"
+     ],
+     "why": "Garajın içine: Akkusativ."
+    }
+   ]
+  },
+  {
    "id": "nebensatz",
    "level": "B1",
    "title": "Yan cümle: fiil sonda",
@@ -389,6 +808,291 @@
       "aber"
      ],
      "why": "Fiil sonda olduğu için weil."
+    }
+   ]
+  },
+  {
+   "id": "relativ",
+   "level": "B1",
+   "title": "Relativpronomen",
+   "intro": "İlgi zamirinin cinsiyeti ve sayısı isimden, hâli yan cümledeki görevinden gelir. Fiil sona gider.",
+   "table": [
+    [
+     "",
+     "der",
+     "die",
+     "das",
+     "çoğul"
+    ],
+    [
+     "Nom.",
+     "der",
+     "die",
+     "das",
+     "die"
+    ],
+    [
+     "Akk.",
+     "den",
+     "die",
+     "das",
+     "die"
+    ],
+    [
+     "Dat.",
+     "dem",
+     "der",
+     "dem",
+     "denen"
+    ],
+    [
+     "Gen.",
+     "dessen",
+     "deren",
+     "dessen",
+     "deren"
+    ]
+   ],
+   "examples": [
+    "Der Mann, der dort steht, ist mein Chef.",
+    "Die Frau, der ich helfe, ist alt.",
+    "Das Kind, dessen Ball weg ist, weint."
+   ],
+   "questions": [
+    {
+     "text": "Der Mann, ___ dort steht, ist mein Onkel.",
+     "options": [
+      "der",
+      "den",
+      "dem",
+      "dessen"
+     ],
+     "why": "Yan cümlede özne: der."
+    },
+    {
+     "text": "Der Film, ___ ich gestern gesehen habe, war gut.",
+     "options": [
+      "den",
+      "der",
+      "dem",
+      "das"
+     ],
+     "why": "sehen nesnesi: den."
+    },
+    {
+     "text": "Die Frau, ___ ich geholfen habe, ist nett.",
+     "options": [
+      "der",
+      "die",
+      "den",
+      "deren"
+     ],
+     "why": "helfen + Dativ, die: der."
+    },
+    {
+     "text": "Das Kind, ___ dort spielt, ist mein Sohn.",
+     "options": [
+      "das",
+      "der",
+      "dem",
+      "den"
+     ],
+     "why": "das Kind, özne: das."
+    },
+    {
+     "text": "Die Leute, mit ___ ich arbeite, sind freundlich.",
+     "options": [
+      "denen",
+      "die",
+      "den",
+      "der"
+     ],
+     "why": "mit + Dativ çoğul: denen."
+    },
+    {
+     "text": "Der Autor, ___ Buch ich lese, lebt in Wien.",
+     "options": [
+      "dessen",
+      "deren",
+      "dem",
+      "der"
+     ],
+     "why": "Aitlik, der: dessen."
+    },
+    {
+     "text": "Die Stadt, in ___ ich wohne, ist klein.",
+     "options": [
+      "der",
+      "die",
+      "dem",
+      "den"
+     ],
+     "why": "Wo? Dativ, die Stadt: der."
+    },
+    {
+     "text": "Das ist der Kollege, für ___ ich das mache.",
+     "options": [
+      "den",
+      "dem",
+      "der",
+      "dessen"
+     ],
+     "why": "für + Akkusativ: den."
+    },
+    {
+     "text": "Die Studentin, ___ Eltern in Ankara leben, studiert hier.",
+     "options": [
+      "deren",
+      "dessen",
+      "denen",
+      "der"
+     ],
+     "why": "Aitlik, die: deren."
+    },
+    {
+     "text": "Alles, ___ er sagt, ist wahr.",
+     "options": [
+      "was",
+      "das",
+      "den",
+      "wer"
+     ],
+     "why": "alles, nichts, etwas sonrasında was."
+    }
+   ]
+  },
+  {
+   "id": "passiv",
+   "level": "B1",
+   "title": "Passiv",
+   "intro": "Vorgangspassiv: werden + Partizip II. Yapan von + Dativ ile verilir. Zustandspassiv (sein + Partizip II) sonucu anlatır.",
+   "table": [
+    [
+     "zaman",
+     "Passiv"
+    ],
+    [
+     "Präsens",
+     "Das Haus wird gebaut."
+    ],
+    [
+     "Präteritum",
+     "Das Haus wurde gebaut."
+    ],
+    [
+     "Perfekt",
+     "Das Haus ist gebaut worden."
+    ],
+    [
+     "Modal",
+     "Das Haus muss gebaut werden."
+    ]
+   ],
+   "examples": [
+    "Hier wird Deutsch gesprochen.",
+    "Der Brief wurde gestern geschickt.",
+    "Die Tür ist geschlossen."
+   ],
+   "questions": [
+    {
+     "text": "Das Haus ___ gerade gebaut.",
+     "options": [
+      "wird",
+      "ist",
+      "hat",
+      "werden"
+     ],
+     "why": "Süren eylem: werden."
+    },
+    {
+     "text": "Die Briefe ___ gestern verschickt.",
+     "options": [
+      "wurden",
+      "wurde",
+      "haben",
+      "werden"
+     ],
+     "why": "Geçmiş, çoğul: wurden."
+    },
+    {
+     "text": "Der Patient ___ vom Arzt untersucht.",
+     "options": [
+      "wird",
+      "ist sein",
+      "hat",
+      "werde"
+     ],
+     "why": "er + werden: wird."
+    },
+    {
+     "text": "Das Auto ist repariert ___.",
+     "options": [
+      "worden",
+      "geworden",
+      "werden",
+      "wurde"
+     ],
+     "why": "Passiv Perfekt: ist ... worden."
+    },
+    {
+     "text": "Die Rechnung muss heute bezahlt ___.",
+     "options": [
+      "werden",
+      "worden",
+      "wird",
+      "geworden"
+     ],
+     "why": "Modal + Partizip II + werden."
+    },
+    {
+     "text": "Er wurde ___ seinem Chef gelobt.",
+     "options": [
+      "von",
+      "bei",
+      "mit",
+      "für"
+     ],
+     "why": "Yapan kişi: von + Dativ."
+    },
+    {
+     "text": "Der Laden ist am Sonntag ___.",
+     "options": [
+      "geschlossen",
+      "schließen",
+      "schließt",
+      "geschlossen worden werden"
+     ],
+     "why": "Durum: sein + Partizip II."
+    },
+    {
+     "text": "In der Schweiz ___ vier Sprachen gesprochen.",
+     "options": [
+      "werden",
+      "wird",
+      "sind geworden",
+      "hat"
+     ],
+     "why": "Özne çoğul: werden."
+    },
+    {
+     "text": "Mir ___ nicht geholfen.",
+     "options": [
+      "wurde",
+      "wurden",
+      "bin",
+      "habe"
+     ],
+     "why": "Dativ nesne özne olmaz; fiil tekil: wurde."
+    },
+    {
+     "text": "Aktif: Man öffnet die Tür. → Passiv: Die Tür ___ geöffnet.",
+     "options": [
+      "wird",
+      "ist man",
+      "hat",
+      "werden"
+     ],
+     "why": "Präsens passiv: wird."
     }
    ]
   },
@@ -534,44 +1238,557 @@
      "why": "Es wäre schön."
     }
    ]
+  },
+  {
+   "id": "genitiv",
+   "level": "B2",
+   "title": "Genitiv ve -präpositionen",
+   "intro": "Aitlik bildirir. Eril ve nötr isimler -(e)s alır. trotz, während, wegen, statt, aufgrund, innerhalb Genitiv ister.",
+   "table": [
+    [
+     "",
+     "der",
+     "die",
+     "das",
+     "çoğul"
+    ],
+    [
+     "belirli",
+     "des ...s",
+     "der",
+     "des ...s",
+     "der"
+    ],
+    [
+     "belirsiz",
+     "eines ...s",
+     "einer",
+     "eines ...s",
+     "—"
+    ]
+   ],
+   "examples": [
+    "das Auto meines Vaters",
+    "trotz des Regens",
+    "während der Arbeit"
+   ],
+   "questions": [
+    {
+     "text": "Das ist das Büro ___ Chefs.",
+     "options": [
+      "des",
+      "der",
+      "dem",
+      "den"
+     ],
+     "why": "der Chef: des Chefs."
+    },
+    {
+     "text": "Die Farbe ___ Blume ist schön.",
+     "options": [
+      "der",
+      "des",
+      "die",
+      "den"
+     ],
+     "why": "die Blume: der."
+    },
+    {
+     "text": "Trotz ___ Regens gehen wir spazieren.",
+     "options": [
+      "des",
+      "der",
+      "dem",
+      "das"
+     ],
+     "why": "trotz + Genitiv: des Regens."
+    },
+    {
+     "text": "Während ___ Pause trinke ich Tee.",
+     "options": [
+      "der",
+      "die",
+      "des",
+      "den"
+     ],
+     "why": "die Pause: der."
+    },
+    {
+     "text": "Wegen ___ Unfalls gibt es Stau.",
+     "options": [
+      "eines",
+      "einer",
+      "einem",
+      "ein"
+     ],
+     "why": "der Unfall: eines Unfalls."
+    },
+    {
+     "text": "Statt ___ Autos nimmt er das Rad.",
+     "options": [
+      "des",
+      "der",
+      "dem",
+      "den"
+     ],
+     "why": "das Auto: des Autos."
+    },
+    {
+     "text": "Innerhalb ___ Woche bekommen Sie Antwort.",
+     "options": [
+      "einer",
+      "eines",
+      "eine",
+      "einem"
+     ],
+     "why": "die Woche: einer."
+    },
+    {
+     "text": "Das Haus meines ___ ist alt.",
+     "options": [
+      "Onkels",
+      "Onkel",
+      "Onkeln",
+      "Onkelen"
+     ],
+     "why": "Eril Genitiv: -s."
+    },
+    {
+     "text": "Aufgrund ___ hohen Preise kaufen viele weniger.",
+     "options": [
+      "der",
+      "die",
+      "den",
+      "des"
+     ],
+     "why": "Çoğul Genitiv: der."
+    },
+    {
+     "text": "Der Name ___ Kindes ist Ali.",
+     "options": [
+      "des",
+      "der",
+      "dem",
+      "das"
+     ],
+     "why": "das Kind: des Kindes."
+    }
+   ]
+  },
+  {
+   "id": "konjunktiv1",
+   "level": "C1",
+   "title": "Konjunktiv I",
+   "intro": "Dolaylı anlatımda (haber dili) kullanılır: mastar kökü + -e. Biçim Indikativ ile aynıysa Konjunktiv II kullanılır.",
+   "table": [
+    [
+     "",
+     "sein",
+     "haben",
+     "werden",
+     "kommen"
+    ],
+    [
+     "er / sie",
+     "sei",
+     "habe",
+     "werde",
+     "komme"
+    ],
+    [
+     "sie (çoğul)",
+     "seien",
+     "hätten",
+     "würden",
+     "kämen"
+    ]
+   ],
+   "examples": [
+    "Er sagt, er sei krank.",
+    "Die Ministerin erklärte, sie habe nichts gewusst.",
+    "Man sagt, die Preise würden steigen."
+   ],
+   "questions": [
+    {
+     "text": "Er sagt, er ___ krank.",
+     "options": [
+      "sei",
+      "seie",
+      "seien",
+      "bist"
+     ],
+     "why": "sein, 3. tekil: sei."
+    },
+    {
+     "text": "Sie behauptet, sie ___ keine Zeit.",
+     "options": [
+      "habe",
+      "habest",
+      "haben",
+      "hast"
+     ],
+     "why": "haben, 3. tekil: habe."
+    },
+    {
+     "text": "Der Sprecher sagte, die Firma ___ wachsen.",
+     "options": [
+      "werde",
+      "werdet",
+      "wirst",
+      "würden"
+     ],
+     "why": "werden, 3. tekil: werde."
+    },
+    {
+     "text": "Er meint, das ___ nicht möglich.",
+     "options": [
+      "sei",
+      "seien",
+      "seist",
+      "seiet"
+     ],
+     "why": "Tekil özne: sei."
+    },
+    {
+     "text": "Die Zeugen sagen, sie ___ nichts gesehen.",
+     "options": [
+      "hätten",
+      "habe",
+      "hat",
+      "hättet"
+     ],
+     "why": "Çoğulda haben Indikativ ile aynı; hätten kullanılır."
+    },
+    {
+     "text": "Sie sagt, ihr Bruder ___ morgen.",
+     "options": [
+      "komme",
+      "kommest",
+      "kommen",
+      "kommst"
+     ],
+     "why": "3. tekil: komme."
+    },
+    {
+     "text": "Der Arzt erklärt, man ___ mehr schlafen.",
+     "options": [
+      "müsse",
+      "müsst",
+      "musst",
+      "müssten"
+     ],
+     "why": "müssen, 3. tekil: müsse."
+    },
+    {
+     "text": "Er fragte, ob sie schon fertig ___. (tekil, kadın)",
+     "options": [
+      "sei",
+      "seien",
+      "seist",
+      "bist"
+     ],
+     "why": "Dolaylı soru: sei."
+    },
+    {
+     "text": "Laut Bericht ___ die Täter geflohen.",
+     "options": [
+      "seien",
+      "sei",
+      "seist",
+      "bist"
+     ],
+     "why": "Çoğul: seien."
+    },
+    {
+     "text": "Er sagte, er ___ gestern dort gewesen.",
+     "options": [
+      "sei",
+      "habe",
+      "hätte",
+      "werde"
+     ],
+     "why": "sein ile Perfekt: sei ... gewesen."
+    }
+   ]
+  },
+  {
+   "id": "nominalisierung",
+   "level": "C1",
+   "title": "Nominalisierung",
+   "intro": "Yazı dilinde yan cümle yerine edat + isim kullanılır. Mastardan isim das olur; -ung ile bitenler die.",
+   "table": [
+    [
+     "yan cümle",
+     "isim yapısı"
+    ],
+    [
+     "weil es regnet",
+     "wegen des Regens"
+    ],
+    [
+     "obwohl er krank ist",
+     "trotz seiner Krankheit"
+    ],
+    [
+     "bevor er abreist",
+     "vor seiner Abreise"
+    ],
+    [
+     "nachdem er angekommen ist",
+     "nach seiner Ankunft"
+    ],
+    [
+     "wenn man baut",
+     "beim Bauen"
+    ]
+   ],
+   "examples": [
+    "Nach der Prüfung feiern wir.",
+    "Beim Lesen höre ich Musik.",
+    "Zur Verbesserung der Lage ist viel zu tun."
+   ],
+   "questions": [
+    {
+     "text": "Weil es stark regnet → ___ des starken Regens",
+     "options": [
+      "wegen",
+      "trotz",
+      "während",
+      "statt"
+     ],
+     "why": "Sebep: wegen."
+    },
+    {
+     "text": "Obwohl er krank ist → ___ seiner Krankheit",
+     "options": [
+      "trotz",
+      "wegen",
+      "aufgrund",
+      "durch"
+     ],
+     "why": "Karşıtlık: trotz."
+    },
+    {
+     "text": "Bevor er abreist → ___ seiner Abreise",
+     "options": [
+      "vor",
+      "nach",
+      "bei",
+      "seit"
+     ],
+     "why": "Önce: vor + Dativ."
+    },
+    {
+     "text": "Nachdem sie angekommen ist → nach ___ Ankunft",
+     "options": [
+      "ihrer",
+      "ihre",
+      "ihrem",
+      "ihres"
+     ],
+     "why": "die Ankunft, Dativ: ihrer."
+    },
+    {
+     "text": "Während wir essen → während ___",
+     "options": [
+      "des Essens",
+      "das Essen",
+      "dem Essen",
+      "der Essen"
+     ],
+     "why": "das Essen, Genitiv: des Essens."
+    },
+    {
+     "text": "lösen → die ___ des Problems",
+     "options": [
+      "Lösung",
+      "Losigkeit",
+      "Löser",
+      "Lösen"
+     ],
+     "why": "Eylem ismi: die Lösung."
+    },
+    {
+     "text": "entscheiden → die ___",
+     "options": [
+      "Entscheidung",
+      "Entscheidheit",
+      "Entschied",
+      "Entscheidkeit"
+     ],
+     "why": "die Entscheidung."
+    },
+    {
+     "text": "Wenn man liest → ___ Lesen",
+     "options": [
+      "beim",
+      "zum",
+      "vom",
+      "im"
+     ],
+     "why": "Eşzamanlılık: beim + mastar."
+    },
+    {
+     "text": "Um die Umwelt zu schützen → ___ Schutz der Umwelt",
+     "options": [
+      "zum",
+      "beim",
+      "vom",
+      "im"
+     ],
+     "why": "Amaç: zu + isim."
+    },
+    {
+     "text": "Seit er umgezogen ist → seit seinem ___",
+     "options": [
+      "Umzug",
+      "Umziehung",
+      "Umgezogen",
+      "Umzieher"
+     ],
+     "why": "umziehen → der Umzug."
+    }
+   ]
+  },
+  {
+   "id": "fvg",
+   "level": "C1",
+   "title": "Funktionsverbgefüge",
+   "intro": "Anlamı isim taşır, fiil yalnızca taşıyıcıdır. Kalıp olarak ezberlenir; resmî dilde sıktır.",
+   "table": [
+    [
+     "kalıp",
+     "yalın fiil"
+    ],
+    [
+     "eine Entscheidung treffen",
+     "entscheiden"
+    ],
+    [
+     "in Frage stellen",
+     "bezweifeln"
+    ],
+    [
+     "Kritik üben (an)",
+     "kritisieren"
+    ],
+    [
+     "zur Verfügung stehen",
+     "verfügbar sein"
+    ],
+    [
+     "in Kraft treten",
+     "gültig werden"
+    ]
+   ],
+   "examples": [
+    "Wir müssen heute eine Entscheidung treffen.",
+    "Das Gesetz tritt morgen in Kraft.",
+    "Ich stehe Ihnen zur Verfügung."
+   ],
+   "questions": [
+    {
+     "text": "Wir müssen eine Entscheidung ___.",
+     "options": [
+      "treffen",
+      "machen",
+      "nehmen",
+      "geben"
+     ],
+     "why": "eine Entscheidung treffen."
+    },
+    {
+     "text": "Das Gesetz ___ am 1. Januar in Kraft.",
+     "options": [
+      "tritt",
+      "geht",
+      "kommt",
+      "steht"
+     ],
+     "why": "in Kraft treten."
+    },
+    {
+     "text": "Ich ___ Ihnen gern zur Verfügung.",
+     "options": [
+      "stehe",
+      "bin",
+      "liege",
+      "gebe"
+     ],
+     "why": "zur Verfügung stehen."
+    },
+    {
+     "text": "Die Opposition ___ Kritik an dem Plan.",
+     "options": [
+      "übt",
+      "macht",
+      "tut",
+      "nimmt"
+     ],
+     "why": "Kritik üben an."
+    },
+    {
+     "text": "Er ___ meine Aussage in Frage.",
+     "options": [
+      "stellt",
+      "legt",
+      "setzt",
+      "nimmt"
+     ],
+     "why": "in Frage stellen."
+    },
+    {
+     "text": "Darf ich Ihnen eine Frage ___?",
+     "options": [
+      "stellen",
+      "fragen",
+      "geben",
+      "machen"
+     ],
+     "why": "eine Frage stellen."
+    },
+    {
+     "text": "Wir ___ Rücksicht auf die Nachbarn.",
+     "options": [
+      "nehmen",
+      "geben",
+      "machen",
+      "tun"
+     ],
+     "why": "Rücksicht nehmen auf."
+    },
+    {
+     "text": "Die Firma ___ die Maschine in Betrieb.",
+     "options": [
+      "nimmt",
+      "gibt",
+      "macht",
+      "tritt"
+     ],
+     "why": "in Betrieb nehmen."
+    },
+    {
+     "text": "Sie hat endlich Abschied von ihm ___.",
+     "options": [
+      "genommen",
+      "gegeben",
+      "gemacht",
+      "getan"
+     ],
+     "why": "Abschied nehmen von."
+    },
+    {
+     "text": "Das Thema ___ heute zur Diskussion.",
+     "options": [
+      "steht",
+      "sitzt",
+      "liegt an",
+      "macht"
+     ],
+     "why": "zur Diskussion stehen."
+    }
+   ]
   }
  ],
- "planned": [
-  {
-   "level": "A1",
-   "title": "Modal fiiller"
-  },
-  {
-   "level": "A1",
-   "title": "V2: fiilin yeri"
-  },
-  {
-   "level": "A2",
-   "title": "Wechselpräpositionen"
-  },
-  {
-   "level": "B1",
-   "title": "Relativpronomen"
-  },
-  {
-   "level": "B1",
-   "title": "Passiv"
-  },
-  {
-   "level": "B2",
-   "title": "Genitiv ve -präpositionen"
-  },
-  {
-   "level": "C1",
-   "title": "Konjunktiv I"
-  },
-  {
-   "level": "C1",
-   "title": "Nominalisierung"
-  },
-  {
-   "level": "C1",
-   "title": "Funktionsverbgefüge"
-  }
- ]
+ "planned": []
 }
