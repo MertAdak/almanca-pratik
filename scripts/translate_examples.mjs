@@ -1,13 +1,13 @@
 #!/usr/bin/env node
-// A1–B1 kelimelerinin (İngilizce çevirili) örnek cümlelerini Türkçeye çevirir: bu Mac'teki Claude Code'u
+// A1–B1 kelimelerinin (İngilizce çevirili) örnek cümlelerini Türkçeye çevirir: bu bilgisayardaki Claude Code'u
 // (Claude Pro oturumu) `claude -p` ile çağırır. Kaldığı yerden devam eder.
 // Çıktı: { kelimeId: ["1. cümlenin çevirisi", "2. cümlenin çevirisi"] } (vocab.json'daki ex sırasıyla)
 //
-// Kullanım: node scripts/translate_examples.mjs [--limit N] [--batch 80] [--model haiku] [--out src/data/examples_tr.json]
+// Kullanım: node scripts/translate_examples.mjs [--limit N] [--batch 80] [--model sonnet] [--parallel 6] [--out src/data/examples_tr.json]
 
 import { spawn } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync, renameSync } from "node:fs";
-import { homedir } from "node:os";
+import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
 
 const arg = (name, def) => {
@@ -16,9 +16,13 @@ const arg = (name, def) => {
 };
 const LIMIT = Number(arg("limit", "100000"));
 const BATCH = Number(arg("batch", "80"));
-const MODEL = arg("model", "haiku");
+const MODEL = arg("model", "sonnet");
 const OUT = arg("out", "src/data/examples_tr.json");
-const CLAUDE = [join(homedir(), ".local/bin/claude"), "/opt/homebrew/bin/claude", "/usr/local/bin/claude"].find(existsSync);
+const PARALLEL = Number(arg("parallel", "6"));
+// Windows'ta yalnızca claude.exe çalıştırılır (.cmd sarmalayıcısı argümanları bozar).
+const CLAUDE = (process.platform === "win32"
+  ? [join(homedir(), ".local/bin/claude.exe"), join(process.env.APPDATA ?? "", "npm/node_modules/@anthropic-ai/claude-code/bin/claude.exe")]
+  : [join(homedir(), ".local/bin/claude"), "/opt/homebrew/bin/claude", "/usr/local/bin/claude"]).find(existsSync);
 if (!CLAUDE) { console.error("Claude Code bulunamadı."); process.exit(1); }
 
 const SYSTEM = `Almanca örnek cümleleri Türkçeye çeviren bir çevirmensin. Okuyucu Almanca öğrenen bir Türk.
@@ -50,7 +54,7 @@ function run(prompt) {
       "--system-prompt", SYSTEM, "--model", MODEL,
       "--tools", "", "--disallowedTools", "mcp__*", "--max-turns", "4", "--no-session-persistence",
       prompt,
-    ], { cwd: "/tmp", stdio: ["ignore", "pipe", "pipe"] });
+    ], { cwd: tmpdir(), windowsHide: true, stdio: ["ignore", "pipe", "pipe"] });
     let out = "", err = "";
     child.stdout.on("data", (d) => (out += d));
     child.stderr.on("data", (d) => (err += d));
@@ -68,7 +72,9 @@ function run(prompt) {
   });
 }
 
-const vocab = JSON.parse(readFileSync("src/data/vocab.json", "utf8"));
+// Hedef kelimenin düzeltilmiş anlamı kullanılır.
+const fixed = JSON.parse(readFileSync("src/data/meaning_review.json", "utf8"));
+const vocab = JSON.parse(readFileSync("src/data/vocab.json", "utf8")).map((w) => ({ ...w, tr: fixed[w.id] ?? w.tr }));
 const done = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : {};
 // Çevrilecek her cümle ayrı satır: key = "kelimeId#sıra".
 const rows = vocab
@@ -84,7 +90,7 @@ const save = () => {
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const partial = {};
 
-for (let i = 0; i < rows.length; i += BATCH) {
+async function translate(i) {
   const batch = rows.slice(i, i + BATCH);
   const lines = batch.map((r) => `${r.key}\t[${r.w.l}: ${r.w.tr.slice(0, 2).join(", ")}]\t${r.de}`);
   const prompt = `Şu cümleleri Türkçeye çevir (key, [hedef kelime: anlamı], cümle):\n${lines.join("\n")}`;
@@ -112,4 +118,8 @@ for (let i = 0; i < rows.length; i += BATCH) {
     }
   }
 }
+let nextRow = 0;
+await Promise.all(Array.from({ length: PARALLEL }, async () => {
+  while (nextRow < rows.length) { const i = nextRow; nextRow += BATCH; await translate(i); }
+}));
 console.log(`Bitti: ${Object.keys(done).length} kelimenin çevirisi var.`);

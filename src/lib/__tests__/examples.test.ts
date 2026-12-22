@@ -28,4 +28,8 @@ describe("üretilen örnekler", () => {
     // Boşluklu biçim ayrılan fiildir ("steht zu"); parçaları cümlede ayrı durur.
     for (const x of gen) for (const e of x.ex ?? []) expect(!!e.form && e.form.split(" ").every((p) => e.de.includes(p))).toBe(true);
   });
+
+  it("bütün örnek cümlelerin Türkçe çevirisi var", () => {
+    expect(WORDS.filter((x) => x.ex?.some((e) => !e.tr)).map((x) => x.l)).toEqual([]);
+  });
 });
