@@ -90,7 +90,7 @@ Veri: `Word.v` içinde `pt` (Präteritum 3sg), `p2` (Partizip II), `pf` (Perfekt
 - [x] Eksik Präteritum/Perfekt formları (29 fiil, `src/data/verb_fixes.json`)
 - [x] İlerleme panosu (`src/progress/`)
 - [ ] Gramer modülü: ilk 4 konu hazır (`src/data/grammar.json`, `src/grammar/`); kalan konular ve yanlışların SRS'e eklenmesi sırada
-- [ ] Örneği olmayan kelimelere örnek cümle üretimi (`node scripts/gen_examples.mjs`, kaldığı yerden devam eder)
+- [x] Örneği olmayan kelimelere örnek cümle üretimi (`node scripts/gen_examples.mjs`, 7504 kelime; yeni kelime eklenirse tekrar çalıştırılır)
 
 ## Windows desteği
 
