@@ -28,4 +28,8 @@ describe("ek kelimeler", () => {
     const id = WORDS.find((v) => v.l === "ablehnen")!.id;
     expect(relationsOf(id).a.map((v) => v.l)).toContain("annehmen");
   });
+
+  it("aşağılayıcı kelimeler listede yok", () => {
+    expect(WORDS.some((v) => /^(ge)?türk(en|t)$/.test(v.l))).toBe(false);
+  });
 });

@@ -107,7 +107,10 @@ export function mergeByLevel(base: Word[], extra: Word[]): Word[] {
   return [...out, ...[...wait.values()].flat()];
 }
 
-export const WORDS = mergeByLevel(raw as Word[], extraWords as Word[]).map(fixVerb).map((w) => applyWiktionary(w))
+/** Listeden çıkarılan kelimeler (aşağılayıcı kullanım); vocab.json yeniden üretilse de geri gelmez. */
+const EXCLUDED = new Set(["türken"]);
+
+export const WORDS = mergeByLevel(raw as Word[], extraWords as Word[]).filter((w) => !EXCLUDED.has(w.l)).map(fixVerb).map((w) => applyWiktionary(w))
   .map((w) => applyWiktionary(w, REVIEWED[w.id] ? { tr: REVIEWED[w.id] } : undefined)).map(modernizeVerb).map((w) => withExamples(w));
 export const WORDS_BY_ID = new Map(WORDS.map((w) => [w.id, w]));
 
