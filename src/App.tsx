@@ -8,14 +8,16 @@ import { Games } from "./games/Games";
 import { Verbs } from "./verbs/Verbs";
 import { Grammar } from "./grammar/Grammar";
 import { Chat } from "./chat/Chat";
+import { Quiz } from "./quiz/Quiz";
 import { Progress } from "./progress/Progress";
 import { resolveTheme } from "./lib/theme";
 import { useAppState } from "./lib/store";
 
-export type Tab = "home" | "review" | "verbs" | "write" | "chat" | "games" | "grammar" | "progress" | "settings";
+export type Tab = "home" | "review" | "quiz" | "verbs" | "write" | "chat" | "games" | "grammar" | "progress" | "settings";
 const TABS: [Tab, string][] = [
   ["home", "Bugün"],
   ["review", "Kartlar"],
+  ["quiz", "Test"],
   ["verbs", "Fiiller"],
   ["write", "Cümle yaz"],
   ["chat", "Konuşma"],
@@ -65,6 +67,7 @@ export default function App() {
           <Review settings={app.settings} srs={app.srs} setSrs={app.setSrs} mode={mode}
             onDone={() => go("home")} onWrite={() => go("write")} />
         )}
+        {tab === "quiz" && <Quiz srs={app.srs} setSrs={app.setSrs} onCards={() => go("review")} />}
         {tab === "write" && <Writing settings={app.settings} apiKey={app.apiKey} srs={app.srs} subs={app.subs} addSubmission={app.addSubmission} />}
         {tab === "verbs" && (
           <Verbs settings={app.settings} srs={app.srs} setSrs={app.setSrs} apiKey={app.apiKey} addSubmission={app.addSubmission} start={verbStart} />

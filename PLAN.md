@@ -37,6 +37,7 @@ Ortak kural: her oyun 2–5 dakikalık bir tur, seçili seviyelerden kelime çek
 - [x] Yanlışları SRS'e geri bildiren `markWeak(wordId)` fonksiyonu (`src/lib/srs.ts`) + testi (vadeyi şimdiye çeker, puanlamaz)
 - [x] Günlük XP: kart, cümle ve oyunlardan puan; ana sayfada gösterim (hedef 300 XP ≈ 1 saat)
 - [x] Günün planına "Bir oyun turu" adımı
+- [x] **Test sekmesi:** çalışılan kelimeler; seçmeli → seçmeli ters → yazarak; yanlış olan test içinde geri gelir (`src/quiz/`, `src/lib/quiz.ts`)
 
 ### 2b. Oyunlar (öncelik sırasıyla)
 
