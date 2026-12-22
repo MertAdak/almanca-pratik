@@ -27,7 +27,7 @@ for (const l of read(join(process.argv[2], "lemmas.json"))) {
   }
   for (const n of l.der) for (const o of byWord.get(n) ?? []) { add(id, "f", o); add(o, "f", id); }
 }
-const MAX = { s: 5, a: 3, f: 6 };
+const MAX = { s: 3, a: 2, f: 6 };
 for (const r of Object.values(out)) for (const k of Object.keys(r)) {
   if (k === "f") r.f = r.f.filter((x) => !r.s?.includes(x));
   r[k] = r[k].slice(0, MAX[k]);

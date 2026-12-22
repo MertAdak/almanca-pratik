@@ -26,7 +26,14 @@ describe("ek kelimeler", () => {
 
   it("ablehnen'in zıddı annehmen", () => {
     const id = WORDS.find((v) => v.l === "ablehnen")!.id;
-    expect(relationsOf(id).a.map((v) => v.l)).toContain("annehmen");
+    expect(relationsOf(id).a.map((v) => v.word.l)).toContain("annehmen");
+  });
+
+  it("eş anlamlının Türkçesi bağlama uyar", () => {
+    const id = WORDS.find((v) => v.l === "gehen")!.id;
+    for (const r of relationsOf(id).s) expect(r.tr, r.word.l).not.toMatch(/^(kesmek|açılmak|işlemek)$/);
+    // Kart başına bağ sayısı okunur kalır.
+    for (const w of WORDS) expect(relationsOf(w.id).s.length).toBeLessThanOrEqual(3);
   });
 
   it("aşağılayıcı kelimeler listede yok", () => {

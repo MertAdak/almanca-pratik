@@ -57,7 +57,7 @@ function Relations({ word }: { word: Word }) {
       {rows.map(([label, ws]) => (
         <div key={label}>
           <dt className="muted">{label}</dt>
-          <dd>{ws.map((w) => <span key={w.id}><b lang="de" className={articleClass(w)}>{displayLemma(w)}</b> <span className="muted">{w.tr[0]}</span></span>)}</dd>
+          <dd>{ws.map(({ word: w, tr }) => <span key={w.id}><b lang="de" className={articleClass(w)}>{displayLemma(w)}</b> <span className="muted">{tr}</span></span>)}</dd>
         </div>
       ))}
     </dl>

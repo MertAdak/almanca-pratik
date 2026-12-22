@@ -31,6 +31,7 @@ src/
   data/vocab.json         10.510 kelime (A1–C1), scripts/prepare_vocab.py ile üretilir
   data/vocab_extra.json   1155 ek kelime (scripts/extract_wiktionary.mjs → gen_vocab.mjs); vocab.ts seviyelerin arasına serpiştirir
   data/relations.json     eş/zıt anlamlılar, kelime ailesi (scripts/build_relations.mjs; kelime eklenince yeniden çalıştır)
+  data/relation_glosses.json  bağa uyan Türkçe karşılık, "" gizli bağ (scripts/gen_relation_glosses.mjs)
   data/vocab.ts           Word tipi, LEVELS, WORDS, WORDS_BY_ID
   data/examples*.json     Claude ile üretilen örnek cümleler ve çeviriler (scripts/*.mjs)
   data/verb_fixes.json    veri setinde eksik fiil formları

@@ -3,6 +3,8 @@ import raw from "./vocab.json";
 import extraWords from "./vocab_extra.json";
 // Eş/zıt anlamlılar ve kelime ailesi: scripts/build_relations.mjs (Wiktionary, CC BY-SA).
 import relations from "./relations.json";
+// Bağlama uyan Türkçe karşılıklar: scripts/gen_relation_glosses.mjs (Claude).
+import relationGlosses from "./relation_glosses.json";
 // Veri setinde eksik olan fiil formları; vocab.json yeniden üretilse de korunur.
 import verbFixes from "./verb_fixes.json";
 // Wiktionary ile doğrulanan anlamlar ve haben/sein: scripts/verify_wiktionary.mjs (CC BY-SA).
@@ -114,11 +116,20 @@ export const WORDS = mergeByLevel(raw as Word[], extraWords as Word[]).filter((w
   .map((w) => applyWiktionary(w, REVIEWED[w.id] ? { tr: REVIEWED[w.id] } : undefined)).map(modernizeVerb).map((w) => withExamples(w));
 export const WORDS_BY_ID = new Map(WORDS.map((w) => [w.id, w]));
 
-/** Kelimenin eş anlamlıları (s), zıtları (a) ve ailesi (f); hepsi uygulamadaki kelimeler. */
-export function relationsOf(id: string): { s: Word[]; a: Word[]; f: Word[] } {
+/** Bağlı kelime ve bu bağdaki anlamına uyan Türkçe karşılığı. */
+export interface Related { word: Word; tr: string }
+
+/** Kelimenin eş anlamlıları (s), zıtları (a) ve ailesi (f); hepsi uygulamadaki kelimeler. Yanıltıcı bulunan bağlar gizlenir. */
+export function relationsOf(id: string): { s: Related[]; a: Related[]; f: Related[] } {
   const r = (relations as Record<string, { s?: string[]; a?: string[]; f?: string[] }>)[id] ?? {};
-  const get = (ids: string[] = []) => ids.map((i) => WORDS_BY_ID.get(i)).filter((w): w is Word => !!w);
-  return { s: get(r.s), a: get(r.a), f: get(r.f) };
+  const gloss = (relationGlosses as Record<string, Record<string, string>>)[id] ?? {};
+  const own = WORDS_BY_ID.get(id)?.tr ?? [];
+  const get = (ids: string[] = [], shared = false) => ids.flatMap((i): Related[] => {
+    const word = WORDS_BY_ID.get(i);
+    if (!word || gloss[i] === "") return [];
+    return [{ word, tr: gloss[i] ?? (shared ? word.tr.find((t) => own.includes(t)) : undefined) ?? word.tr[0] }];
+  });
+  return { s: get(r.s, true), a: get(r.a), f: get(r.f) };
 }
 
 export function displayLemma(w: Word): string {
