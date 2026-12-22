@@ -4,55 +4,83 @@ A1–C1 Almanca kelime çalışması için masaüstü uygulaması (Tauri 2 + Rea
 
 **Bu repo private kalmalı:** kelime verisi Goethe-Institut listelerinden türetilmiş içerik barındırıyor, kişisel kullanım içindir.
 
-## Neler var (MVP, v0.1)
+## Neler var
 
-- **Seviye seçimi:** A1, A2, B1, B2, C1 (10.510 kelime). Birden fazla seviye aynı anda seçilebilir.
-- **Kartlar + aralıklı tekrar:** [FSRS](https://github.com/open-spaced-repetition/ts-fsrs) ile. Almanca → Türkçe kartı önce gelir; kelime öğrenildikten sonraki bir günde Türkçe → Almanca (yazarak) kartı açılır. İsimler artikel rengine göre: der mavi, die kırmızı, das yeşil.
-- **Klavye:** Boşluk cevabı gösterir, 1–4 puanlar (Tekrar / Zor / İyi / Kolay).
-- **Cümle yazma:** Kelimeyle cümle kurarsın. API anahtarı varsa Claude düzeltir (hata türü, Türkçe kısa açıklama, daha doğal alternatif). Anahtar yoksa örnek cümlelerle kendin karşılaştırırsın.
-- **Ana sayfa:** Bugünkü tekrar ve yeni kelime sayısı, seri, seviye ilerleme çubukları, en sık hata türlerin.
-- **Yedek:** Ayarlar'dan tüm ilerlemeyi JSON olarak dışa/içe aktarabilirsin. API anahtarı yedeğe yazılmaz.
+- **Bugün:** günün planı (tekrar kartları, yeni kelimeler, fiiller, test, cümle yazma, oyun), seri ve günlük XP.
+- **Kelimeler:** A1, A2, B1, B2, C1 seviyelerinde yaklaşık 11.660 kelime; Türkçe çevirili örnek cümleler, eş/zıt anlamlılar, kelime ailesi ve seslendirme. Birden fazla seviye aynı anda seçilebilir.
+- **Kartlar:** [FSRS](https://github.com/open-spaced-repetition/ts-fsrs) ile aralıklı tekrar. Almanca → Türkçe kartı önce gelir; kelime öğrenildikten sonraki bir günde Türkçe → Almanca (yazarak) kartı açılır. Boşluk cevabı gösterir, 1–4 puanlar, S okur, Z geri alır.
+- **Test:** çalışılan kelimeler için üç aşama (anlamını seç, Almancasını seç, yaz); istenen kadar tekrarlanır.
+- **Sözlük:** Almanca, Türkçe ya da çekimli formla (`ging`) arama, zorlanılan kelimeler, elle kart ekleme.
+- **Oyunlar:** eşleştirme, artikel yağmuru, dinle-yaz, boşluk doldurma, cümle dizme.
+- **Gramer:** 13 konu, ayrıntılı Türkçe anlatım ve sorular; yanlışlar tekrara girer.
+- **Fiiller:** Präteritum/Perfekt kartları, haben/sein, çekim tablosu, ünlü desenleri.
+- **Cümle yaz ve Konuşma:** Claude cümleni düzeltir ya da seninle yazılı sohbet eder (isteğe bağlı, aşağıda).
+- **İlerleme ve yedek:** son 30 günün grafikleri; Ayarlar'dan tüm ilerleme JSON olarak dışa/içe aktarılır. API anahtarı yedeğe yazılmaz.
+
+İsimler artikel rengine göre: der mavi, die kırmızı, das yeşil. `ä ö ü ß` yerine `ae oe ue ss` yazılabilir.
 
 İlerleme masaüstünde SQLite dosyasında (`almanca.db`, uygulama veri klasörü), sadece tarayıcıda webview localStorage'da tutulur; API anahtarı hariç. Türkçe anlamlar ve haben/sein kısmen Wiktionary (kaikki.org, CC BY-SA) ile doğrulandı.
 
-## Windows'ta çalıştırma
+## Kurulum: Windows
 
-Bir kerelik kurulum (PowerShell):
+Hazır kurulum dosyan (`Almanca Pratik_…_x64-setup.exe`) varsa derlemeye gerek yok, 3. adıma geç.
 
-```powershell
-winget install Rustlang.Rustup
-winget install OpenJS.NodeJS.LTS   # yoksa
-```
+1. Gerekli araçlar (bir kez, PowerShell). Visual Studio Build Tools ("Desktop development with C++") de gerekir; WebView2 Windows 11'de hazır gelir.
 
-Visual Studio Build Tools ("Desktop development with C++") de gerekir; WebView2 Windows 11'de hazır gelir. Sonra yeni bir PowerShell penceresinde, repo klasöründe:
+   ```powershell
+   winget install Rustlang.Rustup
+   winget install OpenJS.NodeJS.LTS
+   # OneDrive dışında derle (bu kullanıcının tüm cargo projeleri için geçerli olur)
+   [Environment]::SetEnvironmentVariable("CARGO_TARGET_DIR", "$env:LOCALAPPDATA\almanca-pratik-target", "User")
+   ```
 
-```powershell
-# Bir kez: OneDrive dışında derle (bu kullanıcının tüm cargo projeleri için geçerli olur), sonra yeni pencere aç
-[Environment]::SetEnvironmentVariable("CARGO_TARGET_DIR", "$env:LOCALAPPDATA\almanca-pratik-target", "User")
+2. Yeni bir PowerShell penceresinde, repo klasöründe derle:
+
+   ```powershell
+   npm install
+   npm run tauri build
+   explorer "$env:CARGO_TARGET_DIR\release\bundle\nsis"
+   ```
+
+3. Açılan klasördeki en yeni `…-setup.exe` dosyasını çalıştır (`.msi` de olur, biri yeterli). Dosya imzasız olduğu için "Windows bilgisayarınızı korudu" uyarısı çıkabilir: kendi derlediğin dosyaysa **Ek bilgi → Yine de çalıştır**.
+4. Başlat menüsünden "Almanca Pratik"i aç.
+
+**Güncelleme:** uygulamayı kapat, `git pull`, sonra 2. ve 3. adımı tekrarla.
+
+## Kurulum: Mac
+
+1. Gerekli araçlar (bir kez). Rust'tan sonra Terminal'i kapatıp yeniden aç.
+
+   ```bash
+   xcode-select --install
+   curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+   brew install node
+   ```
+
+2. Repo klasöründe derle ve Uygulamalar'a kopyala:
+
+   ```bash
+   npm install
+   npm run tauri build -- --bundles app
+   rm -rf "/Applications/Almanca Pratik.app"      # eski sürüm varsa
+   cp -R "src-tauri/target/release/bundle/macos/Almanca Pratik.app" /Applications/
+   ```
+
+   `CARGO_TARGET_DIR` ayarlıysa `src-tauri/target` yerine o klasöre bak.
+
+3. Launchpad'den ya da Uygulamalar klasöründen aç.
+
+**Güncelleme:** uygulamayı kapat, `git pull`, sonra 2. adımı tekrarla.
+
+## İlerleme ve bilgisayarlar
+
+Güncelleme ilerlemeyi silmez; ilerleme uygulamadan ayrı bir klasörde durur. Her bilgisayarın ilerlemesi ayrıdır; Mac ile Windows arasında Ayarlar → Yedek ile taşınır.
+
+## Geliştirme modunda çalıştırma
+
+```bash
 npm install
 npm run tauri dev
-```
-
-`npm run tauri build` `.msi` / `.exe` kurulum dosyalarını `$env:CARGO_TARGET_DIR\release\bundle\` altına üretir.
-
-İlerleme her bilgisayarda ayrıdır; Mac ile Windows arasında Ayarlar → Yedek ile taşınır.
-
-## Mac'te çalıştırma
-
-Bir kerelik kurulum:
-
-```bash
-xcode-select --install                                    # Xcode komut satırı araçları
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh   # Rust
-brew install node                                         # Node.js 20+ (yoksa)
-```
-
-Sonra repo klasöründe:
-
-```bash
-npm install
-npm run tauri dev       # geliştirme modunda açar
-npm run tauri build     # .app / .dmg üretir: src-tauri/target/release/bundle/
 ```
 
 Sadece tarayıcıda denemek istersen: `npm run dev` ve http://localhost:1420.
@@ -72,22 +100,28 @@ Model seçenekleri (yaklaşık maliyet, cümle başına): Claude Opus 5.5 yakla�
 
 ## Kelime verisini güncelleme
 
-Veri seti `src/data/vocab.json` içinde. Ham veri setinden yeniden üretmek için:
+Ana veri seti `src/data/vocab.json`, ek kelimeler `src/data/vocab_extra.json` içinde. Ham veri setinden yeniden üretmek için:
 
 ```bash
 npm run vocab -- /yol/vocab_de_tr.json src/data/vocab.json
 ```
 
-B2/C1 kelimelerinin örnek cümleleri (Türkçe çevirili) `src/data/examples.json` içinde; Claude Code (Pro) ile üretildi:
+Üretilen içerik Claude Code (Pro) ile bir kez hazırlanıp repoda saklanır. Betikler kaldığı yerden devam eder:
 
 ```bash
-node scripts/gen_examples.mjs            # kaldığı yerden devam eder; --model, --batch, --limit
-node scripts/translate_examples.mjs      # A1–B1 örneklerinin Türkçe çevirisi → src/data/examples_tr.json
+node scripts/gen_examples.mjs                    # örnek cümleler
+node scripts/translate_examples.mjs              # örneklerin Türkçe çevirisi
+node scripts/gen_lessons.mjs                     # gramer anlatımları
+node scripts/extract_wiktionary.mjs <klasör>     # Wiktionary dökümü → lemmas.json (sonraki betikler bunu okur)
+node scripts/gen_vocab.mjs <klasör>              # eksik sık kelimeler
+node scripts/audit_meanings.mjs <klasör>         # Türkçe anlam denetimi
+node scripts/build_relations.mjs <klasör>        # eş/zıt anlamlılar, kelime ailesi
+node scripts/gen_relation_glosses.mjs            # bağa uyan Türkçe karşılıklar
 ```
 
 Windows'ta `python3` yoksa: `py -3 -I scripts/prepare_vocab.py <girdi> src/data/vocab.json`.
 
-Bilinen eksikler: bazı kelimelerde örnek cümle henüz yok; bazı Türkçe anlamlar otomatik üretildi (sarı "doğrulanmadı" rozeti); bazı fiillerde haben/sein kuralla tahmin edildi ("haben/sein tahmini" rozeti).
+B2/C1 seviyeleri frekansa göre tahmindir. Türkçe anlamların, çevirilerin ve örneklerin çoğu Claude ile üretildi ya da düzeltildi; yanlış bulduğun anlamı kartta "anlamı düzelt" ile değiştirebilirsin.
 
 ## Geliştirme
 
@@ -96,4 +130,4 @@ npm test        # vitest
 npx tsc --noEmit
 ```
 
-Yol haritası: Faz 2 oyunlar (eşleştirme, artikel yağmuru, boşluk doldurma, cümle dizme) ve Präteritum/Perfekt alıştırmaları; Faz 3 konuşma pratiği; Faz 4 gramer; Faz 5 telefon.
+Yol haritası: [PLAN.md](PLAN.md).
