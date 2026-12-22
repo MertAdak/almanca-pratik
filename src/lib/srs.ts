@@ -29,6 +29,8 @@ export interface SrsState {
   /** YYYY-MM-DD -> o gün açılan fiil formu kartı sayısı */
   verbIntroduced?: Record<string, number>;
   reviewsByDay: Record<string, number>;
+  /** Sözlükten elle eklenen kelimeler: seviye seçimi ve günlük sınırdan bağımsız kuyruğa girer. */
+  wanted?: string[];
 }
 
 export const EMPTY_STATE: SrsState = { cards: {}, newIntroduced: {}, reviewsByDay: {} };
@@ -87,7 +89,8 @@ export function buildQueue(
   words: Word[] = WORDS,
 ): QueueItem[] {
   const levelSet = new Set(levels);
-  const pool = words.filter((w) => levelSet.has(w.lv));
+  const wanted = new Set(state.wanted);
+  const pool = words.filter((w) => levelSet.has(w.lv) || wanted.has(w.id));
   const t = now.getTime();
 
   const due: { item: QueueItem; due: number }[] = [];
@@ -118,7 +121,9 @@ export function buildQueue(
   due.sort((a, b) => a.due - b.due);
 
   const remaining = Math.max(0, newPerDay - (state.newIntroduced[today] ?? 0));
-  return [...due.map((d) => d.item), ...fresh.slice(0, remaining)];
+  const added = fresh.filter((q) => wanted.has(q.word.id));
+  const rest = fresh.filter((q) => !wanted.has(q.word.id));
+  return [...due.map((d) => d.item), ...added, ...rest.slice(0, Math.max(0, remaining - added.length))];
 }
 
 /** Bir kartı puanlar ve yeni durumu döner (state değiştirilmez). */
@@ -141,12 +146,19 @@ export function grade(
   if (!existing && dir === "de-tr") newIntroduced[day] = (newIntroduced[day] ?? 0) + 1;
   if (!existing && dir === "tr-de") reverseIntroduced[day] = (reverseIntroduced[day] ?? 0) + 1;
   return {
+    ...state,
     cards: { ...state.cards, [key]: fromCard(next) },
     newIntroduced,
     reverseIntroduced,
     verbIntroduced,
     reviewsByDay: { ...state.reviewsByDay, [day]: (state.reviewsByDay[day] ?? 0) + 1 },
   };
+}
+
+/** Kelimeyi elle eklenenlere koyar ya da çıkarır. */
+export function toggleWanted(state: SrsState, id: string): SrsState {
+  const wanted = state.wanted ?? [];
+  return { ...state, wanted: wanted.includes(id) ? wanted.filter((w) => w !== id) : [...wanted, id] };
 }
 
 /** Seçili seviyelerde gelecekteki en yakın vade (yoksa null). */
@@ -158,7 +170,7 @@ export function nextDue(
   dirs: Direction[] = ["de-tr", "tr-de"],
 ): number | null {
   const levelSet = new Set(levels);
-  const ids = new Set(words.filter((w) => levelSet.has(w.lv)).map((w) => w.id));
+  const ids = new Set([...words.filter((w) => levelSet.has(w.lv)).map((w) => w.id), ...(state.wanted ?? [])]);
   let min: number | null = null;
   for (const [key, c] of Object.entries(state.cards)) {
     if (c.due > now.getTime() && ids.has(key.split("|")[0]) && dirs.includes(key.split("|")[1] as Direction) && (min == null || c.due < min)) min = c.due;

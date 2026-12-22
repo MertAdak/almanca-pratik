@@ -26,7 +26,7 @@ Almanca Pratik: Türkçe konuşan bir öğrencinin (Mert) A1–C1 Almanca kelime
 
 ```
 src/
-  App.tsx, App.css        sekmeler: Bugün, Kartlar, Test, Fiiller, Cümle yaz, Konuşma, Oyunlar, Gramer, İlerleme, Ayarlar
+  App.tsx, App.css        sekmeler: Bugün, Kartlar, Test, Sözlük, Fiiller, Cümle yaz, Konuşma, Oyunlar, Gramer, İlerleme, Ayarlar
   components/             Home, Review (kartlar), Writing (cümle yazma), SettingsView, WordDetails, Pen
   data/vocab.json         10.510 kelime (A1–C1), scripts/prepare_vocab.py ile üretilir
   data/vocab.ts           Word tipi, LEVELS, WORDS, WORDS_BY_ID
@@ -37,6 +37,9 @@ src/
   grammar/, progress/     Gramer ve İlerleme sekmeleri
   data/grammar_lessons.json  ayrıntılı konu anlatımları (scripts/gen_lessons.mjs)
   chat/                   Konuşma sekmesi (yazılı sohbet)
+  dict/, lib/dict.ts      Sözlük: arama, zorlanılan kelimeler, elle kelime ekleme (`SrsState.wanted`)
+  lib/speech.ts, components/Speak.tsx  kelime ve örnek cümle seslendirme
+  components/UmlautBar.tsx  `lang="de"` alanlarda ä ö ü ß tuşları; yeni Almanca alanlara `lang="de"` ver
   quiz/, lib/quiz.ts      Test sekmesi: çalışılan kelimeler için üç aşamalı test
   lib/chat.ts             senaryolar, sohbet isteği ve seans özeti
   lib/sentences.ts        boşluk doldurma ve cümle dizme alıştırması üretimi

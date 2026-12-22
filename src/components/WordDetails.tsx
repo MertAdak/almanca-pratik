@@ -2,6 +2,7 @@ import { useState } from "react";
 import { displayLemma, type Word } from "../data/vocab";
 import { setMeaning } from "../lib/meanings";
 import { articlesOf } from "../lib/answer";
+import { Speak } from "./Speak";
 
 /** Tek artikelli isimlere renk verir; "der/das" gibi çiftler renksiz kalır. */
 export function articleClass(w: Word): string {
@@ -62,7 +63,7 @@ export function WordDetails({ word, showMeaning = true }: { word: Word; showMean
         <ul className="examples">
           {word.ex.map((e) => (
             <li key={e.de}>
-              <div lang="de">{e.de}</div>
+              <div lang="de">{e.de} <Speak text={e.de} /></div>
               {e.tr ? <div className="muted small">{e.tr}</div> : e.en ? <div className="muted small" lang="en">EN: {e.en}</div> : null}
             </li>
           ))}

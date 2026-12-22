@@ -7,7 +7,7 @@ export function normalize(s: string): string {
 }
 
 /** Klavyede olmayan harfler için Almanca'nın standart yazımı: ä=ae, ö=oe, ü=ue, ß=ss. */
-const plain = (s: string) => s.replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss");
+export const plain = (s: string) => s.replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss");
 
 /** "der/das" gibi çift artikelleri ayırır; geçersiz değerleri atar. */
 export function articlesOf(w: Word): string[] {

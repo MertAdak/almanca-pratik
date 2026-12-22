@@ -2,8 +2,15 @@
 import { displayLemma, type Word } from "../data/vocab";
 import { shuffle } from "./shuffle";
 import { cardKey, type SrsState } from "./srs";
+import { browserKV, load, save, type KV } from "./storage";
 
 /** 0: Almanca → Türkçe seçmeli, 1: Türkçe → Almanca seçmeli, 2: Türkçe → Almanca yazarak. */
+/** YYYY-MM-DD -> o gün bitirilen test sayısı (kv: quizDays). */
+export const quizzesOn = (day: string, kv: KV = browserKV) => load<Record<string, number>>(kv, "quizDays", {})[day] ?? 0;
+export function recordQuiz(day: string, kv: KV = browserKV) {
+  save(kv, "quizDays", { ...load<Record<string, number>>(kv, "quizDays", {}), [day]: quizzesOn(day, kv) + 1 });
+}
+
 export type Stage = 0 | 1 | 2;
 export interface Question { id: string; stage: Stage }
 

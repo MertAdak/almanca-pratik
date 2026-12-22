@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { browserKV, load, save } from "../lib/storage";
-import { LEVELS } from "../data/vocab";
+import { LEVELS, WORDS } from "../data/vocab";
+import grammarData from "../data/grammar.json";
+import { dueGrammar } from "../lib/grammar";
+import { quizzesOn, studiedWords } from "../lib/quiz";
 import { buildQueue, dayKey, levelProgress, streak, type SrsState } from "../lib/srs";
 import type { Settings } from "../lib/storage";
 import { topErrors, type Submission } from "../lib/store";
@@ -20,6 +23,8 @@ const STEP_TARGET: Record<StepId, [Tab, ReviewMode | "cards"]> = {
   write: ["write", "all"],
   game: ["games", "all"],
   verbs: ["verbs", "cards"],
+  quiz: ["quiz", "all"],
+  grammar: ["grammar", "all"],
 };
 
 function today() {
@@ -38,7 +43,8 @@ export function Home(props: {
   const steps = useMemo(() => dayPlan(queue, subs.map((s) => s.at), settings.newPerDay, new Date(), srs.reviewsByDay[dayKey(new Date())] ?? 0,
       loadGameStats().playedDays[dayKey(new Date())] ?? 0,
       buildVerbQueue(srs, { levels: settings.levels, irregularOnly: loadVerbPrefs().irregularOnly, newPerDay: VERB_NEW_PER_DAY }).length,
-      srs.verbIntroduced?.[dayKey(new Date())] ?? 0),
+      srs.verbIntroduced?.[dayKey(new Date())] ?? 0,
+      { studied: studiedWords(srs, WORDS).length, quizToday: quizzesOn(dayKey(new Date())), grammarDue: dueGrammar(srs, grammarData.topics).length }),
     [queue, subs, settings.newPerDay, srs]);
   const nowIdx = steps.findIndex((s) => !s.done);
   // Daha önce "bitti" görülmemiş adımlar bu açılışta kalemle çizilir; görülenler hatırlanır.
@@ -109,7 +115,7 @@ export function Home(props: {
               </span>
               <span className="min">{s.skipped ? "" : s.done ? "bitti" : `~${s.minutes} dk`}</span>
               {s.done ? (
-                s.id === "write" || s.id === "game" ? <button onClick={() => start(i)}>Biraz daha</button> : <span />
+                s.id === "write" || s.id === "game" || s.id === "quiz" ? <button onClick={() => start(i)}>Biraz daha</button> : <span />
               ) : i === nowIdx ? (
                 <button className="go" onClick={() => start(i)}>Başla <kbd>↵</kbd></button>
               ) : (

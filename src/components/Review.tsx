@@ -9,6 +9,9 @@ import { judgeAnswer } from "../lib/answer";
 import { isNewWord } from "../lib/plan";
 import { Lemma, WordDetails } from "./WordDetails";
 import { Stamp } from "./Pen";
+import { Speak } from "./Speak";
+import { displayLemma } from "../data/vocab";
+import { speak } from "../lib/speech";
 import { addXp, XP } from "../lib/xp";
 
 /** all: bugünkü tüm kartlar; due: tekrar ve ters kartlar; new: yeni kelimeler. */
@@ -106,6 +109,8 @@ export function Review(props: {
       if (e.key === " " && item && !flipped) {
         e.preventDefault();
         setFlipped(true);
+      } else if (e.key.toLowerCase() === "s" && item && (flipped || item.dir === "de-tr")) {
+        speak(displayLemma(item.word));
       } else if (e.key.toLowerCase() === "z" && prev) {
         undo();
       } else if (flipped) {
@@ -169,13 +174,14 @@ export function Review(props: {
       </div>
       <div className="card" key={`${w.id}|${item.dir}|${done}`}>
         {item.dir === "de-tr" ? (
-          <Lemma word={w} />
+          <div><Lemma word={w} /> <Speak text={displayLemma(w)} /></div>
         ) : (
           <>
             <div className="meaning big">{w.tr.join(", ")}</div>
             {!flipped ? (
               <input
                 autoFocus
+                lang="de"
                 aria-label="Almancası"
                 placeholder="Almancasını yaz (isimlerde artikeliyle)"
                 value={typed}
@@ -190,9 +196,9 @@ export function Review(props: {
               <hr />
               {item.dir === "tr-de" ? (
                 <div>
-                  <Lemma word={w} />
+                  <Lemma word={w} /> <Speak text={displayLemma(w)} />
                   {verdict ? (
-                    verdict.ok ? <div className="verdict ok">Doğru</div> : (
+                    verdict.ok ? <div className="verdict ok">{verdict.msg}</div> : (
                       <div className="pen-line write">
                         <s lang="de">{typed.trim()}</s> <span className="pen-note pen">{verdict.msg.startsWith("Senin") ? "yanlış" : verdict.msg}</span>
                       </div>

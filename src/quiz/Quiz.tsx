@@ -3,8 +3,9 @@ import { useEffect, useMemo, useState } from "react";
 import { WordDetails } from "../components/WordDetails";
 import { WORDS, WORDS_BY_ID, type Word } from "../data/vocab";
 import { judgeAnswer, type Verdict } from "../lib/answer";
-import { buildQuiz, choices, nextQueue, optionLabel, studiedWords, type Question } from "../lib/quiz";
-import { markWeak, type SrsState } from "../lib/srs";
+import { buildQuiz, choices, nextQueue, optionLabel, studiedWords, type Question, recordQuiz } from "../lib/quiz";
+import { Speak } from "../components/Speak";
+import { dayKey, markWeak, type SrsState } from "../lib/srs";
 import { addXp, XP } from "../lib/xp";
 
 const SIZES = [10, 20, 40];
@@ -40,7 +41,9 @@ function Session({ words, onRetry, onExit, ...props }: Props & { words: Word[]; 
 
   function next() {
     if (!result) return;
-    setQueue(nextQueue(queue, result.ok));
+    const rest = nextQueue(queue, result.ok);
+    if (!rest.length) recordQuiz(dayKey(new Date()));
+    setQueue(rest);
     setAsked((n) => n + 1);
     setResult(null);
     setPicked("");
@@ -96,6 +99,7 @@ function Session({ words, onRetry, onExit, ...props }: Props & { words: Word[]; 
             <p className={`verdict ${result.ok ? "ok" : ""}`} role="status">
               {result.msg}{result.ok ? "" : <> · Doğrusu: <b>{q.stage === 0 ? optionLabel(word, 0) : optionLabel(word, 1)}</b></>}
             </p>
+            <div><Speak text={optionLabel(word, 1)} /></div>
             <WordDetails word={word} />
           </>
         ) : null}

@@ -8,17 +8,19 @@ import { Games } from "./games/Games";
 import { Verbs } from "./verbs/Verbs";
 import { Grammar } from "./grammar/Grammar";
 import { Chat } from "./chat/Chat";
+import { Dictionary } from "./dict/Dictionary";
+import { UmlautBar } from "./components/UmlautBar";
 import { Quiz } from "./quiz/Quiz";
 import { Progress } from "./progress/Progress";
 import { resolveTheme } from "./lib/theme";
 import { useAppState } from "./lib/store";
 import { browserKV, load, save } from "./lib/storage";
 
-export type Tab = "home" | "review" | "quiz" | "verbs" | "write" | "chat" | "games" | "grammar" | "progress" | "settings";
+export type Tab = "home" | "dict" | "review" | "quiz" | "verbs" | "write" | "chat" | "games" | "grammar" | "progress" | "settings";
 /** Kenar çubuğu bölümleri; başlıksız olanlar en üstte ve en altta. */
 const SECTIONS: { title?: string; tabs: [Tab, string][] }[] = [
   { tabs: [["home", "Bugün"]] },
-  { title: "Kelime", tabs: [["review", "Kartlar"], ["quiz", "Test"], ["games", "Oyunlar"]] },
+  { title: "Kelime", tabs: [["review", "Kartlar"], ["quiz", "Test"], ["games", "Oyunlar"], ["dict", "Sözlük"]] },
   { title: "Dilbilgisi", tabs: [["grammar", "Gramer"], ["verbs", "Fiiller"]] },
   { title: "Yazma ve konuşma", tabs: [["write", "Cümle yaz"], ["chat", "Konuşma"]] },
   { title: "Takip", tabs: [["progress", "İlerleme"], ["settings", "Ayarlar"]] },
@@ -79,6 +81,7 @@ export default function App() {
           <Review settings={app.settings} srs={app.srs} setSrs={app.setSrs} mode={mode}
             onDone={() => go("home")} onWrite={() => go("write")} />
         )}
+        {tab === "dict" && <Dictionary srs={app.srs} setSrs={app.setSrs} />}
         {tab === "quiz" && <Quiz srs={app.srs} setSrs={app.setSrs} onCards={() => go("review")} />}
         {tab === "write" && <Writing settings={app.settings} apiKey={app.apiKey} srs={app.srs} subs={app.subs} addSubmission={app.addSubmission} />}
         {tab === "verbs" && (
@@ -93,6 +96,7 @@ export default function App() {
             apiKey={app.apiKey} setApiKey={app.setApiKey} apiKeyError={app.apiKeyError} />
         )}
       </main>
+      <UmlautBar />
     </div>
   );
 }

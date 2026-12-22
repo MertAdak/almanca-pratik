@@ -6,8 +6,10 @@ export const SENTENCE_GOAL = 5;
 // Kaba süre tahminleri (dakika): bir tekrar kartı, bir yeni kelime, bir cümle.
 const MIN_PER = { due: 0.4, new: 0.8, write: 2.5 };
 const GAME_MIN = 5;
+/** Test adımı bu kadar çalışılmış kelimeden sonra plana girer. */
+const QUIZ_MIN = 5;
 
-export type StepId = "due" | "new" | "verbs" | "write" | "game";
+export type StepId = "due" | "new" | "verbs" | "quiz" | "grammar" | "write" | "game";
 export interface PlanStep {
   id: StepId;
   title: string;
@@ -33,6 +35,8 @@ export function dayPlan(
   /** Bugün kalan fiil formu kartı; null: adım gösterilmez. */
   verbsLeft: number | null = null,
   verbsToday = 0,
+  /** Test ve gramer tekrarı; çalışılmış kelime ya da vadesi gelen soru yoksa adım gösterilmez. */
+  extra: { studied?: number; quizToday?: number; grammarDue?: number } = {},
 ): PlanStep[] {
   const due = queue.filter((q) => !isNewWord(q));
   const reverse = due.filter((q) => q.isNew).length;
@@ -74,6 +78,27 @@ export function dayPlan(
       done: verbsLeft === 0,
       skipped: verbsLeft === 0 && verbsToday === 0,
       minutes: Math.ceil(verbsLeft * 0.7),
+    });
+  }
+  if ((extra.studied ?? 0) >= QUIZ_MIN) {
+    const n = Math.min(extra.studied!, 10);
+    steps.push({
+      id: "quiz",
+      title: "Kendini test et",
+      detail: extra.quizToday ? `${extra.quizToday} test çözüldü` : `En zorlandığın ${n} kelime`,
+      remaining: extra.quizToday ? 0 : 1,
+      done: !!extra.quizToday,
+      minutes: extra.quizToday ? 0 : Math.ceil(n * 0.5),
+    });
+  }
+  if (extra.grammarDue) {
+    steps.push({
+      id: "grammar",
+      title: "Gramer tekrarı",
+      detail: `Yanlış yaptığın ${extra.grammarDue} soru`,
+      remaining: extra.grammarDue,
+      done: false,
+      minutes: Math.ceil(extra.grammarDue * 0.4),
     });
   }
   steps.push({

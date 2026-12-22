@@ -38,6 +38,9 @@ Ortak kural: her oyun 2–5 dakikalık bir tur, seçili seviyelerden kelime çek
 - [x] Günlük XP: kart, cümle ve oyunlardan puan; ana sayfada gösterim (hedef 300 XP ≈ 1 saat)
 - [x] Günün planına "Bir oyun turu" adımı
 - [x] **Test sekmesi:** çalışılan kelimeler; seçmeli → seçmeli ters → yazarak; yanlış olan test içinde geri gelir (`src/quiz/`, `src/lib/quiz.ts`)
+- [x] Sözlük sekmesi (Almanca/Türkçe/çekimli form arama, zorlanılanlar, elle kelime ekleme)
+- [x] Kartlarda, testte ve örnek cümlelerde seslendirme; yazma alanlarında ä ö ü ß tuşları
+- [x] Günlük planda Test ve gramer tekrarı adımları
 
 ### 2b. Oyunlar (öncelik sırasıyla)
 
