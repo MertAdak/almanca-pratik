@@ -13,7 +13,7 @@ A1–C1 Almanca kelime çalışması için masaüstü uygulaması (Tauri 2 + Rea
 - **Ana sayfa:** Bugünkü tekrar ve yeni kelime sayısı, seri, seviye ilerleme çubukları, en sık hata türlerin.
 - **Yedek:** Ayarlar'dan tüm ilerlemeyi JSON olarak dışa/içe aktarabilirsin. API anahtarı yedeğe yazılmaz.
 
-İlerleme uygulamanın kendi yerel deposunda (webview localStorage) tutulur; API anahtarı hariç. İleride SQLite'a taşınacak.
+İlerleme masaüstünde SQLite dosyasında (`almanca.db`, uygulama veri klasörü), sadece tarayıcıda webview localStorage'da tutulur; API anahtarı hariç. Türkçe anlamlar ve haben/sein kısmen Wiktionary (kaikki.org, CC BY-SA) ile doğrulandı.
 
 ## Windows'ta çalıştırma
 

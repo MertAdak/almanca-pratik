@@ -107,11 +107,11 @@ Veri: `Word.v` içinde `pt` (Präteritum 3sg), `p2` (Partizip II), `pf` (Perfekt
 
 ## Teknik borç ve iyileştirmeler
 
-- [ ] İlerlemeyi `localStorage`'dan SQLite'a taşı (`tauri-plugin-sql`), `KV` arayüzünü koruyarak; tek seferlik geçiş
+- [x] İlerleme SQLite'ta (`tauri-plugin-sql`, `src/lib/db.ts`); localStorage'dan tek seferlik taşıma, eski veri yedek olarak kalır
 - [x] API anahtarını işletim sisteminin anahtar deposunda (Keychain / Windows Credential Manager) sakla (Rust tarafında küçük bir komut)
 - [x] Production CSP; günlük açılan TR→DE kartı sayısı `newPerDay` ile sınırlı
 - [x] Veri dosyaları ayrı chunk (`vite.config.ts`)
 - [x] Kart arkasında "anlamı düzelt" butonu: kullanıcı düzeltmeleri ayrı bir override tablosunda tutulur
-- [ ] Veri kalitesi: Wiktionary (kaikki.org) ile Türkçe anlam ve haben/sein doğrulaması
+- [x] Veri kalitesi: Wiktionary (kaikki.org) ile anlam ve haben/sein doğrulaması; uyuşmayan anlamlar Claude ile incelendi (`scripts/verify_wiktionary.mjs`, `review_meanings.mjs`)
 - [x] Varsayılan Tauri `greet` komutu silindi
 - [x] Kullanılmayan `tauri-plugin-opener` silindi

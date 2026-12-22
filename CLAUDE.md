@@ -18,7 +18,7 @@ Almanca Pratik: Türkçe konuşan bir öğrencinin (Mert) A1–C1 Almanca kelime
 | Masaüstü kabuğu | Tauri 2 (`src-tauri/`); Rust tarafında API anahtarı komutları (`get_api_key`, `set_api_key`, `keyring` crate) ve Claude Code komutları (`claude_code.rs`) |
 | Arayüz | React 19 + TypeScript + Vite, düz CSS (`src/App.css`) |
 | Aralıklı tekrar | `ts-fsrs` (FSRS v6), sarmalayıcı `src/lib/srs.ts` |
-| Kalıcı veri | Webview `localStorage`, `src/lib/storage.ts` içindeki `KV` arayüzü üzerinden (ileride SQLite'a taşınacak, bkz. PLAN.md) |
+| Kalıcı veri | Masaüstünde SQLite (`%APPDATA%\app.almancapratik.desktop\almanca.db`, macOS: `~/Library/Application Support/…`), tarayıcıda `localStorage`; ikisi de `src/lib/storage.ts` içindeki `KV` arayüzü üzerinden (`src/lib/db.ts`) |
 | Yapay zekâ | `@anthropic-ai/sdk`, `src/lib/claude.ts`; tarayıcıdan `dangerouslyAllowBrowser: true` ile çağrılıyor |
 | Test | Vitest (`src/lib/__tests__/`) |
 
@@ -32,6 +32,7 @@ src/
   data/vocab.ts           Word tipi, LEVELS, WORDS, WORDS_BY_ID
   data/examples*.json     Claude ile üretilen örnek cümleler ve çeviriler (scripts/*.mjs)
   data/verb_fixes.json    veri setinde eksik fiil formları
+  data/wiktionary_fixes.json, meaning_review.json  Wiktionary doğrulaması ve anlam incelemesi (scripts/verify_wiktionary.mjs, review_meanings.mjs)
   data/grammar.json       gramer konuları ve soruları
   grammar/, progress/     Gramer ve İlerleme sekmeleri
   chat/                   Konuşma sekmesi (yazılı sohbet)

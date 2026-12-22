@@ -1,6 +1,10 @@
 import raw from "./vocab.json";
 // Veri setinde eksik olan fiil formları; vocab.json yeniden üretilse de korunur.
 import verbFixes from "./verb_fixes.json";
+// Wiktionary ile doğrulanan anlamlar ve haben/sein: scripts/verify_wiktionary.mjs (CC BY-SA).
+import wiktionary from "./wiktionary_fixes.json";
+// Wiktionary ile uyuşmayan anlamların Claude ile yapılan incelemesi: scripts/review_meanings.mjs.
+import reviewed from "./meaning_review.json";
 // Veri setinde örneği olmayan kelimelerin cümleleri: scripts/gen_examples.mjs ile Claude (Pro) kullanılarak üretildi.
 import generated from "./examples.json";
 // A1–B1 örneklerinin Türkçe çevirileri: scripts/translate_examples.mjs ile Claude (Pro) kullanılarak yapıldı.
@@ -75,7 +79,19 @@ export function withExamples(
 const VERB_FIXES = verbFixes as Record<string, VerbForms>;
 const fixVerb = (w: Word): Word => (VERB_FIXES[w.id] ? { ...w, v: VERB_FIXES[w.id] } : w);
 
-export const WORDS = (raw as Word[]).map(fixVerb).map(modernizeVerb).map((w) => withExamples(w));
+const WIKTIONARY = wiktionary as Record<string, { tr?: string[]; v?: Pick<VerbForms, "aux" | "pf"> }>;
+const REVIEWED = reviewed as Record<string, string[]>;
+/** Anlamı yazar ve "doğrulanmadı" işaretini kaldırır; doğrulanan yardımcı fiil artık tahmin sayılmaz. */
+export function applyWiktionary(w: Word, fix = WIKTIONARY[w.id]): Word {
+  if (!fix) return w;
+  const out = { ...w };
+  if (fix.tr) { out.tr = fix.tr; delete out.u; }
+  if (fix.v && w.v) out.v = { ...w.v, ...fix.v, g: false };
+  return out;
+}
+
+export const WORDS = (raw as Word[]).map(fixVerb).map((w) => applyWiktionary(w))
+  .map((w) => applyWiktionary(w, REVIEWED[w.id] ? { tr: REVIEWED[w.id] } : undefined)).map(modernizeVerb).map((w) => withExamples(w));
 export const WORDS_BY_ID = new Map(WORDS.map((w) => [w.id, w]));
 
 export function displayLemma(w: Word): string {

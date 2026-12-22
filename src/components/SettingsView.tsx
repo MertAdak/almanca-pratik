@@ -5,6 +5,7 @@ import { MODEL_LABELS, MODEL_LABELS_PRO } from "../lib/claude";
 import { claudeCodeStatus, INSTALL_COMMAND } from "../lib/claudeCode";
 import { isWindows, KEY_STORE, TERMINAL } from "../lib/platform";
 import { browserKV, exportAll, importAll, type ClaudeModel, type Settings } from "../lib/storage";
+import { flush } from "../lib/db";
 
 interface PendingRestore { name: string; json: string; cards: number }
 
@@ -62,6 +63,7 @@ export function SettingsView(props: {
     const backupKey = importAll(browserKV, pending.json);
     // Eski yedekteki anahtar yalnızca bu bilgisayarda anahtar yoksa kullanılır.
     if (backupKey && !props.apiKey) await props.setApiKey(backupKey).catch(() => {});
+    await flush();
     location.reload();
   }
 

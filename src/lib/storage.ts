@@ -30,9 +30,17 @@ export interface KV {
   set(key: string, value: string): void;
 }
 
-export const browserKV: KV = {
+// Tarayıcıda localStorage; masaüstü uygulamasında açılışta SQLite ile değiştirilir (db.ts).
+let backend: KV = {
   get: (k) => localStorage.getItem(k),
   set: (k, v) => localStorage.setItem(k, v),
+};
+
+export const useBackend = (kv: KV) => { backend = kv; };
+
+export const browserKV: KV = {
+  get: (k) => backend.get(k),
+  set: (k, v) => backend.set(k, v),
 };
 
 export function memoryKV(): KV {
