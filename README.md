@@ -85,9 +85,9 @@ npm run tauri dev
 
 Sadece tarayıcıda denemek istersen: `npm run dev` ve http://localhost:1420.
 
-## Claude ile cümle kontrolü (isteğe bağlı)
+## Claude hesabını bağlama (isteğe bağlı)
 
-İki yol var; Ayarlar → Cümle kontrolü'nden seçilir.
+Cümle yaz, Konuşma ve Fiiller → Cümle dönüştürme Claude kullanır; hepsi aynı bağlantıyla çalışır. Uygulamanın geri kalanı Claude olmadan da çalışır. Herkes kendi hesabını bağlar. İki yol var; Ayarlar → Cümle kontrolü'nden seçilir.
 
 **Claude Pro üyeliği (Claude Code ile, ek ücret yok):** Bir kez Mac'te Terminal'de `curl -fsSL https://claude.ai/install.sh | bash`, Windows'ta PowerShell'de `irm https://claude.ai/install.ps1 | iex` ile Claude Code'u kur, sonra `claude` yazıp Pro hesabınla giriş yap. Uygulama cümleyi bu bilgisayardaki Claude Code'a (`claude -p`) verir; giriş bilgilerine dokunmaz. Pro kullanım sınırından yer, kontrol birkaç saniye sürer. Yalnızca kişisel kullanım içindir: başkasına verirsen her kişi kendi aboneliğiyle giriş yapmalı ya da API anahtarı kullanmalı.
 
@@ -97,6 +97,8 @@ Sadece tarayıcıda denemek istersen: `npm run dev` ve http://localhost:1420.
 2. Uygulamada Ayarlar → API anahtarı alanına yapıştır, modeli seç, Kaydet.
 
 Model seçenekleri (yaklaşık maliyet, cümle başına): Claude Opus 5.5 yaklaşık 1 sent, Claude Haiku 5.5 yaklaşık 0,03 sent. Anahtar macOS Anahtar Zinciri'nde ya da Windows Kimlik Bilgisi Yöneticisi'nde saklanır ("app.almancapratik.desktop" kaydı), yedeğe yazılmaz ve istekler doğrudan Anthropic'e gider. Eski sürümde ayarlara kaydedilmiş anahtar ilk açılışta oraya taşınır. Sadece tarayıcıda (`npm run dev`) çalışırken anahtar localStorage'da durur.
+
+**Bağlantıyı deneme:** Cümle yaz sekmesinde kısa bir Almanca cümle yaz ve **Kontrol et**'e bas. Birkaç saniye içinde düzeltme ya da onay gelirse bağlantı çalışıyordur. Hata çıkarsa Claude Pro yolunda terminalde `claude` yazıp giriş yaptığını, API yolunda anahtarı ve kredini kontrol et.
 
 ## Kelime verisini güncelleme
 
