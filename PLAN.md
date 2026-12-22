@@ -41,6 +41,9 @@ Ortak kural: her oyun 2–5 dakikalık bir tur, seçili seviyelerden kelime çek
 - [x] Sözlük sekmesi (Almanca/Türkçe/çekimli form arama, zorlanılanlar, elle kelime ekleme)
 - [x] Kartlarda, testte ve örnek cümlelerde seslendirme; yazma alanlarında ä ö ü ß tuşları
 - [x] Günlük planda Test ve gramer tekrarı adımları
+- [x] 1155 ek kelime (sık geçen ama eksik olanlar) ve eş/zıt anlamlı, kelime ailesi bağları
+- [ ] Türkçe anlam denetimi yarım kaldı: `node scripts/audit_meanings.mjs <klasör>` kaldığı yerden sürer (Windows: `~/almanca-pratik-denetim`)
+- [ ] telc C1 okuma ve dinleme metinleri (kullanıcı erteledi)
 
 ### 2b. Oyunlar (öncelik sırasıyla)
 

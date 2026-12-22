@@ -25,6 +25,7 @@ describe("üretilen örnekler", () => {
   });
   it("yüklenen üretilmiş örneklerde biçim cümlede geçiyor", () => {
     const gen = WORDS.filter((x) => x.exGen);
-    for (const x of gen) for (const e of x.ex ?? []) expect(e.form && e.de.includes(e.form)).toBe(true);
+    // Boşluklu biçim ayrılan fiildir ("steht zu"); parçaları cümlede ayrı durur.
+    for (const x of gen) for (const e of x.ex ?? []) expect(!!e.form && e.form.split(" ").every((p) => e.de.includes(p))).toBe(true);
   });
 });

@@ -1,4 +1,8 @@
 import raw from "./vocab.json";
+// Sık geçtiği hâlde ilk veri setinde olmayan kelimeler: scripts/gen_vocab.mjs (biçimler Wiktionary, anlam ve örnekler Claude).
+import extraWords from "./vocab_extra.json";
+// Eş/zıt anlamlılar ve kelime ailesi: scripts/build_relations.mjs (Wiktionary, CC BY-SA).
+import relations from "./relations.json";
 // Veri setinde eksik olan fiil formları; vocab.json yeniden üretilse de korunur.
 import verbFixes from "./verb_fixes.json";
 // Wiktionary ile doğrulanan anlamlar ve haben/sein: scripts/verify_wiktionary.mjs (CC BY-SA).
@@ -90,9 +94,29 @@ export function applyWiktionary(w: Word, fix = WIKTIONARY[w.id]): Word {
   return out;
 }
 
-export const WORDS = (raw as Word[]).map(fixVerb).map((w) => applyWiktionary(w))
+/** Ek kelimeleri kendi seviyelerine birer birer serpiştirir; sona eklenseler aylarca sıra gelmezdi. */
+export function mergeByLevel(base: Word[], extra: Word[]): Word[] {
+  const wait = new Map<string, Word[]>();
+  for (const w of extra) wait.set(w.lv, [...(wait.get(w.lv) ?? []), w]);
+  const out: Word[] = [];
+  for (const w of base) {
+    out.push(w);
+    const next = wait.get(w.lv)?.shift();
+    if (next) out.push(next);
+  }
+  return [...out, ...[...wait.values()].flat()];
+}
+
+export const WORDS = mergeByLevel(raw as Word[], extraWords as Word[]).map(fixVerb).map((w) => applyWiktionary(w))
   .map((w) => applyWiktionary(w, REVIEWED[w.id] ? { tr: REVIEWED[w.id] } : undefined)).map(modernizeVerb).map((w) => withExamples(w));
 export const WORDS_BY_ID = new Map(WORDS.map((w) => [w.id, w]));
+
+/** Kelimenin eş anlamlıları (s), zıtları (a) ve ailesi (f); hepsi uygulamadaki kelimeler. */
+export function relationsOf(id: string): { s: Word[]; a: Word[]; f: Word[] } {
+  const r = (relations as Record<string, { s?: string[]; a?: string[]; f?: string[] }>)[id] ?? {};
+  const get = (ids: string[] = []) => ids.map((i) => WORDS_BY_ID.get(i)).filter((w): w is Word => !!w);
+  return { s: get(r.s), a: get(r.a), f: get(r.f) };
+}
 
 export function displayLemma(w: Word): string {
   return w.p === "noun" && w.a ? `${w.a} ${w.l}` : w.l;

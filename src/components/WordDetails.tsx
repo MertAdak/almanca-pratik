@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { displayLemma, type Word } from "../data/vocab";
+import { displayLemma, relationsOf, type Word } from "../data/vocab";
 import { setMeaning } from "../lib/meanings";
 import { articlesOf } from "../lib/answer";
 import { Speak } from "./Speak";
@@ -47,6 +47,23 @@ function Meaning({ word }: { word: Word }) {
   );
 }
 
+/** Eş/zıt anlamlılar ve kelime ailesi, Türkçeleriyle. */
+function Relations({ word }: { word: Word }) {
+  const r = relationsOf(word.id);
+  const rows = ([["Eş anlamlı", r.s], ["Zıt anlamlı", r.a], ["Aynı aileden", r.f]] as const).filter(([, ws]) => ws.length);
+  if (!rows.length) return null;
+  return (
+    <dl className="relations small">
+      {rows.map(([label, ws]) => (
+        <div key={label}>
+          <dt className="muted">{label}</dt>
+          <dd>{ws.map((w) => <span key={w.id}><b lang="de" className={articleClass(w)}>{displayLemma(w)}</b> <span className="muted">{w.tr[0]}</span></span>)}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 /** `showMeaning` false: anlam zaten soru olarak gösterildiyse tekrar yazılmaz. */
 export function WordDetails({ word, showMeaning = true }: { word: Word; showMeaning?: boolean }) {
   return (
@@ -59,6 +76,7 @@ export function WordDetails({ word, showMeaning = true }: { word: Word; showMean
           {word.v.g ? <span className="badge">haben/sein tahmini</span> : null}
         </div>
       ) : null}
+      <Relations word={word} />
       {word.ex?.length ? (
         <ul className="examples">
           {word.ex.map((e) => (
