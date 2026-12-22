@@ -12,24 +12,28 @@ import { Quiz } from "./quiz/Quiz";
 import { Progress } from "./progress/Progress";
 import { resolveTheme } from "./lib/theme";
 import { useAppState } from "./lib/store";
+import { browserKV, load, save } from "./lib/storage";
 
 export type Tab = "home" | "review" | "quiz" | "verbs" | "write" | "chat" | "games" | "grammar" | "progress" | "settings";
-const TABS: [Tab, string][] = [
-  ["home", "Bugün"],
-  ["review", "Kartlar"],
-  ["quiz", "Test"],
-  ["verbs", "Fiiller"],
-  ["write", "Cümle yaz"],
-  ["chat", "Konuşma"],
-  ["games", "Oyunlar"],
-  ["grammar", "Gramer"],
-  ["progress", "İlerleme"],
-  ["settings", "Ayarlar"],
+/** Kenar çubuğu bölümleri; başlıksız olanlar en üstte ve en altta. */
+const SECTIONS: { title?: string; tabs: [Tab, string][] }[] = [
+  { tabs: [["home", "Bugün"]] },
+  { title: "Kelime", tabs: [["review", "Kartlar"], ["quiz", "Test"], ["games", "Oyunlar"]] },
+  { title: "Dilbilgisi", tabs: [["grammar", "Gramer"], ["verbs", "Fiiller"]] },
+  { title: "Yazma ve konuşma", tabs: [["write", "Cümle yaz"], ["chat", "Konuşma"]] },
+  { title: "Takip", tabs: [["progress", "İlerleme"], ["settings", "Ayarlar"]] },
 ];
 
 export default function App() {
   const app = useAppState();
   const [tab, setTab] = useState<Tab>("home");
+  // Kapatılan kenar çubuğu bölümleri hatırlanır; ilk açılışta hepsi açık.
+  const [closed, setClosed] = useState<string[]>(() => load(browserKV, "closedSections", []));
+  const toggle = (title: string) => {
+    const next = closed.includes(title) ? closed.filter((t) => t !== title) : [...closed, title];
+    save(browserKV, "closedSections", next);
+    setClosed(next);
+  };
   useEffect(() => { document.documentElement.dataset.cover = app.settings.cover; }, [app.settings.cover]);
   useEffect(() => {
     const dark = window.matchMedia("(prefers-color-scheme: dark)");
@@ -54,10 +58,18 @@ export default function App() {
     <div className="app">
       <nav className="rail" aria-label="Bölümler">
         <h1 className="brand">Almanca Pratik<small>TELC C1 yolunda</small></h1>
-        {TABS.map(([t, label]) => (
-          <button key={t} className={tab === t ? "active" : ""} aria-current={tab === t ? "page" : undefined} onClick={() => go(t)}>
-            {label}
-          </button>
+        {SECTIONS.map(({ title, tabs }) => (
+          <div className="group" key={title ?? tabs[0][0]} role="group" aria-label={title}>
+            {title ? (
+              <button className="section" aria-expanded={!closed.includes(title)} onClick={() => toggle(title)}>{title}</button>
+            ) : null}
+            {/* Kapalı bölümde de açık olan sekme görünür kalır. */}
+            {tabs.filter(([t]) => !title || !closed.includes(title) || t === tab).map(([t, label]) => (
+              <button key={t} className={tab === t ? "active" : ""} aria-current={tab === t ? "page" : undefined} onClick={() => go(t)}>
+                {label}
+              </button>
+            ))}
+          </div>
         ))}
         <div className="foot">{app.settings.levels.join(" · ")} seçili<br />Günde {app.settings.newPerDay} yeni kelime</div>
       </nav>

@@ -1,0 +1,4448 @@
+{
+ "akkusativ": {
+  "sections": [
+   {
+    "heading": "1. Akkusativ nedir, ne işe yarar?",
+    "text": "Almanca isimlerin önünde artikel denen küçük kelimeler bulunur. Artikel, ismin cinsiyetini (eril, dişil, nötr) ve cümledeki görevini gösterir. Belirli artikeller der, die, das; belirsiz artikeller ein ve eine'dir.\nCümlede eylemi yapan kişiye ya da şeye özne denir. Özne Nominativ (yalın hâl) ile kullanılır. Eylemden doğrudan etkilenen şeye ise nesne denir. Nesne Akkusativ (belirtme hâli) ile kullanılır. Bunu bulmak için fiile Türkçede 'kimi? neyi?', Almancada 'wen? was?' diye sorarsın.\nTürkçede belirli nesneye -i eki gelir: 'Kitabı okuyorum.' Almancada ismin sonu değişmez, onun yerine artikel değişir. İyi haber şu: Akkusativ'de yalnızca eril (der) isimlerin artikeli değişir. Dişil, nötr ve çoğul isimlerin artikeli aynı kalır.\nTürkçeden bir farkı daha var. Türkçede belirsiz nesne ek almaz: 'Bir köpek görüyorum.' Almancada ise eril isim belirsiz olsa bile artikeli değişir: ein yerine einen gelir.",
+    "table": [],
+    "examples": [
+     {
+      "de": "Der Hund ist klein.",
+      "tr": "Köpek küçük. (der Hund özne, Nominativ)"
+     },
+     {
+      "de": "Ich sehe den Hund.",
+      "tr": "Köpeği görüyorum. (den Hund nesne, Akkusativ)"
+     },
+     {
+      "de": "Ich sehe einen Hund.",
+      "tr": "Bir köpek görüyorum. (Türkçede ek yok, Almancada einen var)"
+     },
+     {
+      "de": "Ich sehe die Katze.",
+      "tr": "Kediyi görüyorum. (dişil, die değişmez)"
+     }
+    ]
+   },
+   {
+    "heading": "2. Artikel tablosu: Nominativ ve Akkusativ",
+    "text": "Aşağıdaki tabloyu ezberlersen konunun büyük kısmını çözmüş olursun. Sadece eril sütununa dikkat et, değişiklik yalnızca orada var.\nkein 'hiç, hiçbir' anlamına gelen olumsuzluk artikelidir ve ein ile tamamen aynı şekilde değişir: eril isimde Akkusativ'de keinen olur. ein'in çoğulu yoktur, ama kein'in çoğulu keine'dir.",
+    "table": [
+     [
+      "Hâl",
+      "Eril (der)",
+      "Dişil (die)",
+      "Nötr (das)",
+      "Çoğul"
+     ],
+     [
+      "Nominativ, belirli",
+      "der",
+      "die",
+      "das",
+      "die"
+     ],
+     [
+      "Akkusativ, belirli",
+      "den",
+      "die",
+      "das",
+      "die"
+     ],
+     [
+      "Nominativ, belirsiz",
+      "ein",
+      "eine",
+      "ein",
+      "-"
+     ],
+     [
+      "Akkusativ, belirsiz",
+      "einen",
+      "eine",
+      "ein",
+      "-"
+     ],
+     [
+      "Nominativ, olumsuz",
+      "kein",
+      "keine",
+      "kein",
+      "keine"
+     ],
+     [
+      "Akkusativ, olumsuz",
+      "keinen",
+      "keine",
+      "kein",
+      "keine"
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Ich kaufe einen Tisch.",
+      "tr": "Bir masa alıyorum. (der Tisch, eril)"
+     },
+     {
+      "de": "Ich kaufe eine Lampe.",
+      "tr": "Bir lamba alıyorum. (die Lampe, dişil)"
+     },
+     {
+      "de": "Ich kaufe ein Sofa.",
+      "tr": "Bir kanepe alıyorum. (das Sofa, nötr)"
+     },
+     {
+      "de": "Ich habe keinen Hunger.",
+      "tr": "Aç değilim. Kelimesi kelimesine: Hiç açlığım yok. (der Hunger, eril)"
+     },
+     {
+      "de": "Wir haben kein Auto.",
+      "tr": "Arabamız yok. (das Auto, nötr)"
+     }
+    ]
+   },
+   {
+    "heading": "3. Adım adım doğru artikeli bulmak",
+    "text": "Adım 1: Cümlenin fiilini bul.\nAdım 2: Özneyi bul. 'Kim yapıyor?' (wer?) sorusunun cevabı öznedir ve Nominativ olur. Özne her zaman der, ein, kein biçimindedir.\nAdım 3: Nesneyi bul. 'Kimi? Neyi?' (wen? was?) sorusunun cevabı nesnedir ve Akkusativ olur.\nAdım 4: Nesnenin cinsiyetini öğren. Cinsiyet kelimeyle birlikte ezberlenir, bu yüzden kelimeyi hep artikeliyle öğren: der Kaffee, die Suppe, das Kleid gibi. Eril ise der yerine den, ein yerine einen, kein yerine keinen yaz. Dişil, nötr ya da çoğulsa hiçbir şey değiştirme.",
+    "table": [
+     [
+      "Kelime",
+      "Cinsiyet",
+      "Akkusativ (belirli)",
+      "Akkusativ (belirsiz)"
+     ],
+     [
+      "der Bruder (erkek kardeş)",
+      "eril",
+      "den Bruder",
+      "einen Bruder"
+     ],
+     [
+      "der Kaffee (kahve)",
+      "eril",
+      "den Kaffee",
+      "einen Kaffee"
+     ],
+     [
+      "der Park (park)",
+      "eril",
+      "den Park",
+      "einen Park"
+     ],
+     [
+      "der Supermarkt (süpermarket)",
+      "eril",
+      "den Supermarkt",
+      "einen Supermarkt"
+     ],
+     [
+      "die Suppe (çorba)",
+      "dişil",
+      "die Suppe",
+      "eine Suppe"
+     ],
+     [
+      "die Zeit (zaman)",
+      "dişil",
+      "die Zeit",
+      "eine Zeit"
+     ],
+     [
+      "das Kleid (elbise)",
+      "nötr",
+      "das Kleid",
+      "ein Kleid"
+     ],
+     [
+      "das Buch (kitap)",
+      "nötr",
+      "das Buch",
+      "ein Buch"
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Was trinkst du? Ich trinke einen Tee.",
+      "tr": "Ne içiyorsun? Bir çay içiyorum. (der Tee, eril)"
+     },
+     {
+      "de": "Wen fragt der Lehrer? Der Lehrer fragt den Schüler.",
+      "tr": "Öğretmen kime soruyor? Öğretmen öğrenciye soruyor. (Almancada nesne Akkusativ)"
+     },
+     {
+      "de": "Die Frau liest ein Buch.",
+      "tr": "Kadın bir kitap okuyor. (die Frau özne, ein Buch nesne)"
+     }
+    ]
+   },
+   {
+    "heading": "4. Akkusativ isteyen fiiller, kalıplar ve edatlar",
+    "text": "A1 seviyesindeki fiillerin çoğu Akkusativ nesne alır: haben (sahip olmak), sehen (görmek), kaufen (satın almak), trinken (içmek), essen (yemek), nehmen (almak), lesen (okumak), brauchen (ihtiyaç duymak), suchen (aramak).\nÇok sık kullanılan bir kalıp da 'es gibt'tir, 'var' anlamına gelir. es gibt'ten sonra gelen isim her zaman Akkusativ olur.\nBazı edatlar (preposition, Türkçedeki 'için, -den geçerek' gibi kelimeler) kendilerinden sonra gelen ismi her zaman Akkusativ yapar: für (için), durch (içinden, -den geçerek), ohne (-sız, olmadan), gegen (karşı), um (etrafında). Bu edatlardan sonra fiil hangisi olursa olsun, sein (olmak) fiili olsa bile Akkusativ gelir.",
+    "table": [
+     [
+      "Edat",
+      "Anlamı",
+      "Örnek"
+     ],
+     [
+      "für",
+      "için",
+      "für den Freund"
+     ],
+     [
+      "durch",
+      "içinden, -den geçerek",
+      "durch den Wald"
+     ],
+     [
+      "ohne",
+      "olmadan",
+      "ohne den Hund"
+     ],
+     [
+      "gegen",
+      "karşı",
+      "gegen den Wind"
+     ],
+     [
+      "um",
+      "etrafında",
+      "um den Tisch"
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Hier gibt es einen Bahnhof.",
+      "tr": "Burada bir tren istasyonu var. (der Bahnhof)"
+     },
+     {
+      "de": "Die Blumen sind für den Lehrer.",
+      "tr": "Çiçekler öğretmen için. (sein fiili var ama für Akkusativ ister)"
+     },
+     {
+      "de": "Wir gehen durch den Wald.",
+      "tr": "Ormanın içinden yürüyoruz. (der Wald)"
+     },
+     {
+      "de": "Sie geht ohne den Hund spazieren.",
+      "tr": "Köpek olmadan yürüyüşe çıkıyor."
+     },
+     {
+      "de": "Ich brauche eine Tasche.",
+      "tr": "Bir çantaya ihtiyacım var. (die Tasche, değişmez)"
+     }
+    ]
+   },
+   {
+    "heading": "5. Karıştırılan durumlar",
+    "text": "Birinci tuzak: Cümlenin başındaki kelime her zaman özne değildir. Almancada nesne de başa gelebilir. Bu durumda bile Akkusativ kalır. Kimin eylemi yaptığına bak, kelimenin yerine bakma.\nİkinci tuzak: sein (olmak) ve heißen (adı olmak) fiilleri nesne almaz. 'Das ist ...' cümlesinde isim Nominativ kalır, yani der ve ein kullanılır.\nÜçüncü tuzak: dem ve einem Akkusativ değildir, Dativ (yönelme hâli) denen başka bir hâlin biçimleridir. Dativ'i mit (ile) gibi başka edatlar ister. Akkusativ'de eril biçimler sadece den, einen ve keinen'dir.",
+    "table": [
+     [
+      "Durum",
+      "Hâl",
+      "Örnek"
+     ],
+     [
+      "Eylemi yapan (özne)",
+      "Nominativ",
+      "Der Mann kommt."
+     ],
+     [
+      "Eylemden etkilenen (nesne)",
+      "Akkusativ",
+      "Ich sehe den Mann."
+     ],
+     [
+      "sein fiilinden sonra",
+      "Nominativ",
+      "Das ist ein Mann."
+     ],
+     [
+      "mit edatından sonra",
+      "Dativ",
+      "Ich fahre mit dem Bus."
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Den Film sehe ich heute.",
+      "tr": "Filmi bugün izliyorum. (den Film başta ama nesne)"
+     },
+     {
+      "de": "Der Lehrer fragt den Schüler. Den Schüler fragt der Lehrer.",
+      "tr": "İki cümle de: Öğretmen öğrenciye soruyor."
+     },
+     {
+      "de": "Das ist ein Hund. Der Hund heißt Bello.",
+      "tr": "Bu bir köpek. Köpeğin adı Bello. (ikisi de Nominativ)"
+     },
+     {
+      "de": "Das Kind spielt mit einem Ball.",
+      "tr": "Çocuk bir topla oynuyor. (mit, Dativ ister: einem)"
+     }
+    ]
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "Ich habe ein Sohn.",
+    "right": "Ich habe einen Sohn.",
+    "why": "der Sohn eril ve haben fiilinin nesnesi. Eril isim Akkusativ'de ein değil einen alır. Türkçede belirsiz nesne ek almadığı için bu değişiklik unutuluyor."
+   },
+   {
+    "wrong": "Den Lehrer kommt heute.",
+    "right": "Der Lehrer kommt heute.",
+    "why": "Gelen kişi öğretmen, yani özne. Özne her zaman Nominativ olur. den yalnızca nesne için kullanılır."
+   },
+   {
+    "wrong": "Ich kaufe einen Lampe.",
+    "right": "Ich kaufe eine Lampe.",
+    "why": "die Lampe dişil. Akkusativ'de sadece eril isimler değişir, dişil isim eine olarak kalır."
+   },
+   {
+    "wrong": "Wir gehen durch dem Wald.",
+    "right": "Wir gehen durch den Wald.",
+    "why": "durch her zaman Akkusativ ister. dem Dativ biçimidir, Akkusativ değildir."
+   },
+   {
+    "wrong": "Ich habe keine Hunger.",
+    "right": "Ich habe keinen Hunger.",
+    "why": "der Hunger eril. kein de ein gibi değişir ve eril isimde Akkusativ'de keinen olur. keine dişil ve çoğul isimler içindir."
+   }
+  ],
+  "summary": [
+   "Özne (wer?) Nominativ olur, fiilin doğrudan nesnesi (wen? was?) Akkusativ olur.",
+   "Akkusativ'de sadece eril isimler değişir: der yerine den, ein yerine einen, kein yerine keinen gelir.",
+   "Dişil (die, eine, keine), nötr (das, ein, kein) ve çoğul (die, keine) aynı kalır.",
+   "haben, sehen, kaufen, trinken, nehmen gibi fiiller ve es gibt kalıbı Akkusativ ister.",
+   "für, durch, ohne, gegen, um edatlarından sonra hep Akkusativ gelir, sein fiili olsa bile.",
+   "Kelimeleri hep artikeliyle ezberle, çünkü doğru biçimi seçmek için cinsiyeti bilmen gerekir."
+  ]
+ },
+ "modal": {
+  "sections": [
+   {
+    "heading": "1. Modal fiiller nedir, ne işe yarar?",
+    "text": "Modal fiiller (Modalverben), başka bir fiilin anlamını değiştiren yardımcı fiillerdir. Bir işi yapabildiğimizi, yapmak zorunda olduğumuzu, yapmamıza izin olduğunu ya da yapmak istediğimizi bunlarla söyleriz. Almancada A1 seviyesinde öğrenilen modal fiiller şunlardır: können, müssen, dürfen, sollen, wollen, mögen ve bunun kibar hali olan möchten.\nTürkçede bu anlamları çoğu zaman fiile ek getirerek veririz: yüz-ebil-mek, git-meli-sin, gel-mek zorunda. Almancada ise ek yoktur. Onun yerine ayrı bir modal fiil kullanılır, asıl fiil de mastar halinde cümlenin sonuna gider. Mastar (Infinitiv), fiilin sözlükte görünen, genellikle -en ile biten temel halidir: kochen, schwimmen, gehen.",
+    "table": [
+     [
+      "Modal fiil",
+      "Temel anlamı",
+      "Türkçe karşılığı"
+     ],
+     [
+      "können",
+      "yetenek, olanak",
+      "-ebilmek"
+     ],
+     [
+      "müssen",
+      "zorunluluk",
+      "-mek zorunda olmak, -meli"
+     ],
+     [
+      "dürfen",
+      "izin",
+      "-mesine izin olmak; nicht dürfen: yasak"
+     ],
+     [
+      "sollen",
+      "başkasının isteği, tavsiyesi, görev",
+      "-mesi gerekmek (biri öyle söylüyor)"
+     ],
+     [
+      "wollen",
+      "güçlü istek, plan",
+      "istemek, niyetinde olmak"
+     ],
+     [
+      "mögen",
+      "sevmek, hoşlanmak",
+      "sevmek"
+     ],
+     [
+      "möchten",
+      "kibar istek",
+      "-mek istiyorum (rica ederim)"
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Ich kann gut tanzen.",
+      "tr": "İyi dans edebilirim."
+     },
+     {
+      "de": "Du musst jetzt aufstehen.",
+      "tr": "Şimdi kalkman lazım."
+     },
+     {
+      "de": "Darf ich hier sitzen?",
+      "tr": "Buraya oturabilir miyim? (izin var mı?)"
+     },
+     {
+      "de": "Wir wollen im Sommer nach Spanien fahren.",
+      "tr": "Yazın İspanya'ya gitmek istiyoruz."
+     },
+     {
+      "de": "Ich möchte einen Kaffee trinken.",
+      "tr": "Bir kahve içmek istiyorum."
+     }
+    ]
+   },
+   {
+    "heading": "2. Çekim: modal fiil özneye göre değişir",
+    "text": "Çekim (Konjugation), fiilin özneye göre (ich, du, er...) şekil değiştirmesidir. Özne, işi yapan kişidir. Cümlede yalnızca modal fiil çekilir, asıl fiil hep mastar olarak kalır.\nModal fiillerin iki önemli özelliği var. Birincisi: ich ve er/sie/es halleri tamamen aynıdır ve sonlarına ek almazlar (ich kann, er kann; ich muss, er muss). İkincisi: tekil şahıslarda (ich, du, er/sie/es) kökteki sesli harf çoğu zaman değişir: können olur kann, dürfen olur darf, wollen olur will. Yalnızca sollen'de bu değişiklik olmaz.\nÇoğul şahıslarda (wir, ihr, sie/Sie) fiil mastar haline benzer. wir ve sie/Sie halleri mastarla aynıdır (wir können), ihr hali ise -t ile biter (ihr könnt). Kibar hitap Sie (siz) her zaman sie (onlar) ile aynı çekimi alır.",
+    "table": [
+     [
+      "Özne",
+      "können",
+      "müssen",
+      "dürfen",
+      "sollen",
+      "wollen",
+      "mögen",
+      "möchten"
+     ],
+     [
+      "ich",
+      "kann",
+      "muss",
+      "darf",
+      "soll",
+      "will",
+      "mag",
+      "möchte"
+     ],
+     [
+      "du",
+      "kannst",
+      "musst",
+      "darfst",
+      "sollst",
+      "willst",
+      "magst",
+      "möchtest"
+     ],
+     [
+      "er / sie / es / man",
+      "kann",
+      "muss",
+      "darf",
+      "soll",
+      "will",
+      "mag",
+      "möchte"
+     ],
+     [
+      "wir",
+      "können",
+      "müssen",
+      "dürfen",
+      "sollen",
+      "wollen",
+      "mögen",
+      "möchten"
+     ],
+     [
+      "ihr",
+      "könnt",
+      "müsst",
+      "dürft",
+      "sollt",
+      "wollt",
+      "mögt",
+      "möchtet"
+     ],
+     [
+      "sie / Sie",
+      "können",
+      "müssen",
+      "dürfen",
+      "sollen",
+      "wollen",
+      "mögen",
+      "möchten"
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Ich darf heute lange fernsehen.",
+      "tr": "Bugün uzun süre televizyon izleyebilirim (izin var)."
+     },
+     {
+      "de": "Sie will Lehrerin werden.",
+      "tr": "O (kadın) öğretmen olmak istiyor."
+     },
+     {
+      "de": "Ihr müsst die Hausaufgaben machen.",
+      "tr": "Ödevleri yapmak zorundasınız."
+     },
+     {
+      "de": "Meine Eltern können nicht schwimmen.",
+      "tr": "Annemle babam yüzemez."
+     },
+     {
+      "de": "Magst du Musik?",
+      "tr": "Müziği sever misin?"
+     }
+    ]
+   },
+   {
+    "heading": "3. Cümle nasıl kurulur? Adım adım",
+    "text": "Düz cümlede kural şudur: çekimli modal fiil ikinci sıraya, asıl fiil mastar olarak en sona gider. Aradaki her şey (zaman, yer, nesne, nicht) bu iki fiilin arasında kalır. Bu yapıya Almancada Satzklammer (cümle kıskacı) denir, çünkü iki fiil cümleyi iki uçtan sıkıştırır.\nAdımlar: 1) Özneyi seç (ich). 2) Modal fiili özneye göre çek ve ikinci sıraya koy (kann). 3) Diğer bilgileri ekle (heute, gut, Deutsch). 4) Asıl fiili değiştirmeden, mastar haliyle sona koy (sprechen). Asıl fiile ek eklenmez, zu kullanılmaz, geçmiş zaman hali (gekocht gibi) de yazılmaz.\nCümle zamanla ya da yerle başlarsa da modal fiil ikinci sırada kalır, özne onun arkasına geçer: Heute muss ich arbeiten. Evet/hayır sorusunda modal fiil başa gelir: Kannst du das Fenster öffnen? Soru kelimesiyle (wann, wo, was) başlayan soruda soru kelimesi birinci, modal fiil ikinci sıradadır.",
+    "table": [
+     [
+      "1. sıra",
+      "2. sıra (modal, çekimli)",
+      "Orta kısım",
+      "Son (mastar)"
+     ],
+     [
+      "Ich",
+      "kann",
+      "sehr gut Deutsch",
+      "sprechen."
+     ],
+     [
+      "Heute",
+      "muss",
+      "ich lange",
+      "arbeiten."
+     ],
+     [
+      "Wann",
+      "musst",
+      "du morgen",
+      "arbeiten?"
+     ],
+     [
+      "-",
+      "Kannst",
+      "du das Fenster",
+      "öffnen?"
+     ],
+     [
+      "Man",
+      "darf",
+      "hier nicht",
+      "parken."
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Ich kann morgen nicht arbeiten.",
+      "tr": "Yarın çalışamam."
+     },
+     {
+      "de": "Heute muss ich früh schlafen.",
+      "tr": "Bugün erken uyumak zorundayım."
+     },
+     {
+      "de": "Kannst du das Fenster öffnen?",
+      "tr": "Pencereyi açabilir misin?"
+     },
+     {
+      "de": "Wo kann man hier Brot kaufen?",
+      "tr": "Burada nereden ekmek alınabilir?"
+     },
+     {
+      "de": "Wollt ihr mit uns essen?",
+      "tr": "Bizimle yemek yemek ister misiniz?"
+     }
+    ]
+   },
+   {
+    "heading": "4. Anlam ayrıntıları ve sık kalıplar",
+    "text": "können iki anlam taşır: bir şeyi yapmayı bilmek (Ich kann kochen) ve bir şeyin mümkün olması (Ich kann heute nicht kommen, Zeit habe ich nicht gibi). Kibar ricada da çok kullanılır: Können Sie mir helfen?\nsollen, isteğin konuşan kişiden değil başka birinden geldiğini gösterir. Doktor, öğretmen, patron ya da annen bir şey söylediyse sollen kullanılır: Mein Lehrer sagt, ich soll mehr lesen. müssen ise kesin bir zorunluluk ya da kişinin kendi hissettiği gereklilik içindir.\nwollen güçlü bir istek, plan ya da hayaldir. Biraz sert duyulabileceği için birinden bir şey isterken kibar olan möchten tercih edilir: Ich möchte bitte ein Wasser. mögen genellikle bir isimle kullanılır ve sevmek anlamına gelir: Ich mag Katzen.\nman kalıbı: man (insan, kişi) genel kurallar için kullanılır ve er/sie/es gibi çekilir: man darf, man muss, man kann. Tabelalarda ve kurallarda çok görürsün: Im Museum darf man nicht fotografieren.",
+    "table": [],
+    "examples": [
+     {
+      "de": "Mein Lehrer sagt, ich soll mehr lesen.",
+      "tr": "Öğretmenim daha çok okumam gerektiğini söylüyor."
+     },
+     {
+      "de": "Können Sie mir bitte helfen?",
+      "tr": "Bana yardım edebilir misiniz lütfen?"
+     },
+     {
+      "de": "Im Museum darf man nicht fotografieren.",
+      "tr": "Müzede fotoğraf çekmek yasak."
+     },
+     {
+      "de": "Ich mag Katzen.",
+      "tr": "Kedileri severim."
+     },
+     {
+      "de": "Ich möchte bitte ein Wasser.",
+      "tr": "Bir su rica ediyorum."
+     }
+    ]
+   },
+   {
+    "heading": "5. Karıştırılan konular: müssen nicht ile nicht dürfen",
+    "text": "Türk öğrencilerin en çok karıştırdığı nokta olumsuz haldir. müssen nicht (nicht müssen) yasak demek değildir. Anlamı: zorunda değilsin, istersen yaparsın, istemezsen yapmazsın. Türkçedeki -mek zorunda değilsin, gerek yok ifadesine karşılık gelir.\nnicht dürfen ise yasak anlamına gelir: izin yok, yapamazsın. Türkçede -mek yasak, -meyeceksin diye çevrilir. Yani kural şöyle: gerek yok diyorsan müssen nicht, yasak diyorsan dürfen nicht.\nsollen ile müssen de karışır. müssen kesin zorunluluk ya da durumun gerektirdiği şeydir (Der Zug fährt gleich, ich muss los gibi durumlar). sollen ise başka birinin isteği ya da tavsiyesidir. wollen ile möchten aynı anlamdadır, ama möchten daha kibardır.",
+    "table": [
+     [
+      "İfade",
+      "Anlamı",
+      "Örnek",
+      "Türkçesi"
+     ],
+     [
+      "müssen",
+      "zorunlu",
+      "Du musst warten.",
+      "Beklemek zorundasın."
+     ],
+     [
+      "nicht müssen",
+      "zorunlu değil, gerek yok",
+      "Du musst nicht warten.",
+      "Beklemek zorunda değilsin."
+     ],
+     [
+      "dürfen",
+      "izinli",
+      "Du darfst hier spielen.",
+      "Burada oynayabilirsin."
+     ],
+     [
+      "nicht dürfen",
+      "yasak",
+      "Du darfst hier nicht spielen.",
+      "Burada oynaman yasak."
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Ihr müsst morgen nicht arbeiten, es ist Sonntag.",
+      "tr": "Yarın çalışmak zorunda değilsiniz, pazar."
+     },
+     {
+      "de": "Ihr dürft hier nicht spielen.",
+      "tr": "Burada oynamanız yasak."
+     },
+     {
+      "de": "Der Chef sagt, wir sollen pünktlich sein.",
+      "tr": "Şef, dakik olmamız gerektiğini söylüyor."
+     },
+     {
+      "de": "Ich will ein neues Handy kaufen.",
+      "tr": "Yeni bir telefon almak istiyorum (planım bu)."
+     }
+    ]
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "Ich kann gut singe.",
+    "right": "Ich kann gut singen.",
+    "why": "Modal fiil zaten özneye göre çekildi. Sondaki asıl fiil hiç değişmez, sözlükteki -en ile biten mastar haliyle kalır. singe, singt veya gesungen yazılmaz."
+   },
+   {
+    "wrong": "Er kannt Deutsch sprechen.",
+    "right": "Er kann Deutsch sprechen.",
+    "why": "Modal fiillerde er/sie/es hali ich haliyle aynıdır ve sonuna -t eklenmez: ich kann, er kann; ich muss, er muss; ich will, er will."
+   },
+   {
+    "wrong": "Ich muss gehen nach Hause.",
+    "right": "Ich muss nach Hause gehen.",
+    "why": "Asıl fiil cümlenin en sonuna gider. Zaman, yer ve nesne gibi bilgiler modal fiil ile mastarın arasına yerleşir."
+   },
+   {
+    "wrong": "Du darfst morgen nicht arbeiten. (zorunda değilsin demek istenirken)",
+    "right": "Du musst morgen nicht arbeiten.",
+    "why": "nicht dürfen yasak anlamına gelir. Zorunda değilsin, gerek yok demek için nicht müssen kullanılır."
+   },
+   {
+    "wrong": "Ich muss zu arbeiten.",
+    "right": "Ich muss arbeiten.",
+    "why": "Modal fiillerden sonra gelen mastarın önüne zu konmaz. Modal fiil ile mastar doğrudan bağlanır."
+   }
+  ],
+  "summary": [
+   "Modal fiiller (können, müssen, dürfen, sollen, wollen, mögen/möchten) yetenek, zorunluluk, izin, tavsiye ve istek anlatır.",
+   "Düz cümlede çekimli modal fiil ikinci sırada, asıl fiil mastar halinde en sondadır. Evet/hayır sorusunda modal fiil başa geçer.",
+   "ich ve er/sie/es halleri aynıdır ve -t almaz (ich kann, er kann). Tekilde kök sesli harfi çoğu zaman değişir (sollen hariç). ihr hali -t ile biter (ihr könnt).",
+   "Asıl fiil hiç değişmez: zu almaz, çekilmez, geçmiş zaman haline girmez.",
+   "müssen nicht zorunda değil, gerek yok demektir. nicht dürfen ise yasak demektir.",
+   "sollen başkasının isteği ya da tavsiyesidir. möchten, wollen'ın kibar halidir. mögen çoğunlukla bir isimle sevmek anlamında kullanılır."
+  ]
+ },
+ "v2": {
+  "sections": [
+   {
+    "heading": "1. V2 kuralı nedir, ne işe yarar?",
+    "text": "Almanca düz cümlede (soru olmayan, normal bildirme cümlesi) çekimli fiil her zaman ikinci öğedir. Buna kısaca V2 kuralı denir: V fiil (Verb) demektir, 2 ise ikinci yer demektir. Çekimli fiil, özneye göre eki değişmiş fiildir: ich lerne, du lernst, er lernt gibi.\nTürkçede fiil genelde cümlenin sonundadır: \"Ben her gün Almanca öğreniyorum.\" Almancada ise fiil sona gitmez, ikinci yerde durur: \"Ich lerne jeden Tag Deutsch.\" Türk öğrencilerin en çok zorlandığı nokta budur.\nDikkat: \"öğe\" tek kelime demek değildir. Birlikte anlam taşıyan bir kelime grubu tek öğe sayılır. \"Am Montag\" (pazartesi günü), \"nach dem Essen\" (yemekten sonra), \"meine Schwester\" (kız kardeşim) ikişer üçer kelimedir ama her biri tek öğedir. Yani fiilden önce kaç kelime olduğuna değil, kaç öğe olduğuna bakılır: fiilden önce tam olarak bir öğe bulunur.",
+    "table": [
+     [
+      "Dil",
+      "Cümle",
+      "Fiilin yeri"
+     ],
+     [
+      "Türkçe",
+      "Ben her gün Almanca öğreniyorum.",
+      "sonda"
+     ],
+     [
+      "Almanca",
+      "Ich lerne jeden Tag Deutsch.",
+      "ikinci öğe"
+     ],
+     [
+      "Almanca",
+      "Jeden Tag lerne ich Deutsch.",
+      "yine ikinci öğe"
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Ich wohne in Hamburg.",
+      "tr": "Hamburg'da oturuyorum."
+     },
+     {
+      "de": "Meine Schwester arbeitet in einer Bank.",
+      "tr": "Kız kardeşim bir bankada çalışıyor."
+     },
+     {
+      "de": "Am Montag arbeitet meine Schwester nicht.",
+      "tr": "Pazartesi günü kız kardeşim çalışmıyor."
+     },
+     {
+      "de": "Wir trinken jeden Morgen Tee.",
+      "tr": "Her sabah çay içeriz."
+     }
+    ]
+   },
+   {
+    "heading": "2. Düz cümle adım adım nasıl kurulur?",
+    "text": "Birinci adım: Fiili özneye göre çek. Örneğin özne \"er\" ise \"spielen\" fiili \"spielt\" olur.\nİkinci adım: Birinci yere tek bir öğe koy. Bu çoğu zaman öznedir, ama zaman ya da yer ifadesi de olabilir.\nÜçüncü adım: Çekimli fiili ikinci yere koy.\nDördüncü adım: Özne birinci yerde değilse, fiilden hemen sonra gelir. Geri kalan öğeler (nesne, zaman, yer) bundan sonra sıralanır.\nAynı cümleyi farklı öğelerle başlatabilirsin; anlam aynı kalır, sadece vurgu değişir. Değişmeyen tek şey fiilin ikinci yerde olmasıdır.",
+    "table": [
+     [
+      "1. yer",
+      "2. yer (çekimli fiil)",
+      "Özne (1. yerde değilse)",
+      "Geri kalan"
+     ],
+     [
+      "Er",
+      "spielt",
+      "-",
+      "am Samstag Fußball."
+     ],
+     [
+      "Am Samstag",
+      "spielt",
+      "er",
+      "Fußball."
+     ],
+     [
+      "Fußball",
+      "spielt",
+      "er",
+      "am Samstag."
+     ],
+     [
+      "In Berlin",
+      "wohnt",
+      "meine Tante.",
+      "-"
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Er spielt am Samstag Fußball.",
+      "tr": "O cumartesi futbol oynuyor."
+     },
+     {
+      "de": "Am Samstag spielt er Fußball.",
+      "tr": "Cumartesi o futbol oynuyor."
+     },
+     {
+      "de": "In Berlin wohnt meine Tante.",
+      "tr": "Teyzem Berlin'de oturuyor."
+     },
+     {
+      "de": "Ich trinke morgens Kaffee.",
+      "tr": "Sabahları kahve içerim."
+     }
+    ]
+   },
+   {
+    "heading": "3. Cümle zaman ya da yer ile başlarsa: devrik yapı",
+    "text": "Cümleye zaman (heute, morgen, am Montag, um neun Uhr) ya da yer (hier, in Köln) ile başlarsan birinci yer dolmuş olur. Fiil yine ikinci yere gelir ve özne fiilin arkasına geçer. Buna devrik yapı (Almanca: Inversion) denir. Sıra şöyledir: zaman/yer + fiil + özne + geri kalan.\nFiil, birinci yerdeki zaman ifadesine göre değil, özneye göre çekilir. \"Um neun Uhr beginnt der Unterricht\" cümlesinde özne \"der Unterricht\"tır (tekil, er gibi), bu yüzden fiil \"beginnt\" olur. Özne çoğulsa fiil de çoğul olur: \"Am Abend kommen meine Freunde.\"\nÖzne zaten birinci yerdeyse zaman ifadesi fiilden sonra gelir: \"Ich trinke jeden Morgen Kaffee.\" Zaman ifadesini Türkçedeki gibi özne ile fiilin arasına koyamazsın.",
+    "table": [
+     [
+      "Zaman / yer ifadesi",
+      "Anlamı",
+      "Örnek başlangıç"
+     ],
+     [
+      "heute / morgen",
+      "bugün / yarın",
+      "Morgen fahre ich ..."
+     ],
+     [
+      "am Montag",
+      "pazartesi günü",
+      "Am Montag hat sie ..."
+     ],
+     [
+      "um acht Uhr",
+      "saat sekizde",
+      "Um acht Uhr frühstücken wir ..."
+     ],
+     [
+      "im Sommer",
+      "yazın",
+      "Im Sommer fahren wir ..."
+     ],
+     [
+      "nach der Arbeit",
+      "işten sonra",
+      "Nach der Arbeit kocht er ..."
+     ],
+     [
+      "hier / in Köln",
+      "burada / Köln'de",
+      "In Köln wohnt ..."
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Morgen hat sie Geburtstag.",
+      "tr": "Yarın onun doğum günü."
+     },
+     {
+      "de": "Um neun Uhr beginnt der Unterricht.",
+      "tr": "Ders saat dokuzda başlıyor."
+     },
+     {
+      "de": "Im Sommer fahren wir ans Meer.",
+      "tr": "Yazın denize gideriz."
+     },
+     {
+      "de": "Nach der Arbeit kocht meine Mutter.",
+      "tr": "İşten sonra annem yemek yapar."
+     },
+     {
+      "de": "Hier wohnt mein Freund.",
+      "tr": "Arkadaşım burada oturuyor."
+     }
+    ]
+   },
+   {
+    "heading": "4. Soru cümlelerinde fiilin yeri",
+    "text": "W-soruları (Wo, Was, Wann, Woher, Wie gibi \"W\" ile başlayan soru kelimeleriyle kurulan sorular) da V2 kuralına uyar: soru kelimesi birinci yerde, çekimli fiil ikinci yerde, özne fiilden sonradır.\nEvet/hayır soruları (cevabı \"ja\" ya da \"nein\" olan sorular) farklıdır: burada soru kelimesi yoktur ve çekimli fiil en başa, birinci yere gelir. Özne hemen arkasından gelir. Türkçedeki \"mı/mi\" ekinin görevini Almancada fiilin başa gelmesi üstlenir.\nFiil başa gelse de özneye göre çekilir: du ile -st, ihr ile -t eki alır. \"Trinkst du ...?\", \"Habt ihr ...?\" gibi.",
+    "table": [
+     [
+      "Cümle türü",
+      "Yapı",
+      "Örnek"
+     ],
+     [
+      "Düz cümle",
+      "öğe + fiil + ...",
+      "Du spielst Gitarre."
+     ],
+     [
+      "W-sorusu",
+      "W-kelime + fiil + özne + ...",
+      "Was spielst du?"
+     ],
+     [
+      "Evet/hayır sorusu",
+      "fiil + özne + ...",
+      "Spielst du Gitarre?"
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Woher kommt ihr?",
+      "tr": "Nerelisiniz? (Nereden geliyorsunuz?)"
+     },
+     {
+      "de": "Wann beginnt der Film?",
+      "tr": "Film ne zaman başlıyor?"
+     },
+     {
+      "de": "Was machst du heute?",
+      "tr": "Bugün ne yapıyorsun?"
+     },
+     {
+      "de": "Hast du Zeit?",
+      "tr": "Vaktin var mı?"
+     },
+     {
+      "de": "Kommt sie aus der Türkei?",
+      "tr": "O Türkiye'den mi geliyor?"
+     }
+    ]
+   },
+   {
+    "heading": "5. İki cümleyi bağlarken: denn, aber ile deshalb farkı",
+    "text": "Bazı bağlaçlar (iki cümleyi birleştiren kelimeler) yer saymaz. Bunlara \"sıfırıncı yer\" bağlaçları denir: und (ve), aber (ama), oder (veya), denn (çünkü), sondern (aksine). Bu kelimeden sonra normal düz cümle başlar: özne + fiil. Özneyi atlamadan yazmalısın.\nBazı kelimeler ise birinci yeri kendisi doldurur: deshalb (bu yüzden), dann (sonra), danach (ondan sonra), trotzdem (yine de). Bunlar zaman ifadesi gibi davranır: arkasından hemen fiil, sonra özne gelir.\nAkılda tutmak için: denn ve aber sonrası \"ich bin\", deshalb ve dann sonrası \"bin ich\" sırası.",
+    "table": [
+     [
+      "Kelime",
+      "Anlamı",
+      "Yer sayar mı?",
+      "Sonraki sıra",
+      "Örnek"
+     ],
+     [
+      "und / oder",
+      "ve / veya",
+      "hayır",
+      "özne + fiil",
+      "und mein Bruder trinkt Kaffee"
+     ],
+     [
+      "aber",
+      "ama",
+      "hayır",
+      "özne + fiil",
+      "aber sie ist fit"
+     ],
+     [
+      "denn",
+      "çünkü",
+      "hayır",
+      "özne + fiil",
+      "denn ich arbeite heute"
+     ],
+     [
+      "deshalb",
+      "bu yüzden",
+      "evet",
+      "fiil + özne",
+      "deshalb esse ich jetzt"
+     ],
+     [
+      "dann",
+      "sonra",
+      "evet",
+      "fiil + özne",
+      "dann spielen wir"
+     ],
+     [
+      "trotzdem",
+      "yine de",
+      "evet",
+      "fiil + özne",
+      "trotzdem arbeitet sie"
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Ich habe keine Zeit, denn ich arbeite heute.",
+      "tr": "Vaktim yok, çünkü bugün çalışıyorum."
+     },
+     {
+      "de": "Sie ist alt, aber sie ist fit.",
+      "tr": "O yaşlı, ama formda."
+     },
+     {
+      "de": "Ich habe Hunger, deshalb esse ich jetzt.",
+      "tr": "Acıktım, bu yüzden şimdi yemek yiyorum."
+     },
+     {
+      "de": "Wir lernen zuerst, dann spielen wir.",
+      "tr": "Önce ders çalışıyoruz, sonra oynuyoruz."
+     },
+     {
+      "de": "Sie ist müde, trotzdem arbeitet sie.",
+      "tr": "Yorgun, yine de çalışıyor."
+     }
+    ]
+   },
+   {
+    "heading": "6. İki parçalı fiiller ve karıştırılan durumlar",
+    "text": "Bazı fiiller iki parçalıdır, örneğin spazieren gehen (yürüyüşe çıkmak), aufstehen (kalkmak) ya da können (yapabilmek) + başka bir fiil. Bu durumda yalnızca çekimli parça ikinci yere gelir, diğer parça cümlenin sonuna gider. Kural bozulmaz: çekimli fiil yine ikinci öğedir.\nDevrik yapıda da aynı şey geçerlidir: zaman ifadesi + çekimli fiil + özne + ... + son parça.\nKarıştırma: \"weil\" (çünkü) ve \"dass\" (ki) gibi bağlaçlardan sonra fiil sona gider (yan cümle). Bu A1'in ileri bir konusudur; şimdilik bil yeter ki \"denn\" ile \"weil\" aynı anlama gelse de fiilin yeri farklıdır. V2 kuralı ana cümle (tek başına durabilen cümle) için geçerlidir.",
+    "table": [
+     [
+      "1. yer",
+      "Çekimli fiil",
+      "Özne / orta kısım",
+      "Son parça"
+     ],
+     [
+      "Ich",
+      "stehe",
+      "um sieben Uhr",
+      "auf."
+     ],
+     [
+      "Am Sonntag",
+      "gehen",
+      "meine Eltern",
+      "spazieren."
+     ],
+     [
+      "Heute",
+      "kann",
+      "ich nicht",
+      "kommen."
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Ich stehe um sieben Uhr auf.",
+      "tr": "Saat yedide kalkarım."
+     },
+     {
+      "de": "Am Sonntag gehen meine Eltern spazieren.",
+      "tr": "Pazar günü annemle babam yürüyüşe çıkar."
+     },
+     {
+      "de": "Heute kann ich nicht kommen.",
+      "tr": "Bugün gelemem."
+     },
+     {
+      "de": "Ich komme nicht, weil ich krank bin.",
+      "tr": "Gelmiyorum, çünkü hastayım. (weil ile fiil sonda)"
+     }
+    ]
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "Morgen ich fahre nach Berlin.",
+    "right": "Morgen fahre ich nach Berlin.",
+    "why": "Morgen birinci yeri doldurur. Fiil ikinci yere gelir, özne fiilin arkasına geçer. Fiilden önce iki öğe olamaz."
+   },
+   {
+    "wrong": "Ich jeden Morgen Kaffee trinke.",
+    "right": "Ich trinke jeden Morgen Kaffee.",
+    "why": "Türkçedeki gibi fiil sona konmuş. Almanca düz cümlede çekimli fiil ikinci öğedir, zaman ifadesi fiilden sonra gelir."
+   },
+   {
+    "wrong": "Du hast Zeit?",
+    "right": "Hast du Zeit?",
+    "why": "Evet/hayır sorusunda çekimli fiil başa gelir, özne arkasından gelir. Türkçedeki mı/mi ekinin karşılığı bu sıradır."
+   },
+   {
+    "wrong": "Es regnet, deshalb ich bleibe zu Hause.",
+    "right": "Es regnet, deshalb bleibe ich zu Hause.",
+    "why": "deshalb birinci yeri doldurur. Bu yüzden arkasından hemen fiil, sonra özne gelir."
+   },
+   {
+    "wrong": "Ich komme nicht, denn bin ich krank.",
+    "right": "Ich komme nicht, denn ich bin krank.",
+    "why": "denn yer saymaz. Arkasından normal düz cümle gelir: önce özne, sonra fiil. Özne de atlanmaz."
+   }
+  ],
+  "summary": [
+   "Düz cümlede çekimli fiil her zaman ikinci öğedir. Öğe tek kelime olmayabilir: am Montag, nach dem Essen, die Schule tek öğedir.",
+   "Cümle zaman ya da yer ile başlarsa sıra şöyledir: zaman/yer + fiil + özne. Fiil, birinci yerdeki ifadeye göre değil, özneye göre çekilir.",
+   "Özne baştaysa zaman ifadesi fiilden sonra gelir: Ich trinke jeden Morgen Kaffee.",
+   "W-sorularında soru kelimesi + fiil + özne gelir. Evet/hayır sorularında fiil en başa gelir.",
+   "und, aber, oder, denn, sondern yer saymaz, arkasından özne + fiil gelir. deshalb, dann, trotzdem ise birinci yeri doldurur, arkasından fiil + özne gelir.",
+   "İki parçalı fiillerde çekimli parça ikinci yerde durur, diğer parça sona gider: Am Sonntag gehen wir spazieren."
+  ]
+ },
+ "dativ": {
+  "sections": [
+   {
+    "heading": "1. Dativ nedir, ne işe yarar?",
+    "text": "Almancada isimler cümledeki görevlerine göre dört hale girer. Bunlara durum (Kasus) denir. Dativ bu durumlardan biridir ve en çok \"kime?\" ya da \"neye?\" sorusunun cevabını gösterir. Örneğin \"Adama bir kitap veriyorum\" cümlesinde kitabı alan kişi, yani \"adama\", Almancada Dativ olur.\nTürkçede bu görevi çoğunlukla -e/-a eki (yönelme hali) yapar: adama, kadına, çocuğa. Almancada ise ismin kendisi pek değişmez, önündeki artikel değişir. Artikel, ismin önüne gelen der, die, das, ein gibi küçük kelimedir. Mesela der Mann (adam) Dativ'de dem Mann (adama) olur.\nDativ'i üç durumda kullanırsın: 1) Dolaylı nesnede, yani bir şeyi alan ya da bir eylemden etkilenen kişide. 2) mit, nach, aus, zu, von, bei, seit gibi belirli edatlardan sonra. Edat, Türkçedeki \"ile, -den, -e doğru\" gibi ilişki kuran kelimedir. 3) helfen, danken, gefallen gibi Dativ isteyen fiillerle.",
+    "table": [],
+    "examples": [
+     {
+      "de": "Ich gebe dem Mann einen Apfel.",
+      "tr": "Adama bir elma veriyorum."
+     },
+     {
+      "de": "Ich helfe meinem Bruder.",
+      "tr": "Erkek kardeşime yardım ediyorum."
+     },
+     {
+      "de": "Wir fahren mit dem Zug.",
+      "tr": "Trenle gidiyoruz."
+     },
+     {
+      "de": "Sie wohnt bei ihrer Tante.",
+      "tr": "Teyzesinin yanında kalıyor."
+     }
+    ]
+   },
+   {
+    "heading": "2. Nasıl kurulur: artikeller adım adım",
+    "text": "Adım 1: İsmin cinsiyetini bul. Almancada her ismin bir cinsiyeti vardır: eril (maskulin, der), dişil (feminin, die), nötr (neutrum, das). Çoğulda hepsi die olur.\nAdım 2: Cümlede Dativ gerektiren bir sebep olup olmadığına bak: \"kime?\" sorusu, bir Dativ edatı ya da bir Dativ fiili.\nAdım 3: Artikeli aşağıdaki tabloya göre değiştir. Kolay hatırlama yolu: eril ve nötr isimlerde Dativ artikeli -m ile biter (dem, einem, meinem). Dişil isimlerde -r ile biter (der, einer, meiner). Çoğulda -n ile biter (den, meinen).\nAdım 4: Çoğulda ismin sonuna da -n ekle: die Kinder olur den Kindern, die Freunde olur den Freunden. Çoğul zaten -n ya da -s ile bitiyorsa ek gelmez: die Frauen olur den Frauen, die Autos olur den Autos.\nDikkat: Dişil isimlerde Dativ artikeli \"der\" olur. Bu, erilin yalın halindeki der ile aynı görünür ama farklı bir şeydir. die Frau, Dativ'de der Frau olur.",
+    "table": [
+     [
+      "Cinsiyet",
+      "Yalın hal (Nominativ)",
+      "Dativ belirli",
+      "Dativ belirsiz",
+      "Dativ mein / dein"
+     ],
+     [
+      "Eril",
+      "der Mann",
+      "dem Mann",
+      "einem Mann",
+      "meinem / deinem Mann"
+     ],
+     [
+      "Dişil",
+      "die Frau",
+      "der Frau",
+      "einer Frau",
+      "meiner / deiner Frau"
+     ],
+     [
+      "Nötr",
+      "das Kind",
+      "dem Kind",
+      "einem Kind",
+      "meinem / deinem Kind"
+     ],
+     [
+      "Çoğul",
+      "die Kinder",
+      "den Kindern",
+      "(yok) Kindern",
+      "meinen / deinen Kindern"
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Ich zeige der Lehrerin mein Heft.",
+      "tr": "Öğretmene (kadın) defterimi gösteriyorum."
+     },
+     {
+      "de": "Das Auto gehört meiner Schwester.",
+      "tr": "Araba kız kardeşime ait."
+     },
+     {
+      "de": "Er spricht mit einem Freund.",
+      "tr": "Bir arkadaşıyla konuşuyor."
+     },
+     {
+      "de": "Ich spiele mit meinen Freunden Fußball.",
+      "tr": "Arkadaşlarımla futbol oynuyorum."
+     },
+     {
+      "de": "Wir bringen dem Baby ein Spielzeug.",
+      "tr": "Bebeğe bir oyuncak getiriyoruz."
+     }
+    ]
+   },
+   {
+    "heading": "3. Şahıs zamirleri Dativ'de",
+    "text": "Şahıs zamiri ben, sen, o gibi kelimelerdir. Bu zamirler de Dativ'de şekil değiştirir ve Türkçedeki \"bana, sana, ona\" anlamına gelir.\nAkkusativ ile karıştırmamak için tabloyu karşılaştırarak öğren. Akkusativ, \"kimi? neyi?\" sorusuna cevap veren durumdur (beni, seni). Dativ ise \"kime?\" sorusuna cevap verir (bana, sana).\nÖzellikle ich-mich-mir ve du-dich-dir üçlülerini iyi ayır. Dativ fiilleri ve Dativ edatlarından sonra her zaman son sütundaki şekli kullanırsın.",
+    "table": [
+     [
+      "Yalın hal",
+      "Akkusativ (kimi?)",
+      "Dativ (kime?)",
+      "Türkçe (Dativ)"
+     ],
+     [
+      "ich",
+      "mich",
+      "mir",
+      "bana"
+     ],
+     [
+      "du",
+      "dich",
+      "dir",
+      "sana"
+     ],
+     [
+      "er",
+      "ihn",
+      "ihm",
+      "ona (erkek)"
+     ],
+     [
+      "sie",
+      "sie",
+      "ihr",
+      "ona (kadın)"
+     ],
+     [
+      "es",
+      "es",
+      "ihm",
+      "ona (nötr)"
+     ],
+     [
+      "wir",
+      "uns",
+      "uns",
+      "bize"
+     ],
+     [
+      "ihr",
+      "euch",
+      "euch",
+      "size (siz hepiniz)"
+     ],
+     [
+      "sie (çoğul)",
+      "sie",
+      "ihnen",
+      "onlara"
+     ],
+     [
+      "Sie (nezaket)",
+      "Sie",
+      "Ihnen",
+      "size (resmi)"
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Kannst du mir helfen?",
+      "tr": "Bana yardım edebilir misin?"
+     },
+     {
+      "de": "Ich danke dir.",
+      "tr": "Sana teşekkür ederim."
+     },
+     {
+      "de": "Wie geht es Ihnen?",
+      "tr": "Nasılsınız? (Kelimesi kelimesine: Size nasıl gidiyor?)"
+     },
+     {
+      "de": "Die Schuhe passen ihm nicht.",
+      "tr": "Ayakkabılar ona olmuyor."
+     },
+     {
+      "de": "Wir kommen mit euch.",
+      "tr": "Sizinle geliyoruz."
+     }
+    ]
+   },
+   {
+    "heading": "4. Her zaman Dativ isteyen edatlar",
+    "text": "Şu yedi edattan sonra gelen isim her zaman Dativ olur: mit, nach, aus, zu, von, bei, seit. Bunları ezberlemek için bir cümle gibi sırayla tekrar edebilirsin. Cümlede ne kadar hareket olursa olsun bu kural değişmez.\nBazı edatlar artikelle birleşir: zu dem olur zum, zu der olur zur, bei dem olur beim, von dem olur vom. Konuşmada ve yazıda bu kısa şekiller çok daha yaygındır.\nÜlke isimlerinin çoğu artikelsiz kullanılır: aus Deutschland, nach Italien. Ama bazı ülkeler artikellidir: die Türkei, die Schweiz (dişil), die USA (çoğul). Bunlarla aus ve von'dan sonra Dativ artikeli gelir: aus der Türkei. Böyle ülkelere gitmeyi anlatırken nach yerine in die kullanılır: in die Türkei.\nnach kelimesinin iki anlamı vardır: \"-e doğru\" (nach Berlin) ve \"-den sonra\" (nach dem Frühstück). seit ise \"-den beri\" demektir ve süre anlatır: seit einem Monat, seit zwei Jahren.",
+    "table": [
+     [
+      "Edat",
+      "Anlamı",
+      "Örnek"
+     ],
+     [
+      "mit",
+      "ile",
+      "mit dem Auto (arabayla)"
+     ],
+     [
+      "nach",
+      "-e (şehir/ülke), -den sonra",
+      "nach Wien, nach der Arbeit"
+     ],
+     [
+      "aus",
+      "-den (içinden, kökeni)",
+      "aus der Türkei, aus dem Haus"
+     ],
+     [
+      "zu",
+      "-e, -in yanına (kişi/yer)",
+      "zum Arzt, zur Schule"
+     ],
+     [
+      "von",
+      "-den (kimden, nereden)",
+      "von meiner Mutter, vom Bahnhof"
+     ],
+     [
+      "bei",
+      "-in yanında, -de",
+      "beim Arzt, bei meinen Eltern"
+     ],
+     [
+      "seit",
+      "-den beri",
+      "seit einem Monat, seit einer Woche"
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Sie kommt aus der Türkei.",
+      "tr": "O Türkiye'den geliyor."
+     },
+     {
+      "de": "Ich gehe zum Arzt und danach zur Apotheke.",
+      "tr": "Doktora, sonra da eczaneye gidiyorum."
+     },
+     {
+      "de": "Nach dem Unterricht gehe ich nach Hause.",
+      "tr": "Dersten sonra eve gidiyorum."
+     },
+     {
+      "de": "Seit einer Woche lerne ich jeden Tag Deutsch.",
+      "tr": "Bir haftadır her gün Almanca çalışıyorum."
+     },
+     {
+      "de": "Ich bekomme einen Brief von meiner Freundin.",
+      "tr": "Kız arkadaşımdan bir mektup alıyorum."
+     }
+    ]
+   },
+   {
+    "heading": "5. Dativ isteyen fiiller ve iki nesneli fiiller",
+    "text": "Bazı fiillerin nesnesi her zaman Dativ olur. A2 seviyesinde en önemlileri şunlardır: helfen (yardım etmek), danken (teşekkür etmek), gefallen (hoşuna gitmek), gehören (ait olmak), antworten (cevap vermek), gratulieren (tebrik etmek), schmecken (tadı hoşuna gitmek), passen (uymak, olmak).\nTürkçe burada sana yardımcı olur: \"birine yardım etmek\", \"birine teşekkür etmek\", \"birine cevap vermek\" Türkçede de -e ekiyle kurulur. Almancada da bu kişiler Dativ olur.\ngefallen fiiline dikkat: Türkçedeki \"hoşuma gidiyor\" gibi çalışır. Beğenilen şey cümlenin öznesidir, beğenen kişi Dativ'dir. \"Bu şehir hoşuma gidiyor\" cümlesi Almancada Die Stadt gefällt mir olur. \"Ben\" burada özne değildir.\ngeben (vermek), schenken (hediye etmek), zeigen (göstermek), bringen (getirmek), erklären (açıklamak) gibi fiillerin iki nesnesi vardır. Bir şeyi alan kişi Dativ olur, verilen şey ise Akkusativ olur. İki nesne de isimse genellikle önce Dativ, sonra Akkusativ gelir.",
+    "table": [
+     [
+      "Fiil",
+      "Türkçe",
+      "Örnek"
+     ],
+     [
+      "helfen",
+      "yardım etmek",
+      "Ich helfe dem Nachbarn."
+     ],
+     [
+      "danken",
+      "teşekkür etmek",
+      "Wir danken der Ärztin."
+     ],
+     [
+      "gefallen",
+      "hoşuna gitmek",
+      "Der Film gefällt uns."
+     ],
+     [
+      "gehören",
+      "ait olmak",
+      "Das Handy gehört mir."
+     ],
+     [
+      "antworten",
+      "cevap vermek",
+      "Er antwortet seinem Vater."
+     ],
+     [
+      "schmecken",
+      "tadı hoşuna gitmek",
+      "Die Suppe schmeckt dem Kind."
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Ich gratuliere dir zum Geburtstag.",
+      "tr": "Doğum gününü kutlarım."
+     },
+     {
+      "de": "Die Stadt gefällt mir sehr.",
+      "tr": "Şehir çok hoşuma gidiyor."
+     },
+     {
+      "de": "Ich schenke meinem Vater eine Uhr.",
+      "tr": "Babama bir saat hediye ediyorum."
+     },
+     {
+      "de": "Die Lehrerin erklärt den Schülern die Aufgabe.",
+      "tr": "Öğretmen öğrencilere ödevi açıklıyor."
+     },
+     {
+      "de": "Kannst du deiner Oma die Fotos zeigen?",
+      "tr": "Fotoğrafları büyükannene gösterebilir misin?"
+     }
+    ]
+   },
+   {
+    "heading": "6. Karıştırılan konular: Akkusativ, wo/wohin, zu Hause / nach Hause",
+    "text": "Akkusativ ile Dativ farkı: Akkusativ doğrudan etkilenen nesnedir (\"kimi? neyi?\"), Dativ ise dolaylı nesnedir (\"kime?\"). Ich sehe den Mann (adamı görüyorum) Akkusativ'dir, Ich helfe dem Mann (adama yardım ediyorum) Dativ'dir. Eril isimlerde fark açıkça görünür: den ve dem.\nin, an, auf gibi edatlar bazen Dativ, bazen Akkusativ ister. Bunlara iki yönlü edatlar (Wechselpräpositionen) denir. \"Nerede?\" (wo?) sorusunda Dativ, \"nereye?\" (wohin?) sorusunda Akkusativ gelir. Ama mit, nach, aus, zu, von, bei, seit için böyle bir seçim yoktur: bunlar her zaman Dativ ister.\nzu Hause \"evde\" demektir ve bir yerde bulunmayı anlatır. nach Hause ise \"eve\" demektir ve yönü anlatır. Bu iki kalıp sabittir, Hause kelimesinin sonundaki -e eski bir Dativ ekidir.",
+    "table": [
+     [
+      "Soru",
+      "Durum",
+      "Örnek",
+      "Türkçe"
+     ],
+     [
+      "kimi? neyi?",
+      "Akkusativ",
+      "Ich besuche den Freund.",
+      "Arkadaşı ziyaret ediyorum."
+     ],
+     [
+      "kime?",
+      "Dativ",
+      "Ich helfe dem Freund.",
+      "Arkadaşa yardım ediyorum."
+     ],
+     [
+      "wo? (nerede?)",
+      "Dativ",
+      "Ich bin in der Schule.",
+      "Okuldayım."
+     ],
+     [
+      "wohin? (nereye?)",
+      "Akkusativ",
+      "Ich gehe in die Schule.",
+      "Okula gidiyorum."
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Ich bin heute zu Hause.",
+      "tr": "Bugün evdeyim."
+     },
+     {
+      "de": "Um sechs Uhr gehe ich nach Hause.",
+      "tr": "Saat altıda eve gidiyorum."
+     },
+     {
+      "de": "Das Buch liegt auf dem Tisch.",
+      "tr": "Kitap masanın üstünde duruyor."
+     },
+     {
+      "de": "Ich lege das Buch auf den Tisch.",
+      "tr": "Kitabı masanın üstüne koyuyorum."
+     }
+    ]
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "Ich helfe dich.",
+    "right": "Ich helfe dir.",
+    "why": "helfen her zaman Dativ ister. dich Akkusativ'dir (seni), dir ise Dativ'dir (sana). Türkçede de \"sana yardım ediyorum\" deriz."
+   },
+   {
+    "wrong": "Ich fahre mit die U-Bahn.",
+    "right": "Ich fahre mit der U-Bahn.",
+    "why": "mit her zaman Dativ ister. die U-Bahn dişildir ve dişil isimlerin Dativ artikeli der olur."
+   },
+   {
+    "wrong": "Ich komme aus Türkei.",
+    "right": "Ich komme aus der Türkei.",
+    "why": "Türkei artikelli (dişil) bir ülke adıdır. aus'tan sonra Dativ artikeli der kullanılmalıdır."
+   },
+   {
+    "wrong": "Ich spiele mit meinen Freunde.",
+    "right": "Ich spiele mit meinen Freunden.",
+    "why": "Dativ çoğulda isme de -n eklenir. Bu ek yalnızca çoğul zaten -n veya -s ile bitiyorsa gelmez."
+   },
+   {
+    "wrong": "Ich gefalle die Stadt.",
+    "right": "Die Stadt gefällt mir.",
+    "why": "gefallen fiili Türkçedeki \"hoşuna gitmek\" gibi çalışır. Beğenilen şey öznedir, beğenen kişi Dativ olur. Ich gefalle cümlesi \"ben (birinin) hoşuna gidiyorum\" anlamına gelir."
+   }
+  ],
+  "summary": [
+   "Dativ çoğunlukla \"kime?\" sorusunun cevabıdır, Türkçedeki -e/-a ekine benzer.",
+   "Artikeller: eril ve nötr isimlerde dem / einem / meinem, dişil isimlerde der / einer / meiner, çoğulda den / meinen olur ve isme -n eklenir.",
+   "Zamirler: mir, dir, ihm, ihr, ihm, uns, euch, ihnen, Ihnen.",
+   "mit, nach, aus, zu, von, bei, seit her zaman Dativ ister. Kısa şekiller: zum, zur, beim, vom.",
+   "helfen, danken, gefallen, gehören, antworten, gratulieren, schmecken ve passen Dativ ister. gefallen ile beğenen kişi Dativ olur.",
+   "geben, schenken ve zeigen gibi fiillerde alan kişi Dativ, verilen şey Akkusativ olur."
+  ]
+ },
+ "wechsel": {
+  "sections": [
+   {
+    "heading": "1. Wechselpräpositionen nedir, ne işe yarar?",
+    "text": "Präposition (edat), bir ismin önüne gelip yer, yön veya zaman bildiren küçük kelimedir: in (içinde), auf (üstünde) gibi. Almancada bazı edatlar her zaman aynı hali (Kasus) ister. Bazıları ise duruma göre iki farklı hal alabilir. Bu ikinci gruba Wechselpräpositionen denir. Wechsel kelimesi 'değişim' demektir.\nBu grupta 9 edat var: in, an, auf, über, unter, vor, hinter, neben, zwischen. Hepsi bir şeyin nerede olduğunu ya da nereye gittiğini anlatır.\nTürkçede bu farkı ismin sonuna gelen ekle yaparız. 'Mutfağa gidiyorum' derken -a ekini (yönelme), 'Mutfaktayım' derken -ta ekini (bulunma) kullanırız. Almancada ise ek yerine artikel (der, die, das) değişir. Yönelme (-e/-a) için Akkusativ, bulunma (-de/-da) için Dativ kullanılır.",
+    "table": [
+     [
+      "Edat",
+      "Anlamı (konum)",
+      "Türkçe örnek"
+     ],
+     [
+      "in",
+      "içinde / içine",
+      "odada, odaya"
+     ],
+     [
+      "an",
+      "yanında, kenarında (dikey yüzeyde) / -e",
+      "duvarda, duvara"
+     ],
+     [
+      "auf",
+      "üstünde (yatay yüzeyde) / üstüne",
+      "masanın üstünde, masanın üstüne"
+     ],
+     [
+      "über",
+      "üstünde (değmeden, havada) / üstüne",
+      "yatağın üstünde (asılı)"
+     ],
+     [
+      "unter",
+      "altında / altına",
+      "sandalyenin altında"
+     ],
+     [
+      "vor",
+      "önünde / önüne",
+      "evin önünde"
+     ],
+     [
+      "hinter",
+      "arkasında / arkasına",
+      "evin arkasında"
+     ],
+     [
+      "neben",
+      "yanında / yanına",
+      "dolabın yanında"
+     ],
+     [
+      "zwischen",
+      "arasında / arasına",
+      "iki evin arasında"
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Ich gehe in das Zimmer.",
+      "tr": "Odaya gidiyorum. (yön: nereye?)"
+     },
+     {
+      "de": "Ich bin in dem Zimmer. / Ich bin im Zimmer.",
+      "tr": "Odadayım. (konum: nerede?)"
+     },
+     {
+      "de": "Er geht in den Garten.",
+      "tr": "Bahçeye gidiyor."
+     },
+     {
+      "de": "Er arbeitet in dem Garten.",
+      "tr": "Bahçede çalışıyor."
+     }
+    ]
+   },
+   {
+    "heading": "2. Temel kural: Wohin? mi, Wo? mu?",
+    "text": "Kararı vermek için cümleye bir soru sor. Wohin? 'nereye?' demektir. Bir şey bir yerden başka bir yere gidiyorsa veya konuyorsa cevap Wohin? sorusudur ve Akkusativ kullanılır.\nWo? 'nerede?' demektir. Bir şey bir yerde duruyorsa, oluyorsa, bekliyorsa cevap Wo? sorusudur ve Dativ kullanılır.\nKolay yöntem şu: Cümleyi Türkçeye çevir. Yer kelimesi -e/-a ekini alıyorsa Akkusativ, -de/-da ekini alıyorsa Dativ kullan. 'Kitabı rafa koyuyor' -a eki alır, yani Akkusativ. 'Kitap rafta duruyor' -ta eki alır, yani Dativ.",
+    "table": [
+     [
+      "Soru",
+      "Türkçe karşılığı",
+      "Anlam",
+      "Kasus"
+     ],
+     [
+      "Wohin?",
+      "nereye? (-e/-a)",
+      "hareket, hedef, yer değiştirme",
+      "Akkusativ"
+     ],
+     [
+      "Wo?",
+      "nerede? (-de/-da)",
+      "sabit konum, bir yerde olmak",
+      "Dativ"
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Wohin legst du den Schlüssel? Auf den Schrank.",
+      "tr": "Anahtarı nereye koyuyorsun? Dolabın üstüne."
+     },
+     {
+      "de": "Wo liegt der Schlüssel? Auf dem Schrank.",
+      "tr": "Anahtar nerede duruyor? Dolabın üstünde."
+     },
+     {
+      "de": "Wohin fährst du? In die Stadt.",
+      "tr": "Nereye gidiyorsun (araçla)? Şehre."
+     },
+     {
+      "de": "Wo wohnst du? In der Stadt.",
+      "tr": "Nerede oturuyorsun? Şehirde."
+     }
+    ]
+   },
+   {
+    "heading": "3. Nasıl kurulur? Adım adım",
+    "text": "Adım 1: Fiile bak. Hareket veya koyma mı anlatıyor (gehen, fahren, legen, stellen), yoksa durma mı (sein, liegen, stehen, wohnen)?\nAdım 2: Wohin? veya Wo? sorusunu sor ve hali seç: Wohin ise Akkusativ, Wo ise Dativ.\nAdım 3: İsmin cinsiyetini bul: der (eril, maskulin), die (dişil, feminin), das (nötr, neutral) veya çoğul.\nAdım 4: Aşağıdaki tablodan doğru artikeli al. Dikkat: dişil isimlerde Dativ artikeli der olur. Eril ve nötr isimlerde Dativ artikeli dem olur. Çoğul Dativde isme ayrıca -n eklenir (ismin sonunda zaten -n veya -s yoksa).\nAdım 5: Bazı edatlar artikelle birleşir: in dem yerine im, in das yerine ins, an dem yerine am, an das yerine ans denir. Yani im gördüğünde içinde dem, ins gördüğünde içinde das olduğunu bil.",
+    "table": [
+     [
+      "",
+      "maskulin (der)",
+      "feminin (die)",
+      "neutral (das)",
+      "Plural (die)"
+     ],
+     [
+      "Akkusativ (wohin?)",
+      "den / einen",
+      "die / eine",
+      "das / ein",
+      "die"
+     ],
+     [
+      "Dativ (wo?)",
+      "dem / einem",
+      "der / einer",
+      "dem / einem",
+      "den (+n)"
+     ],
+     [
+      "Kaynaşma",
+      "in dem = im, an dem = am",
+      "yok",
+      "in das = ins, an das = ans",
+      "yok"
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Er zieht in eine Wohnung. Er wohnt in einer Wohnung.",
+      "tr": "Bir daireye taşınıyor. Bir dairede oturuyor."
+     },
+     {
+      "de": "Ich gehe ins Bad. Ich bin im Bad.",
+      "tr": "Banyoya gidiyorum. Banyodayım."
+     },
+     {
+      "de": "Die Bücher liegen auf den Stühlen.",
+      "tr": "Kitaplar sandalyelerin üstünde duruyor. (çoğul Dativ: den Stühlen)"
+     },
+     {
+      "de": "Ich stelle die Lampe zwischen das Sofa und das Regal.",
+      "tr": "Lambayı kanepeyle rafın arasına koyuyorum."
+     },
+     {
+      "de": "Die Lampe steht zwischen dem Sofa und dem Regal.",
+      "tr": "Lamba kanepeyle rafın arasında duruyor."
+     }
+    ]
+   },
+   {
+    "heading": "4. Fiil çiftleri: legen/liegen, stellen/stehen, setzen/sitzen, hängen",
+    "text": "Bu konuda en çok yardım eden şey fiil çiftleridir. Her çiftte bir fiil 'koymak' (hareket, Akkusativ), diğeri 'durmak' (konum, Dativ) anlamındadır.\nlegen bir şeyi yatırarak koymaktır, liegen yatık durmaktır. stellen bir şeyi dik koymaktır, stehen dik durmaktır. setzen birini oturtmaktır (sich setzen: oturmak, yerine geçmek), sitzen oturur durumda olmaktır.\nhängen fiili iki anlamda da aynıdır: 'asmak' anlamında Akkusativ, 'asılı durmak' anlamında Dativ ister. Burada fiile değil, cümlenin anlamına bak: Biri bir şeyi asıyorsa nesne vardır ve Akkusativ kullanılır. Şey zaten asılıysa Dativ kullanılır.",
+    "table": [
+     [
+      "Koymak (wohin? + Akkusativ)",
+      "Durmak (wo? + Dativ)"
+     ],
+     [
+      "legen: Ich lege das Handy auf den Schreibtisch.",
+      "liegen: Das Handy liegt auf dem Schreibtisch."
+     ],
+     [
+      "stellen: Ich stelle die Flasche in den Kühlschrank.",
+      "stehen: Die Flasche steht im Kühlschrank."
+     ],
+     [
+      "setzen: Sie setzt das Kind auf den Stuhl.",
+      "sitzen: Das Kind sitzt auf dem Stuhl."
+     ],
+     [
+      "hängen (asmak): Ich hänge die Jacke in den Schrank.",
+      "hängen (asılı olmak): Die Jacke hängt im Schrank."
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Ich lege das Handy auf den Schreibtisch.",
+      "tr": "Telefonu çalışma masasının üstüne koyuyorum."
+     },
+     {
+      "de": "Die Flasche steht im Kühlschrank.",
+      "tr": "Şişe buzdolabında duruyor."
+     },
+     {
+      "de": "Ich setze mich auf das Sofa.",
+      "tr": "Kanepeye oturuyorum."
+     },
+     {
+      "de": "Ich hänge die Jacke in den Schrank.",
+      "tr": "Ceketi dolaba asıyorum."
+     },
+     {
+      "de": "Die Lampe hängt über dem Bett.",
+      "tr": "Lamba yatağın üstünde asılı."
+     }
+    ]
+   },
+   {
+    "heading": "5. Ayrıntılar, istisnalar ve sık kalıplar",
+    "text": "Her hareket fiili Akkusativ istemez. Hareket tek bir yerin içinde oluyorsa ve bir hedef yoksa Wo? sorusu sorulur ve Dativ kullanılır. Türkçede de aynıdır: 'parka koşuyor' (hedef) ile 'parkta koşuyor' (yerin içinde) farklıdır.\nBuluşmak, beklemek, oturmak (yaşamak), çalışmak gibi fiiller bir yerde olan bir şeyi anlatır. sich treffen, warten, wohnen, arbeiten fiilleriyle bu edatlar Dativ alır.\nZaman bildirirken an, in ve vor her zaman Dativ alır: am Montag (pazartesi günü), im Sommer (yazın), vor einer Woche (bir hafta önce).\nBazı fiiller sabit bir edatla kullanılır ve hali her zaman aynıdır. Bunlarda Wo?/Wohin? sorusu işe yaramaz, kalıbı ezberlemek gerekir: denken an + Akkusativ, sprechen über + Akkusativ, warten auf + Akkusativ, Angst haben vor + Dativ.",
+    "table": [
+     [
+      "Kalıp",
+      "Kasus",
+      "Örnek"
+     ],
+     [
+      "laufen/spielen in (yerin içinde)",
+      "Dativ",
+      "Er läuft im Park."
+     ],
+     [
+      "sich treffen / warten vor",
+      "Dativ",
+      "Wir warten vor der Schule."
+     ],
+     [
+      "am / im / vor (zaman)",
+      "Dativ",
+      "Am Montag habe ich frei."
+     ],
+     [
+      "denken an",
+      "Akkusativ",
+      "Ich denke an meine Familie."
+     ],
+     [
+      "warten auf",
+      "Akkusativ",
+      "Ich warte auf den Bus."
+     ],
+     [
+      "Angst haben vor",
+      "Dativ",
+      "Das Kind hat Angst vor dem Hund."
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Er läuft in den Park.",
+      "tr": "Parka koşuyor. (hedef: wohin?)"
+     },
+     {
+      "de": "Er läuft im Park.",
+      "tr": "Parkta koşuyor. (yerin içinde: wo?)"
+     },
+     {
+      "de": "Wir treffen uns vor der Schule.",
+      "tr": "Okulun önünde buluşuyoruz."
+     },
+     {
+      "de": "Im Sommer fahren wir in die Türkei.",
+      "tr": "Yazın Türkiye'ye gidiyoruz."
+     },
+     {
+      "de": "Wir sprechen über den Urlaub.",
+      "tr": "Tatil hakkında konuşuyoruz."
+     }
+    ]
+   },
+   {
+    "heading": "6. Karıştırılan konular: sabit halli edatlar",
+    "text": "Wechselpräpositionen dışındaki edatların çoğu her zaman tek bir hal ister. Bunlarda hareket olsa da olmasa da hal değişmez.\naus, bei, mit, nach, seit, von, zu her zaman Dativ ister. Örneğin zu bir yön bildirir ama yine de Dativ alır: zu dem Arzt yerine zum Arzt, zu der Schule yerine zur Schule denir.\ndurch, für, gegen, ohne, um her zaman Akkusativ ister.\nYani Wo?/Wohin? kuralını sadece şu 9 edatla kullan: in, an, auf, über, unter, vor, hinter, neben, zwischen.",
+    "table": [
+     [
+      "Grup",
+      "Edatlar",
+      "Kasus"
+     ],
+     [
+      "Wechselpräpositionen",
+      "in, an, auf, über, unter, vor, hinter, neben, zwischen",
+      "wohin? Akkusativ / wo? Dativ"
+     ],
+     [
+      "Sadece Dativ",
+      "aus, bei, mit, nach, seit, von, zu",
+      "her zaman Dativ"
+     ],
+     [
+      "Sadece Akkusativ",
+      "durch, für, gegen, ohne, um",
+      "her zaman Akkusativ"
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Ich gehe zum Arzt.",
+      "tr": "Doktora gidiyorum. (zu: yön olsa da Dativ)"
+     },
+     {
+      "de": "Er kommt aus dem Haus.",
+      "tr": "Evden çıkıyor. (aus: her zaman Dativ)"
+     },
+     {
+      "de": "Wir gehen durch den Park.",
+      "tr": "Parkın içinden geçiyoruz. (durch: her zaman Akkusativ)"
+     },
+     {
+      "de": "Ich fahre nach Berlin.",
+      "tr": "Berlin'e gidiyorum. (nach: şehir ve ülke adlarıyla, Dativ)"
+     }
+    ]
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "Ich gehe in der Schule.",
+    "right": "Ich gehe in die Schule.",
+    "why": "gehen burada bir hedefe gitmeyi anlatır (Wohin? Okula). Hedef olduğu için Akkusativ gerekir. Dişil isimde Akkusativ artikeli die'dir, der Dativ'dir."
+   },
+   {
+    "wrong": "Das Handy liegt auf den Schreibtisch.",
+    "right": "Das Handy liegt auf dem Schreibtisch.",
+    "why": "liegen 'durmak' anlamındadır, hareket yoktur (Wo?). Konum Dativ ister. Eril isimde Dativ artikeli dem olur."
+   },
+   {
+    "wrong": "Ich liege das Handy auf das Sofa.",
+    "right": "Ich lege das Handy auf das Sofa.",
+    "why": "Bir şeyi bir yere koymak legen fiiliyle yapılır. liegen sadece 'yatık durmak' demektir ve nesne almaz. legen hareket bildirdiği için Akkusativ kullanılır."
+   },
+   {
+    "wrong": "Wir warten vor die Schule.",
+    "right": "Wir warten vor der Schule.",
+    "why": "Beklemek bir yerde olan bir eylemdir (Wo? Okulun önünde). Konum Dativ ister. Dişil isimde Dativ artikeli der olur."
+   },
+   {
+    "wrong": "Ich gehe zu die Schule.",
+    "right": "Ich gehe zur Schule.",
+    "why": "zu bir Wechselpräposition değildir ve her zaman Dativ ister. zu + der kaynaşıp zur olur. Yön bildirse bile Akkusativ kullanılmaz."
+   }
+  ],
+  "summary": [
+   "9 Wechselpräposition var: in, an, auf, über, unter, vor, hinter, neben, zwischen.",
+   "Wohin? (nereye, -e/-a, hareket veya hedef) ise Akkusativ: den, die, das, die.",
+   "Wo? (nerede, -de/-da, sabit konum) ise Dativ: dem, der, dem, den (+n).",
+   "Fiil çiftleri ipucu verir: legen, stellen, setzen, hängen (asmak) Akkusativ; liegen, stehen, sitzen, hängen (asılı olmak) Dativ.",
+   "Kaynaşmalar: im = in dem, ins = in das, am = an dem, ans = an das.",
+   "Kural sadece bu 9 edat için geçerlidir. zu, mit, aus gibi edatlar her zaman Dativ; durch, für gibi edatlar her zaman Akkusativ ister."
+  ]
+ },
+ "nebensatz": {
+  "sections": [
+   {
+    "heading": "1. Yan cümle nedir, ne işe yarar?",
+    "text": "Ana cümle (Hauptsatz) tek başına anlamı olan cümledir: Ich bin müde. (Yorgunum.) Yan cümle (Nebensatz) tek başına durmaz. Ana cümleye bir sebep, koşul, zaman ya da içerik ekler ve weil, dass, wenn gibi bir bağlaçla (Konjunktion, iki cümleyi bağlayan kelime) başlar.\nAlmanca ana cümlede çekimli fiil (kişiye göre çekilmiş fiil, örneğin bin, hast, kommt) 2. sıradadır. Yan cümlede ise çekimli fiil en sona gider.\nBu kural Türkçe konuşan biri için aslında tanıdıktır, çünkü Türkçede fiil zaten sondadır: 'Yorgun olduğum için', 'geleceğini'. Almanca yan cümlede de fiil, Türkçedeki gibi cümlenin sonunda bekler. Yan cümle ile ana cümle arasına her zaman virgül konur.",
+    "table": [
+     [
+      "Cümle türü",
+      "Örnek",
+      "Çekimli fiilin yeri"
+     ],
+     [
+      "Ana cümle",
+      "Ich bin müde.",
+      "2. sırada"
+     ],
+     [
+      "Yan cümle",
+      "..., weil ich müde bin.",
+      "en sonda"
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Ich bleibe zu Hause, weil ich müde bin.",
+      "tr": "Yorgun olduğum için evde kalıyorum."
+     },
+     {
+      "de": "Ich glaube, dass sie recht hat.",
+      "tr": "Onun haklı olduğunu düşünüyorum."
+     },
+     {
+      "de": "Sie kommt nicht, obwohl sie Zeit hat.",
+      "tr": "Zamanı olmasına rağmen gelmiyor."
+     }
+    ]
+   },
+   {
+    "heading": "2. En sık kullanılan yan cümle bağlaçları",
+    "text": "Aşağıdaki bağlaçların hepsi yan cümle başlatır, yani hepsinden sonra çekimli fiil en sona gider. Anlamları farklı olsa da kelime sırası kuralı aynıdır.\nTürkçede bu anlamları çoğu zaman bir ekle veririz (-dığı için, -se, -e rağmen, -meden önce). Almancada ise bunlar için cümlenin başına ayrı bir kelime konur.",
+    "table": [
+     [
+      "Bağlaç",
+      "Türkçe anlamı",
+      "Örnek"
+     ],
+     [
+      "weil",
+      "çünkü, -dığı için",
+      "Ich esse, weil ich Hunger habe."
+     ],
+     [
+      "dass",
+      "-dığını, -acağını (içerik bildirir)",
+      "Ich weiß, dass du müde bist."
+     ],
+     [
+      "wenn",
+      "-ince, -se (eğer), her ne zaman",
+      "Wenn es regnet, bleibe ich zu Hause."
+     ],
+     [
+      "obwohl",
+      "-e rağmen",
+      "Obwohl er krank ist, arbeitet er."
+     ],
+     [
+      "ob",
+      "-ıp -madığını (mı, mi)",
+      "Sie fragt, ob der Zug pünktlich ist."
+     ],
+     [
+      "als",
+      "-dığında (geçmişte bir kez)",
+      "Als ich jung war, spielte ich Fußball."
+     ],
+     [
+      "bevor",
+      "-meden önce",
+      "Ich dusche, bevor ich frühstücke."
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Ich esse, weil ich Hunger habe.",
+      "tr": "Acıktığım için yemek yiyorum."
+     },
+     {
+      "de": "Sie fragt, ob der Zug pünktlich ist.",
+      "tr": "Trenin zamanında olup olmadığını soruyor."
+     },
+     {
+      "de": "Ich dusche, bevor ich frühstücke.",
+      "tr": "Kahvaltı yapmadan önce duş alıyorum."
+     }
+    ]
+   },
+   {
+    "heading": "3. Nasıl kurulur? Adım adım",
+    "text": "1. Önce ana cümleyi yaz ve virgül koy. 2. Bağlacı yaz. 3. Bağlaçtan hemen sonra özneyi (işi yapan: ich, er, sie...) getir. 4. Diğer öğeleri (zaman, yer, nesne) ekle. 5. Çekimli fiili en sona koy.\nModal fiil (können, müssen, möchten gibi yardımcı fiiller) varsa: mastar (fiilin yalın hali, örneğin arbeiten) sondan bir önceye, çekimli modal fiil en sona gelir.\nPerfekt (geçmiş zaman, haben/sein + Partizip II) varsa: Partizip II (gelernt, gegangen gibi hali) sondan bir önceye, çekimli haben veya sein en sona gelir. Fiilin haben mı sein mi aldığı yan cümlede değişmez: schlafen her zaman haben ile kurulur.\nAyrılabilen fiil (trennbares Verb, örneğin anrufen, einkaufen, losfahren) ana cümlede ikiye bölünür, ama yan cümlede sonda tek kelime olarak birleşir: Er kauft ein. ama ..., wenn er einkauft.",
+    "table": [
+     [
+      "Durum",
+      "Ana cümle",
+      "Yan cümle"
+     ],
+     [
+      "Normal fiil",
+      "Er kommt heute.",
+      "..., dass er heute kommt."
+     ],
+     [
+      "Modal fiil",
+      "Ich muss früh aufstehen.",
+      "..., weil ich früh aufstehen muss."
+     ],
+     [
+      "Perfekt (haben)",
+      "Sie hat viel gelernt.",
+      "..., weil sie viel gelernt hat."
+     ],
+     [
+      "Perfekt (sein)",
+      "Er ist nach Hause gegangen.",
+      "..., weil er nach Hause gegangen ist."
+     ],
+     [
+      "Ayrılabilen fiil",
+      "Er kauft im Supermarkt ein.",
+      "..., wenn er im Supermarkt einkauft."
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Ich kann nicht kommen, weil ich arbeiten muss.",
+      "tr": "Çalışmam gerektiği için gelemem."
+     },
+     {
+      "de": "Er ist glücklich, weil er die Prüfung bestanden hat.",
+      "tr": "Sınavı geçtiği için mutlu."
+     },
+     {
+      "de": "Ich trinke einen Kaffee, bevor ich einkaufe.",
+      "tr": "Alışverişe çıkmadan önce bir kahve içiyorum."
+     },
+     {
+      "de": "Ich bin froh, dass du heute mitkommst.",
+      "tr": "Bugün bizimle geleceğine seviniyorum."
+     }
+    ]
+   },
+   {
+    "heading": "4. Yan cümle başta gelirse: ana cümle fiille başlar",
+    "text": "Yan cümle cümlenin başına da gelebilir. Bu durumda yan cümlenin tamamı, ana cümlenin 1. pozisyonu sayılır.\nAna cümlede çekimli fiil yine 2. sırada olmak zorunda olduğu için, virgülden hemen sonra çekimli fiil gelir, özne fiilin arkasına geçer. Kolay hatırlamak için: fiil, virgül, fiil.\nAna cümledeki ayrılabilen fiil yine bölünür: ön ek (auf, an gibi) ana cümlenin sonuna gider.",
+    "table": [
+     [
+      "1. pozisyon",
+      "2. pozisyon (çekimli fiil)",
+      "Geri kalan"
+     ],
+     [
+      "Ich",
+      "gehe",
+      "früh ins Bett, weil ich müde bin."
+     ],
+     [
+      "Weil ich müde bin,",
+      "gehe",
+      "ich früh ins Bett."
+     ],
+     [
+      "Wenn du Hunger hast,",
+      "koche",
+      "ich etwas."
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Weil ich müde bin, gehe ich früh ins Bett.",
+      "tr": "Yorgun olduğum için erken yatıyorum."
+     },
+     {
+      "de": "Wenn du Hunger hast, koche ich etwas.",
+      "tr": "Acıkırsan bir şey pişiririm."
+     },
+     {
+      "de": "Obwohl es regnet, gehen wir spazieren.",
+      "tr": "Yağmur yağmasına rağmen yürüyüşe çıkıyoruz."
+     },
+     {
+      "de": "Wenn ich nach Hause komme, mache ich das Fenster auf.",
+      "tr": "Eve gelince pencereyi açıyorum."
+     }
+    ]
+   },
+   {
+    "heading": "5. Karıştırılanlar: weil, denn, deshalb ve obwohl, trotzdem",
+    "text": "weil ve denn ikisi de 'çünkü' demektir, ama kelime sırası farklıdır. weil yan cümle başlatır, fiil sona gider. denn ise ana cümle bağlacıdır: kelime sırasını etkilemez, arkasından normal bir ana cümle gelir (özne, sonra fiil).\ndeshalb (bu yüzden) ve trotzdem (yine de, buna rağmen) bağlaç değil, zarftır (cümlenin bir öğesi). Kendileri 1. pozisyonu doldurur, bu yüzden hemen arkalarından çekimli fiil gelir.\nAnlam ilişkisi: weil sebebi verir, deshalb sonucu. obwohl karşıtlığı yan cümlede verir, trotzdem ise ana cümlede.",
+    "table": [
+     [
+      "Kelime",
+      "Türü",
+      "Fiilin yeri",
+      "Örnek"
+     ],
+     [
+      "weil",
+      "yan cümle bağlacı",
+      "en sonda",
+      "..., weil ich müde bin."
+     ],
+     [
+      "denn",
+      "ana cümle bağlacı",
+      "normal sıra (özne + fiil)",
+      "..., denn ich bin müde."
+     ],
+     [
+      "deshalb",
+      "zarf",
+      "hemen arkasında",
+      "..., deshalb bleibe ich zu Hause."
+     ],
+     [
+      "obwohl",
+      "yan cümle bağlacı",
+      "en sonda",
+      "..., obwohl es regnet."
+     ],
+     [
+      "trotzdem",
+      "zarf",
+      "hemen arkasında",
+      "..., trotzdem gehen wir spazieren."
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Ich bleibe zu Hause, denn ich bin müde.",
+      "tr": "Evde kalıyorum, çünkü yorgunum."
+     },
+     {
+      "de": "Ich bin müde, deshalb bleibe ich zu Hause.",
+      "tr": "Yorgunum, bu yüzden evde kalıyorum."
+     },
+     {
+      "de": "Es regnet, trotzdem gehen wir spazieren.",
+      "tr": "Yağmur yağıyor, yine de yürüyüşe çıkıyoruz."
+     }
+    ]
+   },
+   {
+    "heading": "6. Karıştırılanlar: als, wenn, wann ve ob",
+    "text": "als ve wenn ikisi de Türkçede '-dığında, -ince' diye çevrilebilir. als geçmişte bir kez olan olay ya da geçmişteki tek bir dönem için kullanılır (çocukken, 2015'te oradayken). wenn şimdiki zaman ve gelecek için, ya da geçmişte tekrar tekrar olan şeyler için (her ne zaman) kullanılır. wenn ayrıca 'eğer' anlamına gelir.\nwann bir soru kelimesidir: 'ne zaman?'. Doğrudan soruda fiil 2. sırada olur (Wann kommst du?). Dolaylı soruda (Ich weiß nicht, wann...) yan cümle gibi davranır ve fiil sona gider.\nob, evet/hayır sorusunu başka bir cümlenin içine yerleştirir: 'gelip gelmeyeceğini', 'açık olup olmadığını'. Genelde wissen, fragen, sagen gibi fiillerden sonra gelir. Burada wenn kullanılmaz, çünkü wenn bir koşul bildirir.",
+    "table": [
+     [
+      "Kelime",
+      "Ne zaman kullanılır",
+      "Örnek"
+     ],
+     [
+      "als",
+      "geçmişte tek seferlik olay veya dönem",
+      "Als ich 18 war, habe ich den Führerschein gemacht."
+     ],
+     [
+      "wenn",
+      "şimdi, gelecek; geçmişte her seferinde; eğer",
+      "Wenn ich in Berlin bin, besuche ich meine Tante."
+     ],
+     [
+      "wann",
+      "soru: ne zaman?",
+      "Wann beginnt der Kurs?"
+     ],
+     [
+      "ob",
+      "-ıp -madığı (evet/hayır sorusu)",
+      "Ich frage, ob du mitkommst."
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Als ich in Ankara wohnte, ging ich oft ins Kino.",
+      "tr": "Ankara'da yaşarken sık sık sinemaya giderdim."
+     },
+     {
+      "de": "Immer wenn wir Oma besuchten, gab es Kuchen.",
+      "tr": "Büyükanneyi her ziyaret ettiğimizde pasta olurdu."
+     },
+     {
+      "de": "Ich weiß nicht, wann der Zug kommt.",
+      "tr": "Trenin ne zaman geleceğini bilmiyorum."
+     },
+     {
+      "de": "Kannst du mir sagen, ob das Museum heute offen ist?",
+      "tr": "Müzenin bugün açık olup olmadığını söyleyebilir misin?"
+     }
+    ]
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "Ich gehe früh ins Bett, weil ich muss morgen früh aufstehen.",
+    "right": "Ich gehe früh ins Bett, weil ich morgen früh aufstehen muss.",
+    "why": "weil yan cümle başlatır. Çekimli fiil (burada modal fiil muss) en sona gider, mastar (aufstehen) ondan hemen önce durur."
+   },
+   {
+    "wrong": "Wenn ich Zeit habe, ich gehe ins Kino.",
+    "right": "Wenn ich Zeit habe, gehe ich ins Kino.",
+    "why": "Yan cümle başta gelince 1. pozisyonu doldurur. Ana cümlenin çekimli fiili virgülden hemen sonra gelir, özne fiilin arkasına geçer."
+   },
+   {
+    "wrong": "Ich bleibe zu Hause, denn ich müde bin.",
+    "right": "Ich bleibe zu Hause, denn ich bin müde.",
+    "why": "denn yan cümle bağlacı değildir, kelime sırasını değiştirmez. Arkasından normal ana cümle gelir. Fiili sona atmak istiyorsan weil kullanmalısın."
+   },
+   {
+    "wrong": "Ich weiß nicht, wenn sie Zeit hat.",
+    "right": "Ich weiß nicht, ob sie Zeit hat.",
+    "why": "'-ıp -madığını' anlamı (evet/hayır sorusu) ob ile verilir. wenn koşul (eğer) ya da zaman (-ince) bildirir."
+   },
+   {
+    "wrong": "Wenn ich 2015 in Deutschland war, habe ich viel Deutsch gelernt.",
+    "right": "Als ich 2015 in Deutschland war, habe ich viel Deutsch gelernt.",
+    "why": "Geçmişte bir kez olan olay ya da tek bir dönem için als kullanılır. wenn geçmişte yalnızca tekrar eden olaylar için (her ne zaman) kullanılır."
+   }
+  ],
+  "summary": [
+   "weil, dass, wenn, obwohl, ob, als, bevor yan cümle başlatır. Bu bağlaçlardan sonra çekimli fiil en sona gider ve iki cümlenin arasına virgül konur.",
+   "Bağlaçtan hemen sonra özne gelir. Modal fiil ya da Perfekt varsa çekimli fiil (muss, möchte, hat, ist) en sonda, mastar ya da Partizip II ondan hemen önce durur.",
+   "Ayrılabilen fiiller yan cümlenin sonunda tek kelime olarak birleşir: anrufen, einkaufen, losfahren.",
+   "Yan cümle başta gelirse ana cümle çekimli fiille başlar: fiil, virgül, fiil.",
+   "denn, aber, und kelime sırasını değiştirmez. deshalb ve trotzdem zarftır, arkalarından hemen fiil gelir.",
+   "als geçmişte bir kez olan olay için kullanılır. wenn şimdiki zaman, gelecek, tekrar eden olay ve 'eğer' anlamı için kullanılır. ob '-ıp -madığını' demektir, wann ise 'ne zaman' sorusudur."
+  ]
+ },
+ "relativ": {
+  "sections": [
+   {
+    "heading": "İlgi zamiri ne işe yarar? Türkçeyle karşılaştırma",
+    "text": "İlgi zamiri (Relativpronomen), bir ismi daha ayrıntılı anlatan bir yan cümleyi o isme bağlayan kelimedir. Bu yan cümleye ilgi cümlesi (Relativsatz) denir. Böylece iki ayrı cümleyi tek cümlede birleştirebilirsin: \"Das ist der Mann. Der Mann wohnt neben mir.\" yerine \"Das ist der Mann, der neben mir wohnt.\" dersin.\nTürkçede bu işi isimden önce gelen -an, -dığı gibi eklerle yaparız: \"yanımda oturan adam\", \"dün izlediğim film\". Almancada sıra tersidir: önce isim gelir, sonra virgül, sonra ilgi zamiri ve yan cümle. Yan cümle bitince, ana cümle devam ediyorsa yine virgül konur.\nAlmancada ilgi cümlesinin iki temel kuralı vardır: çekimli fiil (kişiye göre çekimlenmiş fiil) yan cümlenin en sonuna gider ve ilgi cümlesi her zaman virgülle ayrılır.",
+    "table": [],
+    "examples": [
+     {
+      "de": "Das ist der Mann, der neben mir wohnt.",
+      "tr": "Bu, yanımda oturan adam."
+     },
+     {
+      "de": "Ich kenne die Frau, die dort wartet.",
+      "tr": "Orada bekleyen kadını tanıyorum."
+     },
+     {
+      "de": "Das Buch, das auf dem Tisch liegt, gehört mir.",
+      "tr": "Masanın üzerinde duran kitap benim."
+     },
+     {
+      "de": "Die Schuhe, die ich gekauft habe, sind bequem.",
+      "tr": "Satın aldığım ayakkabılar rahat."
+     }
+    ]
+   },
+   {
+    "heading": "Nasıl kurulur? Adım adım",
+    "text": "Adım 1: Anlattığın ismi bul ve cinsiyetine (der, die, das) ve sayısına (tekil mi çoğul mu) bak. İlgi zamirinin cinsiyeti ve sayısı her zaman bu isimden gelir.\nAdım 2: Yan cümleye bak ve bu ismin yan cümlede hangi görevde olduğunu sor. İşi yapan özne ise Nominativ (yalın hâl), fiilin doğrudan nesnesi ise Akkusativ (-i hâli), helfen gibi Dativ isteyen bir fiilden ya da Dativ edatından sonra geliyorsa Dativ (-e hâli), sahiplik anlatıyorsa Genitiv (-in hâli) kullanılır. Ana cümledeki hâl önemli değildir.\nAdım 3: Aşağıdaki tablodan doğru zamiri seç. Çoğu biçim belirli artikelle aynıdır; farklı olanlar Dativ çoğuldaki denen ve Genitivdeki dessen ve deren biçimleridir.\nAdım 4: Virgülü koy, çekimli fiili en sona yerleştir. Perfekt zamanda yardımcı fiil (habe, bin gibi) en sona gelir: \"..., den ich gesehen habe.\"",
+    "table": [
+     [
+      "Hâl",
+      "Eril (der)",
+      "Dişil (die)",
+      "Nötr (das)",
+      "Çoğul (die)"
+     ],
+     [
+      "Nominativ",
+      "der",
+      "die",
+      "das",
+      "die"
+     ],
+     [
+      "Akkusativ",
+      "den",
+      "die",
+      "das",
+      "die"
+     ],
+     [
+      "Dativ",
+      "dem",
+      "der",
+      "dem",
+      "denen"
+     ],
+     [
+      "Genitiv",
+      "dessen",
+      "deren",
+      "dessen",
+      "deren"
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Der Lehrer, der uns hilft, ist sehr geduldig.",
+      "tr": "Bize yardım eden öğretmen çok sabırlı. (Lehrer yan cümlede özne: Nominativ)"
+     },
+     {
+      "de": "Der Lehrer, den wir mögen, kommt aus Bremen.",
+      "tr": "Sevdiğimiz öğretmen Bremenli. (Özne wir, Lehrer nesne: Akkusativ)"
+     },
+     {
+      "de": "Der Lehrer, dem wir einen Brief schreiben, ist krank.",
+      "tr": "Mektup yazdığımız öğretmen hasta. (Kime yazıyoruz? Dativ)"
+     },
+     {
+      "de": "Die Kinder, denen ich Deutsch beibringe, sind sehr fleißig.",
+      "tr": "Almanca öğrettiğim çocuklar çok çalışkan. (Çoğul Dativ: denen)"
+     }
+    ]
+   },
+   {
+    "heading": "Dativ fiilleri ve edatlı ilgi cümleleri",
+    "text": "Bazı fiiller nesnelerini Akkusativ değil Dativ hâlinde ister. En sık kullanılanlar: helfen (yardım etmek), danken (teşekkür etmek), gefallen (hoşa gitmek), gehören (ait olmak), antworten (cevap vermek). Bu fiillerle ilgi zamiri dem, der, dem, denen olur.\nYan cümlede bir edat (Präposition) varsa, edat ilgi zamirinin önüne, yani virgülden hemen sonraya gelir. Zamirin hâlini edat belirler: mit, bei, von, zu, aus, nach Dativ ister; für, ohne, gegen, durch, um Akkusativ ister.\nin, an, auf gibi iki yönlü edatlarda soru önemlidir: yer bildiriyorsa (wo?, nerede?) Dativ, yön bildiriyorsa (wohin?, nereye?) Akkusativ kullanılır. \"wohnen\" ve \"arbeiten\" gibi fiiller yer bildirir, bu yüzden Dativ alır.",
+    "table": [
+     [
+      "Edat",
+      "İstediği hâl",
+      "İlgi zamiri biçimleri"
+     ],
+     [
+      "mit, bei, von, zu, aus, nach",
+      "Dativ",
+      "dem / der / dem / denen"
+     ],
+     [
+      "für, ohne, gegen, durch, um",
+      "Akkusativ",
+      "den / die / das / die"
+     ],
+     [
+      "in, an, auf (wo?)",
+      "Dativ",
+      "in dem / in der / in dem / in denen"
+     ],
+     [
+      "in, an, auf (wohin?)",
+      "Akkusativ",
+      "in den / in die / in das / in die"
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Das Mädchen, dem das Fahrrad gehört, wohnt hier.",
+      "tr": "Bisikletin sahibi olan kız burada oturuyor."
+     },
+     {
+      "de": "Die Freundin, mit der ich ins Kino gehe, heißt Ayşe.",
+      "tr": "Sinemaya birlikte gittiğim arkadaşımın adı Ayşe."
+     },
+     {
+      "de": "Das Projekt, für das ich arbeite, ist neu.",
+      "tr": "Üzerinde çalıştığım proje yeni."
+     },
+     {
+      "de": "Das Restaurant, in dem wir gegessen haben, war teuer.",
+      "tr": "Yemek yediğimiz restoran pahalıydı."
+     },
+     {
+      "de": "Die Kollegen, von denen ich erzählt habe, kommen morgen.",
+      "tr": "Sana bahsettiğim iş arkadaşları yarın geliyor."
+     }
+    ]
+   },
+   {
+    "heading": "Sahiplik: dessen ve deren",
+    "text": "Türkçedeki \"köpeği havlayan komşu\" ya da \"annesi doktor olan kız\" gibi sahiplik anlatan yapılar için Genitiv biçimleri kullanılır: dessen ve deren.\nSeçim sahibe göre yapılır, sahip olunan şeye göre değil. Sahip eril ya da nötr ise dessen, dişil ya da çoğul ise deren kullanılır. Örneğin \"Die Frau, deren Sohn ...\" cümlesinde Sohn eril olsa da sahip Frau dişil olduğu için deren gelir.\ndessen ve deren'den sonra gelen isim artikel almaz: \"dessen Hund\" dersin, \"dessen der Hund\" demezsin.",
+    "table": [
+     [
+      "Sahip",
+      "Zamir",
+      "Örnek"
+     ],
+     [
+      "eril (der Nachbar)",
+      "dessen",
+      "der Nachbar, dessen Hund ..."
+     ],
+     [
+      "nötr (das Mädchen)",
+      "dessen",
+      "das Mädchen, dessen Mutter ..."
+     ],
+     [
+      "dişil (die Lehrerin)",
+      "deren",
+      "die Lehrerin, deren Unterricht ..."
+     ],
+     [
+      "çoğul (die Nachbarn)",
+      "deren",
+      "die Nachbarn, deren Kinder ..."
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Der Nachbar, dessen Hund laut bellt, ist nett.",
+      "tr": "Köpeği yüksek sesle havlayan komşu kibar biri."
+     },
+     {
+      "de": "Das Mädchen, dessen Mutter Ärztin ist, ist meine Freundin.",
+      "tr": "Annesi doktor olan kız benim arkadaşım."
+     },
+     {
+      "de": "Die Lehrerin, deren Unterricht ich besuche, kommt aus Köln.",
+      "tr": "Dersine katıldığım öğretmen Kölnlü."
+     },
+     {
+      "de": "Die Nachbarn, deren Kinder im Garten spielen, sind sehr freundlich.",
+      "tr": "Çocukları bahçede oynayan komşular çok cana yakın."
+     }
+    ]
+   },
+   {
+    "heading": "Özel durum was ve karıştırılan konular",
+    "text": "Belirli bir ismi değil, belirsiz bir şeyi anlatan bazı kelimelerden sonra ilgi zamiri olarak was kullanılır: alles (her şey), nichts (hiçbir şey), etwas (bir şey), vieles (birçok şey) ve das Beste gibi nötr üstünlük biçimleri. was ayrıca önceki cümlenin tamamına da gönderme yapabilir.\nwer bir ismin arkasından ilgi zamiri olarak kullanılmaz. \"Wer zu spät kommt, ...\" (geç kalan kişi) gibi kimden bahsedildiği belli olmayan cümlelerde kullanılır.\nİlgi zamiri das ile bağlaç dass sık karıştırılır. das bir isme bağlanır ve onun yerini tutar; dass ise \"-dığını\" anlamında bir bağlaçtır ve önünde ona bağlanan bir isim yoktur. Ayrıca ilgi zamiri der, die, das belirli artikelle aynı görünür ama arkasında isim değil, yan cümle gelir.",
+    "table": [
+     [
+      "Kelime",
+      "Görevi",
+      "Örnek"
+     ],
+     [
+      "das",
+      "ilgi zamiri, nötr bir ismi anlatır",
+      "das Buch, das du liest"
+     ],
+     [
+      "dass",
+      "bağlaç, -dığını / -acağını",
+      "Ich weiß, dass du kommst."
+     ],
+     [
+      "was",
+      "alles, nichts, etwas vb. sonrası",
+      "nichts, was mich stört"
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Nichts, was du sagst, überrascht mich.",
+      "tr": "Söylediğin hiçbir şey beni şaşırtmıyor."
+     },
+     {
+      "de": "Ich habe etwas gekauft, was dir gefallen wird.",
+      "tr": "Hoşuna gidecek bir şey satın aldım."
+     },
+     {
+      "de": "Das ist das Beste, was ich je gegessen habe.",
+      "tr": "Bu, şimdiye kadar yediğim en iyi şey."
+     },
+     {
+      "de": "Er kommt heute nicht, was ich schade finde.",
+      "tr": "Bugün gelmiyor, bu da bence yazık."
+     },
+     {
+      "de": "Ich weiß, dass das Buch, das du liest, spannend ist.",
+      "tr": "Okuduğun kitabın heyecanlı olduğunu biliyorum."
+     }
+    ]
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "Der Kuchen, der ich gebacken habe, schmeckt gut.",
+    "right": "Der Kuchen, den ich gebacken habe, schmeckt gut.",
+    "why": "Yan cümlede özne ich'tir; Kuchen fiilin nesnesidir. Nesne olan eril isim için Akkusativ biçimi den kullanılır. Hâl ana cümleden değil, yan cümledeki görevden gelir."
+   },
+   {
+    "wrong": "Die Frau, die wohnt neben mir, ist Lehrerin.",
+    "right": "Die Frau, die neben mir wohnt, ist Lehrerin.",
+    "why": "İlgi cümlesi bir yan cümledir ve çekimli fiil en sona gider. Ana cümledeki gibi fiili ikinci sıraya koymak yanlıştır."
+   },
+   {
+    "wrong": "Der Mann, den ich geholfen habe, ist mein Nachbar.",
+    "right": "Der Mann, dem ich geholfen habe, ist mein Nachbar.",
+    "why": "helfen fiili Dativ ister. Türkçede \"adama yardım etmek\" dediğimiz gibi, Almancada da yardım edilen kişi Dativ hâlindedir; eril Dativ biçimi dem'dir."
+   },
+   {
+    "wrong": "Die Frau, dessen Auto rot ist, wohnt hier.",
+    "right": "Die Frau, deren Auto rot ist, wohnt hier.",
+    "why": "dessen ile deren arasındaki seçim sahibe göre yapılır. Sahip Frau dişil olduğu için deren gelir; Auto'nun nötr olması önemli değildir."
+   },
+   {
+    "wrong": "Nichts, das er macht, ist einfach.",
+    "right": "Nichts, was er macht, ist einfach.",
+    "why": "alles, nichts, etwas gibi belirsiz kelimelerden sonra ilgi zamiri olarak das değil was kullanılır."
+   }
+  ],
+  "summary": [
+   "İlgi zamiri bir ismi anlatan yan cümleyi o isme bağlar; Türkçedeki -an, -dığı yapılarına karşılık gelir ama isimden sonra gelir.",
+   "Cinsiyet ve sayı anlatılan isimden, hâl ise ismin yan cümledeki görevinden gelir (özne: Nominativ, nesne: Akkusativ, Dativ fiili veya edatı: Dativ).",
+   "Biçimler çoğunlukla belirli artikelle aynıdır; farklı olanlar Dativ çoğul denen ile Genitiv dessen ve deren'dir.",
+   "Edat varsa ilgi zamirinin önüne gelir ve zamirin hâlini edat belirler: mit denen, für den, in der.",
+   "Sahiplikte sahip eril veya nötr ise dessen, dişil veya çoğul ise deren kullanılır.",
+   "İlgi cümlesi virgülle ayrılır ve çekimli fiil sona gider; alles, nichts, etwas sonrasında was kullanılır."
+  ]
+ },
+ "passiv": {
+  "sections": [
+   {
+    "heading": "1. Passiv ne işe yarar? Türkçeyle karşılaştırma",
+    "text": "Passiv (edilgen çatı), işi yapan kişiden çok yapılan işin kendisi önemli olduğunda kullanılır. Türkçede bunu fiile -il veya -in eki getirerek yaparız: yapmak olur yapılmak, yazmak olur yazılmak, açmak olur açılmak.\nAktiv (etken çatı) cümlede işi kimin yaptığı bellidir: Der Mechaniker repariert das Auto. (Tamirci arabayı tamir ediyor.) Passiv cümlede ise öne çıkan şey arabadır: Das Auto wird repariert. (Araba tamir ediliyor.) İşi yapanı hiç söylemeyebiliriz. Söylemek istersek Türkçedeki \"tarafından\" yapısını kullanırız, Almancada bunun karşılığı von + Dativ'dir.\nAlmancada iki tür Passiv vardır. Vorgangspassiv (süreç edilgeni), bir işin yapılışını anlatır ve werden ile kurulur. Zustandspassiv (durum edilgeni), iş bittikten sonraki durumu anlatır ve sein ile kurulur. Bu bölümlerin çoğu Vorgangspassiv hakkındadır, Zustandspassiv son bölümde anlatılıyor.",
+    "table": [],
+    "examples": [
+     {
+      "de": "Der Koch bereitet das Essen zu.",
+      "tr": "Aşçı yemeği hazırlıyor. (Aktiv)"
+     },
+     {
+      "de": "Das Essen wird zubereitet.",
+      "tr": "Yemek hazırlanıyor. (Passiv, yapan belli değil)"
+     },
+     {
+      "de": "Das Essen wird vom Koch zubereitet.",
+      "tr": "Yemek aşçı tarafından hazırlanıyor. (Passiv, yapan belli)"
+     },
+     {
+      "de": "Hier wird eine neue Schule gebaut.",
+      "tr": "Burada yeni bir okul inşa ediliyor."
+     }
+    ]
+   },
+   {
+    "heading": "2. Vorgangspassiv nasıl kurulur? (werden + Partizip II)",
+    "text": "Formül şöyledir: werden fiilinin çekimli hali + Partizip II. Partizip II, fiilin geçmiş zaman sıfat-fiil halidir, Perfekt'te kullandığın biçimdir: machen olur gemacht, schreiben olur geschrieben, reparieren olur repariert, öffnen olur geöffnet.\nAdım 1: Aktiv cümledeki nesne (Akkusativ) Passiv cümlede özne (Nominativ) olur. Den Computer olur der Computer.\nAdım 2: werden fiilini bu yeni özneye göre çekimle ve cümlenin ikinci yerine koy. Özne tekilse wird, çoğulsa werden gelir.\nAdım 3: Partizip II cümlenin en sonuna gider. Arada zaman, yer gibi diğer bilgiler durur. Örneğin gerade (şu anda) kelimesi werden ile Partizip II arasında yer alır.",
+    "table": [
+     [
+      "Kişi",
+      "Präsens (şimdiki)",
+      "Präteritum (geçmiş)"
+     ],
+     [
+      "ich",
+      "werde gefragt",
+      "wurde gefragt"
+     ],
+     [
+      "du",
+      "wirst gefragt",
+      "wurdest gefragt"
+     ],
+     [
+      "er / sie / es",
+      "wird gefragt",
+      "wurde gefragt"
+     ],
+     [
+      "wir",
+      "werden gefragt",
+      "wurden gefragt"
+     ],
+     [
+      "ihr",
+      "werdet gefragt",
+      "wurdet gefragt"
+     ],
+     [
+      "sie / Sie",
+      "werden gefragt",
+      "wurden gefragt"
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Der Computer wird gerade repariert.",
+      "tr": "Bilgisayar şu anda tamir ediliyor."
+     },
+     {
+      "de": "Die Computer werden gerade repariert.",
+      "tr": "Bilgisayarlar şu anda tamir ediliyor. (özne çoğul, werden)"
+     },
+     {
+      "de": "Das Paket wurde letzte Woche geliefert.",
+      "tr": "Paket geçen hafta teslim edildi."
+     },
+     {
+      "de": "Die Pakete wurden letzte Woche geliefert.",
+      "tr": "Paketler geçen hafta teslim edildi. (özne çoğul, wurden)"
+     },
+     {
+      "de": "Ich werde oft nach meinem Namen gefragt.",
+      "tr": "Bana sık sık adım soruluyor."
+     }
+    ]
+   },
+   {
+    "heading": "3. Diğer zamanlar ve modal fiillerle Passiv",
+    "text": "Perfekt'te Passiv her zaman sein ile kurulur, haben kullanılmaz. Yapı: sein + Partizip II + worden. Dikkat: Passiv'de geworden değil, başında ge- olmayan worden kullanılır.\nPlusquamperfekt'te (miş'li geçmişin geçmişi) aynı yapı war ile kurulur: war + Partizip II + worden.\nModal fiillerle (müssen, können, dürfen, sollen, wollen) modal fiil çekimlenip ikinci yere gelir, sonda ise Partizip II + werden durur. Burada werden mastar (çekimsiz) halde kalır. Türkçede bu \"-ilmeli, -ilebilir\" anlamı verir.",
+    "table": [
+     [
+      "Zaman",
+      "Yapı",
+      "Örnek",
+      "Türkçesi"
+     ],
+     [
+      "Präsens",
+      "wird + Partizip II",
+      "Der Brief wird geschrieben.",
+      "Mektup yazılıyor."
+     ],
+     [
+      "Präteritum",
+      "wurde + Partizip II",
+      "Der Brief wurde geschrieben.",
+      "Mektup yazıldı."
+     ],
+     [
+      "Perfekt",
+      "ist + Partizip II + worden",
+      "Der Brief ist geschrieben worden.",
+      "Mektup yazıldı."
+     ],
+     [
+      "Plusquamperfekt",
+      "war + Partizip II + worden",
+      "Der Brief war geschrieben worden.",
+      "Mektup yazılmıştı."
+     ],
+     [
+      "Modal fiilli",
+      "muss + Partizip II + werden",
+      "Der Brief muss geschrieben werden.",
+      "Mektup yazılmalı."
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Die Wohnung ist letztes Jahr renoviert worden.",
+      "tr": "Ev geçen yıl yenilendi."
+     },
+     {
+      "de": "Die Hausaufgaben müssen bis Montag gemacht werden.",
+      "tr": "Ödevler pazartesiye kadar yapılmalı."
+     },
+     {
+      "de": "Das Formular kann auch online ausgefüllt werden.",
+      "tr": "Form internetten de doldurulabilir."
+     },
+     {
+      "de": "Als ich ankam, war das Problem schon gelöst worden.",
+      "tr": "Ben geldiğimde sorun çoktan çözülmüştü."
+     }
+    ]
+   },
+   {
+    "heading": "4. İşi yapanı belirtmek ve Aktiv'den Passiv'e dönüştürme",
+    "text": "İşi yapan bir kişi ya da kurum ise von + Dativ kullanılır. Bu, Türkçedeki \"tarafından\" demektir. von dem kısalıp vom olur: vom Arzt, vom Lehrer. Dişil isimlerde von der, çoğulda von den gelir: von der Polizei, von den Kindern. İyelik zamirleriyle de Dativ kullanılır: von meinem Vater, von seiner Chefin.\nİş bir kişi tarafından değil, bir araç ya da olay yüzünden olduysa genellikle durch + Akkusativ kullanılır: durch einen Sturm (bir fırtına yüzünden).\nAktiv cümlede özne man (belirsiz biri, \"insanlar\") ise Passiv'e çevirirken man tamamen düşer, yerine von kullanılmaz. Çünkü man zaten belirsiz bir kişidir. Fiil de yeni özneye, yani eski nesneye göre çekimlenir.",
+    "table": [
+     [
+      "Aktiv",
+      "Passiv"
+     ],
+     [
+      "Man repariert den Computer.",
+      "Der Computer wird repariert."
+     ],
+     [
+      "Man verkauft hier Blumen.",
+      "Hier werden Blumen verkauft."
+     ],
+     [
+      "Die Polizei sucht den Dieb.",
+      "Der Dieb wird von der Polizei gesucht."
+     ],
+     [
+      "Mein Vater hat das Bild gemalt.",
+      "Das Bild ist von meinem Vater gemalt worden."
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Die Kinder werden von den Eltern abgeholt.",
+      "tr": "Çocuklar anne babaları tarafından alınıyor."
+     },
+     {
+      "de": "Der Brief wurde vom Direktor unterschrieben.",
+      "tr": "Mektup müdür tarafından imzalandı."
+     },
+     {
+      "de": "Die Studentin wurde von ihrer Professorin gelobt.",
+      "tr": "Kız öğrenci profesörü tarafından övüldü."
+     },
+     {
+      "de": "Das Dorf wurde durch einen Sturm zerstört.",
+      "tr": "Köy bir fırtına yüzünden yıkıldı."
+     }
+    ]
+   },
+   {
+    "heading": "5. Özel durumlar: özne sonda, öznesiz Passiv, Dativ fiilleri",
+    "text": "Cümle bir zaman ya da yer bilgisiyle başlayabilir. O zaman özne fiilden sonra gelir, ama werden yine özneye göre çekimlenir. Örneğin \"In Belgien werden drei Sprachen gesprochen.\" cümlesinde özne drei Sprachen olduğu için çoğul werden kullanılır. Fiili seçmeden önce her zaman \"ne yapılıyor?\" diye sorup özneyi bul.\nhelfen, danken, gratulieren gibi Dativ alan fiillerin Akkusativ nesnesi yoktur. Bu yüzden Passiv'de Nominativ özne oluşmaz. Dativ kelime Dativ olarak kalır (mir, dir, ihm, uns) ve werden her zaman 3. tekil kişide kullanılır: wird veya wurde. Ich wurde geholfen yanlıştır.\nBazen Passiv cümlede hiç özne yoktur, sadece bir faaliyet anlatılır. Bu durumda da werden 3. tekil kişide kullanılır.",
+    "table": [
+     [
+      "Durum",
+      "Örnek",
+      "Not"
+     ],
+     [
+      "Özne fiilden sonra",
+      "Auf dem Markt werden Tomaten verkauft.",
+      "Özne Tomaten, çoğul"
+     ],
+     [
+      "Dativ fiili",
+      "Dem alten Mann wurde geholfen.",
+      "Dativ kalır, fiil tekil"
+     ],
+     [
+      "Öznesiz Passiv",
+      "Sonntags wird nicht gearbeitet.",
+      "Fiil hep tekil"
+     ]
+    ],
+    "examples": [
+     {
+      "de": "In Österreich wird Deutsch gesprochen.",
+      "tr": "Avusturya'da Almanca konuşulur."
+     },
+     {
+      "de": "Dir wird sofort geholfen.",
+      "tr": "Sana hemen yardım edilecek."
+     },
+     {
+      "de": "Uns wurde für die Hilfe gedankt.",
+      "tr": "Yardım için bize teşekkür edildi."
+     },
+     {
+      "de": "Ihr wurde zum Geburtstag gratuliert.",
+      "tr": "Onun (kadın) doğum günü kutlandı."
+     },
+     {
+      "de": "Hier wird nicht geraucht.",
+      "tr": "Burada sigara içilmez."
+     }
+    ]
+   },
+   {
+    "heading": "6. Zustandspassiv ve karıştırılan konular",
+    "text": "Zustandspassiv (durum edilgeni) sein + Partizip II ile kurulur. Bir işin yapılışını değil, iş bittikten sonra ortaya çıkan durumu anlatır. Die Tür wird geöffnet, kapının açılma hareketini anlatır. Die Tür ist geöffnet ise kapının şu an açık olduğunu söyler. Dükkan, banka gibi yerlerin açık ya da kapalı olması da bir durumdur: Die Bank ist heute geschlossen.\nÇok karıştırılan bir nokta: Das Auto ist repariert (araba tamirli, şu an sağlam durumda) Zustandspassiv'dir. Das Auto ist repariert worden (araba tamir edildi) ise Vorgangspassiv'in Perfekt halidir. Sondaki worden kelimesi farkı yaratır.\nwerden fiilinin üç ayrı görevi vardır, Perfekt hali de buna göre değişir. Bir şey olmak anlamında Perfekt'te geworden, Passiv'de ise worden kullanılır.",
+    "table": [
+     [
+      "werden'in görevi",
+      "Örnek",
+      "Türkçesi",
+      "Perfekt"
+     ],
+     [
+      "Tam fiil: olmak",
+      "Er wird Lehrer.",
+      "O öğretmen oluyor.",
+      "Er ist Lehrer geworden."
+     ],
+     [
+      "Futur: gelecek zaman",
+      "Er wird morgen kommen.",
+      "O yarın gelecek.",
+      "(yok)"
+     ],
+     [
+      "Passiv yardımcı fiili",
+      "Er wird gefragt.",
+      "Ona soruluyor.",
+      "Er ist gefragt worden."
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Der Tisch ist schon gedeckt.",
+      "tr": "Masa çoktan kurulu. (Zustandspassiv)"
+     },
+     {
+      "de": "Der Tisch wird gerade gedeckt.",
+      "tr": "Masa şu anda kuruluyor. (Vorgangspassiv)"
+     },
+     {
+      "de": "Die Bank wird um 18 Uhr geschlossen.",
+      "tr": "Banka saat 18'de kapatılıyor. (kapatma işi)"
+     },
+     {
+      "de": "Die Bank ist am Wochenende geschlossen.",
+      "tr": "Banka hafta sonu kapalı. (durum)"
+     },
+     {
+      "de": "Gestern war das Fenster geöffnet.",
+      "tr": "Dün pencere açıktı. (Zustandspassiv, geçmiş)"
+     }
+    ]
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "Das Fahrrad ist repariert geworden.",
+    "right": "Das Fahrrad ist repariert worden.",
+    "why": "Passiv'in Perfekt halinde geworden değil, worden kullanılır. geworden sadece \"olmak\" anlamındaki werden fiilinin Perfekt halidir (Er ist Arzt geworden)."
+   },
+   {
+    "wrong": "Die Fenster wurde gestern geputzt.",
+    "right": "Die Fenster wurden gestern geputzt.",
+    "why": "werden fiili Passiv cümlenin öznesine göre çekimlenir. Die Fenster çoğul olduğu için wurde değil wurden kullanılır."
+   },
+   {
+    "wrong": "Ich wurde geholfen.",
+    "right": "Mir wurde geholfen.",
+    "why": "helfen Dativ alır ve Akkusativ nesnesi yoktur, bu yüzden Passiv'de Nominativ özne oluşmaz. Dativ (mir) olduğu gibi kalır, fiil de her zaman 3. tekil kişide kullanılır (wurde)."
+   },
+   {
+    "wrong": "Das Formular muss heute ausgefüllt wird.",
+    "right": "Das Formular muss heute ausgefüllt werden.",
+    "why": "Modal fiil (muss) zaten çekimlenmiştir. Cümle sonundaki werden çekimlenmez, mastar halinde kalır: Partizip II + werden."
+   },
+   {
+    "wrong": "Das Bild wurde mit meinem Onkel gemalt.",
+    "right": "Das Bild wurde von meinem Onkel gemalt.",
+    "why": "İşi yapan kişi Passiv'de von + Dativ ile verilir (Türkçedeki \"tarafından\"). mit \"ile, birlikte\" demektir ve onunla birlikte resim yapıldığı anlamına gelir."
+   }
+  ],
+  "summary": [
+   "Vorgangspassiv bir işin yapılışını anlatır: werden (çekimli, 2. yerde) + Partizip II (sonda). Örnek: Das Paket wird geliefert.",
+   "werden özneye göre çekimlenir: tekilde wird / wurde, çoğulda werden / wurden. Özne cümlenin sonunda bile olsa önce onu bul.",
+   "Perfekt: ist + Partizip II + worden (geworden değil). Modal fiille: muss / kann + Partizip II + werden.",
+   "İşi yapan kişi von + Dativ ile verilir (vom Arzt, von der Polizei). Aktiv cümledeki man Passiv'de tamamen düşer.",
+   "Dativ fiillerinde (helfen, danken) Dativ kalır, fiil hep 3. tekil kişidedir: Mir wurde geholfen.",
+   "Zustandspassiv (sein + Partizip II) bitmiş işin sonucunu, yani durumu anlatır: Der Laden ist geschlossen."
+  ]
+ },
+ "konjunktiv2": {
+  "sections": [
+   {
+    "heading": "1. Konjunktiv II ne işe yarar?",
+    "text": "Konjunktiv II (dilek-şart kipi), gerçek olmayan, hayal edilen ya da olası durumları anlatmak için kullanılan fiil biçimidir. Türkçedeki -se/-sa, -ardı/-erdi ve 'keşke' yapılarının karşılığıdır: 'Zamanım olsa, gelirdim.'\nÜç ana kullanım alanı vardır: gerçek olmayan şart (Wenn ich reich wäre...), dilek (Ich wünschte, ...) ve kibar rica ya da öneri (Könnten Sie...?, Du solltest...).\nNormal anlatım kipine Indikativ denir: 'Ich habe Zeit.' (Zamanım var.) gerçeği anlatır. 'Ich hätte Zeit.' (Zamanım olurdu.) ise hayal edilen bir durumu anlatır.",
+    "table": [],
+    "examples": [
+     {
+      "de": "Wenn ich reich wäre, würde ich um die Welt reisen.",
+      "tr": "Zengin olsaydım dünyayı gezerdim."
+     },
+     {
+      "de": "Ich wünschte, ich wäre jünger.",
+      "tr": "Keşke daha genç olsaydım."
+     },
+     {
+      "de": "Würden Sie bitte das Fenster schließen?",
+      "tr": "Lütfen pencereyi kapatır mısınız?"
+     },
+     {
+      "de": "Du solltest mehr Wasser trinken.",
+      "tr": "Daha çok su içmelisin."
+     }
+    ]
+   },
+   {
+    "heading": "2. Temel kuruluş: würde + mastar",
+    "text": "Çoğu fiilde Konjunktiv II şöyle kurulur: çekimli 'würde' + cümle sonunda mastar (Infinitiv, fiilin yalın hali: machen, kaufen, gehen). Bu yapı Türkçedeki '-ardı/-erdi' gibidir.\n1. adım: 'würde' fiilini özneye göre çekin. 2. adım: 'würde'yi ikinci sıraya koyun. 3. adım: asıl fiili mastar halinde cümlenin sonuna koyun.\nDikkat: 'würde' (ü noktalı) Konjunktiv II'dir, 'wurde' (noktasız u) ise 'werden' fiilinin geçmiş zamanıdır ve 'oldu' anlamına gelir.",
+    "table": [
+     [
+      "Kişi",
+      "würde",
+      "Örnek"
+     ],
+     [
+      "ich",
+      "würde",
+      "ich würde gehen"
+     ],
+     [
+      "du",
+      "würdest",
+      "du würdest gehen"
+     ],
+     [
+      "er/sie/es",
+      "würde",
+      "sie würde gehen"
+     ],
+     [
+      "wir",
+      "würden",
+      "wir würden gehen"
+     ],
+     [
+      "ihr",
+      "würdet",
+      "ihr würdet gehen"
+     ],
+     [
+      "sie/Sie",
+      "würden",
+      "Sie würden gehen"
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Ich würde gern mitkommen, aber ich muss arbeiten.",
+      "tr": "Seve seve gelirdim ama çalışmam lazım."
+     },
+     {
+      "de": "An deiner Stelle würde ich das nicht kaufen.",
+      "tr": "Senin yerinde olsam bunu almazdım."
+     },
+     {
+      "de": "Wir würden am Wochenende ans Meer fahren.",
+      "tr": "Hafta sonu denize giderdik."
+     },
+     {
+      "de": "Würdest du mir kurz helfen?",
+      "tr": "Bana biraz yardım eder misin?"
+     }
+    ]
+   },
+   {
+    "heading": "3. Özel biçimler: wäre, hätte ve modal fiiller",
+    "text": "sein, haben ve modal fiiller (können, müssen, dürfen, sollen, wollen gibi yardımcı kip fiilleri) genellikle 'würde' ile kullanılmaz; kendi Konjunktiv II biçimleri vardır. Bu biçimler, fiilin geçmiş zaman (Präteritum) halinin üzerine çoğunlukla Umlaut (ä, ö, ü noktaları) eklenerek oluşur: war → wäre, hatte → hätte, konnte → könnte.\nsollen ve wollen Umlaut almaz: sollte, wollte. Bu yüzden 'du solltest' hem geçmiş zaman hem de Konjunktiv II olabilir; anlamı bağlam belirler. 'Du solltest...' öneri bildirir: '...malısın, ...sen iyi olur'.\nBazı sık kullanılan düzensiz fiillerin de kendi biçimi vardır: wissen → wüsste, geben → gäbe (es gäbe), kommen → käme. Kişi ekleri her fiilde aynıdır: -, -st, -, -n, -t, -n.",
+    "table": [
+     [
+      "Kişi",
+      "sein",
+      "haben",
+      "können",
+      "müssen",
+      "dürfen",
+      "sollen"
+     ],
+     [
+      "ich",
+      "wäre",
+      "hätte",
+      "könnte",
+      "müsste",
+      "dürfte",
+      "sollte"
+     ],
+     [
+      "du",
+      "wär(e)st",
+      "hättest",
+      "könntest",
+      "müsstest",
+      "dürftest",
+      "solltest"
+     ],
+     [
+      "er/sie/es",
+      "wäre",
+      "hätte",
+      "könnte",
+      "müsste",
+      "dürfte",
+      "sollte"
+     ],
+     [
+      "wir",
+      "wären",
+      "hätten",
+      "könnten",
+      "müssten",
+      "dürften",
+      "sollten"
+     ],
+     [
+      "ihr",
+      "wär(e)t",
+      "hättet",
+      "könntet",
+      "müsstet",
+      "dürftet",
+      "solltet"
+     ],
+     [
+      "sie/Sie",
+      "wären",
+      "hätten",
+      "könnten",
+      "müssten",
+      "dürften",
+      "sollten"
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Ich hätte gern einen Kaffee, bitte.",
+      "tr": "Bir kahve alabilir miyim, lütfen. (Kibar sipariş kalıbı)"
+     },
+     {
+      "de": "Könnten Sie mir bitte den Weg zeigen?",
+      "tr": "Bana lütfen yolu gösterebilir misiniz?"
+     },
+     {
+      "de": "Dürfte ich kurz Ihr Telefon benutzen?",
+      "tr": "Telefonunuzu kısa bir süre kullanabilir miyim?"
+     },
+     {
+      "de": "Ihr solltet früher ins Bett gehen.",
+      "tr": "Daha erken yatmalısınız."
+     },
+     {
+      "de": "Ich wüsste gern, wie das funktioniert.",
+      "tr": "Bunun nasıl çalıştığını bilmek isterdim."
+     }
+    ]
+   },
+   {
+    "heading": "4. Wenn-cümleleri ve sık kalıplar",
+    "text": "Gerçek olmayan şart cümlesinde iki parça vardır: 'wenn' ile başlayan yan cümle (Nebensatz) ve ana cümle. İki parçada da Konjunktiv II kullanılır. Yan cümlede çekimli fiil en sona gider; haben, sein ve modal fiillerde burada genellikle 'würde' değil hätte, wäre, könnte kullanılır.\nCümle 'wenn' parçasıyla başlarsa, virgülden sonra ana cümle doğrudan fiille başlar: 'Wenn ..., würde ich ...'. Sıra ters de olabilir: 'Ich würde ..., wenn ...'.\nSık kalıplar: 'An deiner Stelle würde ich ...' (Senin yerinde olsam ...), 'Es wäre schön/besser, wenn ...' (... olsa güzel/iyi olurdu), 'Ich wünschte, ...' (Keşke ...), 'Wenn ... nur ...!' (Keşke ...!).\n'als ob' (sanki) ile de Konjunktiv II kullanılır ve fiil yine sona gider: 'als ob er krank wäre'. Sadece 'als' kullanılırsa fiil hemen 'als'tan sonra gelir: 'als wäre er krank'.",
+    "table": [
+     [
+      "Kalıp",
+      "Örnek",
+      "Anlamı"
+     ],
+     [
+      "Wenn ..., würde/hätte/wäre ...",
+      "Wenn ich Zeit hätte, würde ich kommen.",
+      "Zamanım olsa gelirdim."
+     ],
+     [
+      "An deiner Stelle würde ich ...",
+      "An deiner Stelle würde ich warten.",
+      "Senin yerinde olsam beklerdim."
+     ],
+     [
+      "Es wäre ..., wenn ...",
+      "Es wäre besser, wenn du anrufen würdest.",
+      "Arasan daha iyi olurdu."
+     ],
+     [
+      "als ob + ... + fiil sonda",
+      "Er tut so, als ob er krank wäre.",
+      "Hastaymış gibi davranıyor."
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Wenn ich mehr Geld hätte, würde ich ein Haus kaufen.",
+      "tr": "Daha çok param olsa bir ev alırdım."
+     },
+     {
+      "de": "Wenn das Wetter besser wäre, würden wir in den Park gehen.",
+      "tr": "Hava daha iyi olsa parka giderdik."
+     },
+     {
+      "de": "Es wäre toll, wenn ihr uns besuchen würdet.",
+      "tr": "Bizi ziyaret etseniz harika olurdu."
+     },
+     {
+      "de": "Sie redet, als ob sie die Chefin wäre.",
+      "tr": "Sanki patronmuş gibi konuşuyor."
+     },
+     {
+      "de": "Wenn ich doch nur mehr Geduld hätte!",
+      "tr": "Keşke daha sabırlı olsaydım!"
+     }
+    ]
+   },
+   {
+    "heading": "5. Geçmişte gerçekleşmemiş durumlar: hätte/wäre + Partizip II",
+    "text": "Geçmişte olmamış bir şeyi anlatmak için (Türkçede '-seydi, -ardı': 'Bilseydim gelirdim') şu yapı kullanılır: hätte veya wäre + Partizip II. Partizip II, fiilin geçmiş zaman ortacıdır: gemacht, gelernt, gewusst, gekommen.\nHangi yardımcı fiilin seçileceği Perfekt ile aynıdır: Perfekt'te 'haben' alan fiil burada 'hätte', 'sein' alan fiil 'wäre' alır. 'sein' alan fiiller çoğunlukla hareket veya durum değişikliği bildirir: gehen, fahren, losfahren, kommen, bleiben, sein, passieren.\nWenn yan cümlesinde çekimli yardımcı fiil (hätte/wäre) en sona, Partizip II onun hemen önüne gelir: 'Wenn ich das gesehen hätte'.",
+    "table": [
+     [
+      "Perfekt (gerçek)",
+      "Konjunktiv II geçmiş",
+      "Anlamı"
+     ],
+     [
+      "ich habe gelernt",
+      "ich hätte gelernt",
+      "çalışmış olurdum"
+     ],
+     [
+      "du hast gewusst",
+      "du hättest gewusst",
+      "bilmiş olurdun"
+     ],
+     [
+      "er ist gekommen",
+      "er wäre gekommen",
+      "gelmiş olurdu"
+     ],
+     [
+      "wir sind gefahren",
+      "wir wären gefahren",
+      "gitmiş olurduk"
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Wenn ich mehr gelernt hätte, hätte ich die Prüfung bestanden.",
+      "tr": "Daha çok çalışsaydım sınavı geçerdim."
+     },
+     {
+      "de": "Wenn du früher gekommen wärst, hättest du ihn gesehen.",
+      "tr": "Daha erken gelseydin onu görürdün."
+     },
+     {
+      "de": "Wenn sie zu Hause geblieben wäre, wäre das nicht passiert.",
+      "tr": "Evde kalsaydı bu olmazdı."
+     },
+     {
+      "de": "Ich wäre gern mitgefahren.",
+      "tr": "Seve seve birlikte giderdim (ama gitmedim)."
+     }
+    ]
+   },
+   {
+    "heading": "6. Karıştırılan biçimler",
+    "text": "Konjunktiv II ile geçmiş zaman (Präteritum) biçimleri birbirine çok benzer; fark çoğunlukla sadece Umlaut noktalarıdır. Noktaları unutursanız anlam tamamen değişir: 'Ich hatte Zeit' (zamanım vardı, gerçek) ile 'Ich hätte Zeit' (zamanım olurdu, hayal) farklıdır.\nHer iki biçimin de 'würde' ile birleşmediğini unutmayın: 'würde haben' veya 'würde sein' yerine 'hätte' ve 'wäre' kullanılır.\n'kannten' ise 'kennen' (tanımak) fiilinin geçmiş zamanıdır; 'können' ile ilgisi yoktur. Kibar rica için doğru biçim 'könnten'dir. Sie (siz, resmi) ile her zaman -en ekli çoğul biçim kullanılır, 'ihr' biçimi (-et) kullanılmaz.",
+    "table": [
+     [
+      "Mastar",
+      "Präteritum (geçmiş, gerçek)",
+      "Konjunktiv II (hayal, kibarlık)"
+     ],
+     [
+      "sein",
+      "war",
+      "wäre"
+     ],
+     [
+      "haben",
+      "hatte",
+      "hätte"
+     ],
+     [
+      "werden",
+      "wurde",
+      "würde"
+     ],
+     [
+      "können",
+      "konnte",
+      "könnte"
+     ],
+     [
+      "wissen",
+      "wusste",
+      "wüsste"
+     ],
+     [
+      "sollen",
+      "sollte",
+      "sollte"
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Gestern war ich krank.",
+      "tr": "Dün hastaydım. (gerçek, geçmiş)"
+     },
+     {
+      "de": "Wenn ich krank wäre, würde ich zu Hause bleiben.",
+      "tr": "Hasta olsam evde kalırdım. (hayal)"
+     },
+     {
+      "de": "Er wurde Arzt.",
+      "tr": "Doktor oldu. (geçmiş)"
+     },
+     {
+      "de": "Er würde gern Arzt werden.",
+      "tr": "Doktor olmayı çok isterdi."
+     }
+    ]
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "Wenn ich mehr Geld habe, würde ich ein Auto kaufen.",
+    "right": "Wenn ich mehr Geld hätte, würde ich ein Auto kaufen.",
+    "why": "Gerçek olmayan şartta wenn yan cümlesi de Konjunktiv II olmalı. 'habe' gerçek bir durumu anlatır; hayal için 'hätte' gerekir."
+   },
+   {
+    "wrong": "Ich würde gern ein Auto haben. / Wenn er reich würde sein, ...",
+    "right": "Ich hätte gern ein Auto. / Wenn er reich wäre, ...",
+    "why": "haben ve sein fiilleri 'würde' ile değil, kendi biçimleriyle kullanılır: hätte, wäre."
+   },
+   {
+    "wrong": "Wenn ich reich wäre, ich würde ein Haus kaufen.",
+    "right": "Wenn ich reich wäre, würde ich ein Haus kaufen.",
+    "why": "Cümle wenn parçasıyla başlarsa ana cümle virgülden hemen sonra fiille başlar; özne fiilden sonra gelir."
+   },
+   {
+    "wrong": "Wenn sie früher gekommen hätte, hätte sie den Bus bekommen.",
+    "right": "Wenn sie früher gekommen wäre, hätte sie den Bus bekommen.",
+    "why": "Perfekt'te 'sein' alan hareket fiilleri (kommen, fahren, gehen) geçmiş Konjunktiv II'de de 'wäre' alır."
+   },
+   {
+    "wrong": "An deiner Stelle wurde ich nicht warten.",
+    "right": "An deiner Stelle würde ich nicht warten.",
+    "why": "'wurde' (noktasız) 'oldu' demektir. Konjunktiv II için Umlaut'lu 'würde' gerekir; noktalar anlamı değiştirir."
+   }
+  ],
+  "summary": [
+   "Konjunktiv II gerçek olmayan durumları, dilekleri ve kibar ricaları anlatır; Türkçedeki -se/-sa, -ardı/-erdi ve 'keşke' yapılarına karşılık gelir.",
+   "Çoğu fiilde yapı: würde + cümle sonunda mastar (Ich würde gehen).",
+   "sein ve haben 'würde' ile kullanılmaz: wäre, hätte. Modal fiillerin kendi biçimleri vardır: könnte, müsste, dürfte, sollte; ayrıca wüsste, gäbe gibi biçimler sık kullanılır.",
+   "Wenn yan cümlesinde fiil sona gider; ana cümle virgülden sonra fiille başlar. 'als ob' ile de Konjunktiv II kullanılır ve fiil sona gider.",
+   "Geçmişte olmamış durumlar: hätte/wäre + Partizip II; 'sein' alan fiiller (kommen, fahren, losfahren, bleiben) 'wäre' alır.",
+   "Umlaut noktalarına dikkat: war/wäre, hatte/hätte, wurde/würde, konnte/könnte farklı anlamlar taşır."
+  ]
+ },
+ "genitiv": {
+  "sections": [
+   {
+    "heading": "1. Genitiv nedir, ne işe yarar?",
+    "text": "Genitiv, Almancadaki dört halden (Kasus, yani ismin cümledeki görevine göre aldığı biçim) biridir. En temel görevi aitlik bildirmektir: bir şeyin kime ya da neye ait olduğunu gösterir. Türkçedeki tamlayan eki -ın/-in/-un/-ün (müdürün, evin) ile aynı işi görür.\nSıralama Türkçeden farklıdır. Türkçede önce sahip, sonra sahip olunan gelir: 'öğretmenin arabası'. Almancada ise önce sahip olunan, sonra sahip gelir: 'das Auto des Lehrers' (kelime kelime: araba öğretmenin). Genitiv'i sahip olan isim alır, yani 'des Lehrers' kısmı.\nGenitiv'in ikinci önemli görevi bazı edatlardan (Präposition, yani 'rağmen, yüzünden, sırasında' gibi anlam veren küçük kelimeler) sonra gelmektir. B2 seviyesinde, özellikle yazı dilinde ve sınavlarda Genitiv çok sık kullanılır.",
+    "table": [],
+    "examples": [
+     {
+      "de": "Das ist das Auto des Lehrers.",
+      "tr": "Bu, öğretmenin arabası."
+     },
+     {
+      "de": "Die Tasche der Frau ist rot.",
+      "tr": "Kadının çantası kırmızı."
+     },
+     {
+      "de": "Das Zimmer des Kindes ist klein.",
+      "tr": "Çocuğun odası küçük."
+     },
+     {
+      "de": "Die Spielsachen der Kinder liegen überall.",
+      "tr": "Çocukların oyuncakları her yerde duruyor."
+     }
+    ]
+   },
+   {
+    "heading": "2. Nasıl kurulur: artikeller ve isim ekleri",
+    "text": "Adım 1: Sahip olan ismin cinsiyetini bul: eril (maskulin, der), dişil (feminin, die), nötr (neutrum, das) ya da çoğul.\nAdım 2: Artikeli Genitiv'e çevir. Eril ve nötr isimlerde 'des' ya da 'eines' olur. Dişil isimlerde ve çoğulda 'der' ya da 'einer' olur. İyelik sözcükleri (mein, dein, sein, ihr, unser...) belirsiz artikel gibi çekimlenir: meines, meiner.\nAdım 3: İsmin kendisine bak. Eril ve nötr isimler sona -s ya da -es eki alır (des Vaters, des Kindes). Dişil isimler ve çoğul isimler hiçbir ek almaz (der Frau, der Kinder).\nKısa bir hafıza kuralı: 'des' gördüysen ismin sonunda -s ara; 'der' gördüysen ismin sonuna ek koyma.",
+    "table": [
+     [
+      "",
+      "Eril (der)",
+      "Dişil (die)",
+      "Nötr (das)",
+      "Çoğul (die)"
+     ],
+     [
+      "Belirli artikel",
+      "des Mannes",
+      "der Frau",
+      "des Kindes",
+      "der Kinder"
+     ],
+     [
+      "Belirsiz artikel",
+      "eines Mannes",
+      "einer Frau",
+      "eines Kindes",
+      "(yok) / keiner Kinder"
+     ],
+     [
+      "İyelik (mein)",
+      "meines Mannes",
+      "meiner Frau",
+      "meines Kindes",
+      "meiner Kinder"
+     ],
+     [
+      "İsim eki",
+      "-s / -es",
+      "ek yok",
+      "-s / -es",
+      "ek yok"
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Das ist das Fahrrad meines Bruders.",
+      "tr": "Bu, erkek kardeşimin bisikleti."
+     },
+     {
+      "de": "Die Wohnung meiner Schwester ist groß.",
+      "tr": "Kız kardeşimin dairesi büyük."
+     },
+     {
+      "de": "Die Tür eines Hauses steht offen.",
+      "tr": "Bir evin kapısı açık duruyor."
+     },
+     {
+      "de": "Die Meinung der Eltern ist wichtig.",
+      "tr": "Ebeveynlerin fikri önemli."
+     }
+    ]
+   },
+   {
+    "heading": "3. Ayrıntılar: -s mi -es mi, istisnalar ve sıfatlar",
+    "text": "Eril ve nötr isimlerde tek heceli kelimeler genellikle -es alır: des Kindes, des Mannes, des Tages. Çok heceli kelimeler genellikle sadece -s alır: des Vaters, des Onkels, des Lehrers. Yabancı kökenli kelimeler de -s alır: des Autos, des Hotels. Sonu -s, -ß, -x, -z ile biten isimler mutlaka -es alır: des Hauses, des Fußes.\nİstisna olarak n-Deklination (n-çekimi) denen bir grup eril isim vardır. Bunlar Genitiv'de -s değil -n veya -en alır: des Studenten, des Kollegen, des Nachbarn, des Herrn. Birkaç kelime ise hem -n hem -s alır: des Namens.\nÖzel isimlerde artikel kullanılmaz; isim sahip olunandan önce gelir ve sonuna -s eklenir: Annas Fahrrad, Peters Auto. Bu yapı Türkçe sıralamaya benzer.\nArtikel ile sahip arasında sıfat varsa, belirli ya da belirsiz artikelden sonra sıfat Genitiv'de her zaman -en alır: des neuen Autos, der hohen Kosten. Artikel yoksa sıfat eril ve nötrde -en, dişilde ve çoğulda -er alır: wegen schlechten Wetters, trotz großer Probleme.",
+    "table": [
+     [
+      "Durum",
+      "Kural",
+      "Örnek"
+     ],
+     [
+      "Tek heceli eril/nötr",
+      "genellikle -es",
+      "des Mannes, des Kindes"
+     ],
+     [
+      "Çok heceli eril/nötr",
+      "-s",
+      "des Vaters, des Onkels"
+     ],
+     [
+      "-s, -ß, -x, -z ile biten",
+      "-es zorunlu",
+      "des Hauses, des Fußes"
+     ],
+     [
+      "n-Deklination",
+      "-n / -en",
+      "des Studenten, des Herrn"
+     ],
+     [
+      "Dişil ve çoğul",
+      "ek yok",
+      "der Woche, der Preise"
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Der Hund meines Nachbarn bellt laut.",
+      "tr": "Komşumun köpeği yüksek sesle havlıyor."
+     },
+     {
+      "de": "Ich kenne den Namen des Herrn nicht.",
+      "tr": "Beyefendinin adını bilmiyorum."
+     },
+     {
+      "de": "Die Farbe des neuen Autos gefällt mir.",
+      "tr": "Yeni arabanın rengi hoşuma gidiyor."
+     },
+     {
+      "de": "Die Hälfte der alten Bücher ist kaputt.",
+      "tr": "Eski kitapların yarısı bozuk."
+     },
+     {
+      "de": "Das ist Annas Wohnung.",
+      "tr": "Bu, Anna'nın dairesi."
+     }
+    ]
+   },
+   {
+    "heading": "4. Genitiv isteyen edatlar",
+    "text": "Bazı edatlardan sonra gelen isim her zaman Genitiv'de olur. B2 seviyesinde en önemlileri trotz, während, wegen, statt (veya anstatt), aufgrund, innerhalb ve außerhalb'dır.\nEdattan sonra gelen ismi, 2. bölümdeki tabloya göre çekimle: eril ve nötrde des/eines + isim -s/-es, dişilde ve çoğulda der/einer + eksiz isim.\nNot: innerhalb ve außerhalb'dan sonra artikelsiz bir ifade gelirse genellikle 'von + Dativ' kullanılır: innerhalb von zwei Tagen (iki gün içinde).",
+    "table": [
+     [
+      "Edat",
+      "Türkçe anlamı",
+      "Örnek"
+     ],
+     [
+      "trotz",
+      "-e rağmen",
+      "trotz des Windes"
+     ],
+     [
+      "während",
+      "sırasında, boyunca",
+      "während des Essens"
+     ],
+     [
+      "wegen",
+      "yüzünden, nedeniyle",
+      "wegen einer Erkältung"
+     ],
+     [
+      "statt / anstatt",
+      "yerine",
+      "statt eines Briefes"
+     ],
+     [
+      "aufgrund",
+      "nedeniyle (resmi)",
+      "aufgrund der Verspätung"
+     ],
+     [
+      "innerhalb",
+      "içinde (zaman/yer)",
+      "innerhalb eines Monats"
+     ],
+     [
+      "außerhalb",
+      "dışında",
+      "außerhalb der Stadt"
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Trotz des starken Windes fahren wir los.",
+      "tr": "Kuvvetli rüzgara rağmen yola çıkıyoruz."
+     },
+     {
+      "de": "Während des Essens spricht er nicht.",
+      "tr": "Yemek sırasında konuşmaz."
+     },
+     {
+      "de": "Wegen einer Erkältung bleibt sie zu Hause.",
+      "tr": "Soğuk algınlığı yüzünden evde kalıyor."
+     },
+     {
+      "de": "Statt eines Briefes schreibt sie eine E-Mail.",
+      "tr": "Mektup yerine e-posta yazıyor."
+     },
+     {
+      "de": "Aufgrund der Verspätung verpassen wir den Zug.",
+      "tr": "Gecikme nedeniyle treni kaçırıyoruz."
+     }
+    ]
+   },
+   {
+    "heading": "5. Karıştırılan konular",
+    "text": "'der' kelimesi dört farklı şey olabilir: eril Nominativ (der Mann), dişil Dativ (mit der Frau), dişil Genitiv (die Tasche der Frau) ve çoğul Genitiv (die Zimmer der Kinder). Hangisi olduğunu cümledeki göreve ve ismin cinsiyetine bakarak anlarsın.\nGünlük konuşmada Almanlar Genitiv yerine sık sık 'von + Dativ' kullanır: das Auto von meinem Vater. Edatlarda da konuşmada 'wegen dem Wetter' duyulur. Ancak yazı dilinde, resmi metinlerde ve B2 sınavlarında Genitiv beklenir.\nwährend sadece edat değil, aynı zamanda bağlaçtır (Konjunktion, iki cümleyi bağlayan kelime). Arkasından isim gelirse edattır ve Genitiv ister; arkasından yan cümle gelirse bağlaçtır ve fiil sona gider. Benzer şekilde 'wegen + isim' ile 'weil + yan cümle', 'trotz + isim' ile 'obwohl + yan cümle' aynı anlamı farklı yapıyla verir.",
+    "table": [
+     [
+      "İsimle (edat + Genitiv)",
+      "Cümleyle (bağlaç + yan cümle)"
+     ],
+     [
+      "während des Kochens",
+      "während ich koche"
+     ],
+     [
+      "wegen des Regens",
+      "weil es regnet"
+     ],
+     [
+      "trotz der Kälte",
+      "obwohl es kalt ist"
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Das Auto meines Vaters ist neu.",
+      "tr": "Babamın arabası yeni. (yazı dili)"
+     },
+     {
+      "de": "Das Auto von meinem Vater ist neu.",
+      "tr": "Babamın arabası yeni. (günlük konuşma)"
+     },
+     {
+      "de": "Während ich koche, höre ich Musik.",
+      "tr": "Yemek yaparken müzik dinlerim."
+     },
+     {
+      "de": "Obwohl es kalt ist, gehen wir schwimmen.",
+      "tr": "Hava soğuk olmasına rağmen yüzmeye gidiyoruz."
+     }
+    ]
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "Das Auto des Vater ist neu.",
+    "right": "Das Auto des Vaters ist neu.",
+    "why": "Eril ve nötr isimler Genitiv'de artikelin yanında isme de -s/-es eki alır. Sadece artikeli değiştirmek yetmez."
+   },
+   {
+    "wrong": "Die Farbe des Tasche ist schön.",
+    "right": "Die Farbe der Tasche ist schön.",
+    "why": "Tasche dişildir. Dişil isimler Genitiv'de 'des' değil 'der' alır ve isme ek eklenmez."
+   },
+   {
+    "wrong": "Trotz des schlechte Wetter fahren wir los.",
+    "right": "Trotz des schlechten Wetters fahren wir los.",
+    "why": "Wetter nötrdür; ismin -s alması gerekir. Artikelden sonraki sıfat da Genitiv'de -en alır."
+   },
+   {
+    "wrong": "Innerhalb einem Monat müssen Sie zahlen.",
+    "right": "Innerhalb eines Monats müssen Sie zahlen.",
+    "why": "innerhalb Dativ değil Genitiv ister. Monat eril olduğu için 'eines' ve isimde -s gerekir."
+   },
+   {
+    "wrong": "Wegen des hohen Kosten fahren wir nicht.",
+    "right": "Wegen der hohen Kosten fahren wir nicht.",
+    "why": "Kosten çoğuldur. Çoğul isimler Genitiv'de her zaman 'der' alır, 'des' sadece eril ve nötr tekil içindir."
+   }
+  ],
+  "summary": [
+   "Genitiv aitlik bildirir; Türkçedeki -ın/-in ekine karşılık gelir, ama sıra ters: das Auto des Lehrers = öğretmenin arabası.",
+   "Eril ve nötr: des/eines/meines + isim -s/-es (des Vaters, des Kindes).",
+   "Dişil ve çoğul: der/einer/meiner + eksiz isim (der Frau, der Kinder).",
+   "n-Deklination isimleri -s değil -n/-en alır (des Studenten); özel isimler artikelsiz -s alır (Annas Buch).",
+   "trotz, während, wegen, statt, aufgrund, innerhalb, außerhalb Genitiv ister.",
+   "Konuşmada von + Dativ ve wegen dem duyulur, ama yazıda ve sınavda Genitiv kullan."
+  ]
+ },
+ "konjunktiv1": {
+  "sections": [
+   {
+    "heading": "1. Konjunktiv I ne işe yarar? Türkçedeki -mış ile karşılaştırma",
+    "text": "Konjunktiv I, Almancada başkasının söylediğini aktarırken kullanılan fiil biçimidir. Bu yapıya dolaylı anlatım (indirekte Rede) denir. Konjunktiv bir kiptir, yani fiilin konuşanın tavrını gösteren biçimi. Indikativ ise bildiğimiz normal çekimdir: er ist, er hat, er kommt.\nTürkçede biri hakkında duyduğumuzu aktarırken 'Hastaymış' ya da 'Hasta olduğunu söylüyor' deriz. Bu -mış eki, bilgiyi kendimiz doğrulamadığımızı gösterir. Almancada aynı işi Konjunktiv I yapar: Konuşan kişi 'Ben bunu iddia etmiyorum, sadece aktarıyorum' demiş olur.\nKonjunktiv I özellikle gazetelerde, haberlerde, resmi raporlarda ve akademik metinlerde kullanılır. Bu yüzden ona haber dili kipi de denir. Günlük konuşmada daha az duyulur, ama C1 seviyesinde okuma ve yazma için çok önemlidir.",
+    "table": [],
+    "examples": [
+     {
+      "de": "Der Minister sagt, die Lage sei stabil.",
+      "tr": "Bakan durumun istikrarlı olduğunu söylüyor."
+     },
+     {
+      "de": "Die Nachbarin erzählt, sie habe den Mann nie gesehen.",
+      "tr": "Komşu kadın adamı hiç görmediğini anlatıyor."
+     },
+     {
+      "de": "Laut Polizei sei der Fahrer zu schnell gefahren.",
+      "tr": "Polise göre sürücü çok hızlı gitmiş."
+     },
+     {
+      "de": "Anna sagt, sie sei müde.",
+      "tr": "Anna yorgun olduğunu söylüyor. (Anna yorgunmuş.)"
+     }
+    ]
+   },
+   {
+    "heading": "2. Nasıl kurulur? Şimdiki zaman biçimleri",
+    "text": "Kural çok basittir: Fiilin mastar kökünü alırsın ve Konjunktiv I eklerini eklersin. Mastar kökü, mastardan -en ya da -n atılınca kalan kısımdır: kommen, komm-; müssen, müss-. Ekler şunlardır: ich -e, du -est, er/sie/es -e, wir -en, ihr -et, sie/Sie -en.\nEn önemli kişi üçüncü tekil şahıstır (er, sie, es, man), çünkü haberlerde hep başkalarından söz edilir. Bu kişide fiil her zaman -e ile biter: er komme, sie habe, man müsse, es gebe. Indikativdeki ünlü değişimi burada olmaz: er muss değil er müsse, er kann değil er könne, er fährt değil er fahre.\nTek düzensiz fiil sein'dır. Üçüncü tekil şahısta -e eki almaz, sadece sei olur. Çoğulu seien'dir. Aşağıdaki tabloda parantez içindeki biçimler, Konjunktiv I'in Indikativ ile aynı olduğu yerlerde kullanılan yedek biçimlerdir (bkz. bölüm 3).",
+    "table": [
+     [
+      "Kişi",
+      "kommen",
+      "sein",
+      "haben",
+      "werden",
+      "müssen"
+     ],
+     [
+      "ich",
+      "komme (käme)",
+      "sei",
+      "habe (hätte)",
+      "werde (würde)",
+      "müsse"
+     ],
+     [
+      "du",
+      "kommest",
+      "seist",
+      "habest",
+      "werdest",
+      "müssest"
+     ],
+     [
+      "er / sie / es / man",
+      "komme",
+      "sei",
+      "habe",
+      "werde",
+      "müsse"
+     ],
+     [
+      "wir",
+      "kommen (kämen)",
+      "seien",
+      "haben (hätten)",
+      "werden (würden)",
+      "müssen (müssten)"
+     ],
+     [
+      "ihr",
+      "kommet",
+      "seiet",
+      "habet",
+      "werdet (würdet)",
+      "müsset"
+     ],
+     [
+      "sie / Sie",
+      "kommen (kämen)",
+      "seien",
+      "haben (hätten)",
+      "werden (würden)",
+      "müssen (müssten)"
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Der Lehrer sagt, man könne den Test wiederholen.",
+      "tr": "Öğretmen sınavın tekrar edilebileceğini söylüyor."
+     },
+     {
+      "de": "Sie erklärt, ihr Mann arbeite heute zu Hause.",
+      "tr": "Kocasının bugün evden çalıştığını açıklıyor."
+     },
+     {
+      "de": "Die Experten meinen, die Preise seien zu hoch.",
+      "tr": "Uzmanlar fiyatların çok yüksek olduğunu düşünüyor."
+     },
+     {
+      "de": "Er behauptet, es gebe keine andere Lösung.",
+      "tr": "Başka bir çözüm olmadığını iddia ediyor."
+     }
+    ]
+   },
+   {
+    "heading": "3. Biçim Indikativ ile aynıysa: Konjunktiv II kullanılır",
+    "text": "Bazı kişilerde Konjunktiv I biçimi normal Indikativ biçimiyle tamamen aynıdır. Örneğin 'sie haben' hem Indikativ hem Konjunktiv I olabilir. Bu durumda okuyucu, cümlenin aktarma olduğunu anlayamaz. Bu yüzden onun yerine Konjunktiv II kullanılır. Konjunktiv II, Almancada dilek ve varsayım için kullanılan diğer kiptir: hätte, wäre, käme, müsste, würde.\nBu sorun çoğunlukla ich, wir ve sie/Sie (çoğul) kişilerinde çıkar. Üçüncü tekil şahısta (er, sie, es) genelde sorun yoktur, çünkü -e eki biçimi Indikativden ayırır: er hat ama er habe. Fiil sein ise hiçbir kişide Indikativ ile karışmaz; o yüzden çoğulda da seien kalır.\nDüzenli fiillerin Konjunktiv II biçimi Präteritum (geçmiş zaman) ile aynıdır (sie machten). Bu yüzden onlarda yedek olarak çoğunlukla würde + mastar kullanılır.\nKontrol yöntemi: Önce Konjunktiv I biçimini kur. Sonra kendine sor: 'Bu, normal çekimle aynı mı?' Aynıysa Konjunktiv II'ye geç.",
+    "table": [
+     [
+      "Kişi + fiil",
+      "Indikativ",
+      "Konjunktiv I",
+      "Ne kullanılır?"
+     ],
+     [
+      "er + haben",
+      "er hat",
+      "er habe",
+      "Konjunktiv I: er habe"
+     ],
+     [
+      "sie (çoğul) + haben",
+      "sie haben",
+      "sie haben",
+      "Konjunktiv II: sie hätten"
+     ],
+     [
+      "wir + kommen",
+      "wir kommen",
+      "wir kommen",
+      "Konjunktiv II: wir kämen / würden kommen"
+     ],
+     [
+      "sie (çoğul) + sein",
+      "sie sind",
+      "sie seien",
+      "Konjunktiv I: sie seien"
+     ],
+     [
+      "sie (çoğul) + machen",
+      "sie machen",
+      "sie machen",
+      "würde + mastar: sie würden machen"
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Die Eltern meinen, sie hätten keine Zeit für ein Gespräch.",
+      "tr": "Ebeveynler konuşma için zamanları olmadığını düşünüyor."
+     },
+     {
+      "de": "Die Studenten sagen, sie kämen später.",
+      "tr": "Öğrenciler daha sonra geleceklerini söylüyor."
+     },
+     {
+      "de": "Die Arbeiter erklären, sie würden mehr Geld verlangen.",
+      "tr": "İşçiler daha fazla para talep edeceklerini açıklıyor."
+     },
+     {
+      "de": "Die Politiker sagen, sie seien zufrieden.",
+      "tr": "Politikacılar memnun olduklarını söylüyor."
+     }
+    ]
+   },
+   {
+    "heading": "4. Geçmiş ve gelecek zaman, cümle yapısı ve sık kalıplar",
+    "text": "Geçmiş zaman: Konjunktiv I'de tek bir geçmiş zaman vardır. Perfekt gibi kurulur: yardımcı fiil (Hilfsverb) sei ya da habe + Partizip II (fiilin üçüncü hali: gesehen, gegangen, gewesen). Hareket ve durum değişikliği bildiren fiiller ile sein ve bleiben fiilleri sei alır, diğerleri habe alır. Doğrudan cümle ister Präteritum ister Perfekt olsun, aktarmada bu yapı kullanılır: 'Ich war dort' veya 'Ich bin dort gewesen' aktarılınca er sei dort gewesen olur. Çoğulda haben yine hätten olur.\nGelecek zaman: werde + mastar. Çoğulda würden + mastar olur. Gelecek, şimdiki zaman biçimiyle de anlatılabilir: er komme morgen.\nÖnemli: Aktaran fiilin zamanı (sagt, sagte, hat gesagt) Konjunktiv I biçimini değiştirmez. 'Er sagte' geçmişte olsa bile, söylenen şey o anda geçerliyse şimdiki zaman biçimi kullanılır.\nCümle yapısı: dass ile kurulursa fiil sona gider. dass olmadan da kurulabilir; o zaman fiil ikinci sıradadır. Dolaylı sorularda ob (-ıp -madığını) veya soru kelimesi (wann, wo, warum) kullanılır ve fiil sona gider. 'Laut ...' (göre) gibi kalıplarda aktaran fiil hiç olmayabilir, yine de Konjunktiv I kullanılır. Emir cümleleri sollen ile aktarılır.",
+    "table": [
+     [
+      "Zaman",
+      "Doğrudan anlatım",
+      "Dolaylı anlatım (Konjunktiv I)"
+     ],
+     [
+      "Şimdiki",
+      "\"Ich bin krank.\"",
+      "Sie sagt, sie sei krank."
+     ],
+     [
+      "Geçmiş (sein ile)",
+      "\"Ich bin gegangen.\"",
+      "Sie sagt, sie sei gegangen."
+     ],
+     [
+      "Geçmiş (haben ile)",
+      "\"Ich habe gelesen.\"",
+      "Sie sagt, sie habe gelesen."
+     ],
+     [
+      "Gelecek",
+      "\"Ich werde fahren.\"",
+      "Sie sagt, sie werde fahren."
+     ],
+     [
+      "Emir",
+      "\"Warte!\"",
+      "Sie sagt, ich solle warten."
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Sie sagte, sie werde nächste Woche umziehen.",
+      "tr": "Gelecek hafta taşınacağını söyledi."
+     },
+     {
+      "de": "Er sagt, dass er gestern im Kino gewesen sei.",
+      "tr": "Dün sinemada olduğunu söylüyor."
+     },
+     {
+      "de": "Die Zeitung schreibt, die Diebe hätten das Auto gestohlen.",
+      "tr": "Gazete hırsızların arabayı çaldığını yazıyor."
+     },
+     {
+      "de": "Sie fragte, ob er schon gegessen habe.",
+      "tr": "Onun yemek yiyip yemediğini sordu."
+     },
+     {
+      "de": "Er fragte, wann der Zug ankomme.",
+      "tr": "Trenin ne zaman geleceğini sordu."
+     }
+    ]
+   },
+   {
+    "heading": "5. Karıştırılan konular: Konjunktiv II, Indikativ ve sollen",
+    "text": "Konjunktiv II'nin iki işi vardır. Birincisi dilek ve varsayımdır: Wenn ich Zeit hätte, würde ich kommen (Zamanım olsaydı gelirdim). İkincisi ise dolaylı anlatımda Konjunktiv I'in yedeğidir. Dolaylı anlatımda hätten görmen, cümlenin bir dilek olduğu anlamına gelmez. Sadece Konjunktiv I biçimi Indikativ ile aynı olduğu için kullanılmıştır.\nGünlük konuşmada Almanlar dolaylı anlatımda çoğunlukla Indikativ kullanır: Er hat gesagt, dass er krank ist. Bu konuşmada doğrudur. Ama haberlerde, resmi yazılarda ve sınavlarda Konjunktiv I beklenir.\nSöylenti anlatmanın bir yolu da sollen fiilidir: Er soll sehr reich sein (Çok zenginmiş, öyle diyorlar). Bu yapıda Konjunktiv kullanılmaz. Türkçedeki -mış anlamına en yakın yapı budur. Yan cümlede ise yine Konjunktiv I gerekir.",
+    "table": [
+     [
+      "Yapı",
+      "Örnek",
+      "Anlamı"
+     ],
+     [
+      "Konjunktiv I",
+      "Er sagt, er sei reich.",
+      "Zengin olduğunu söylüyor (aktarma)."
+     ],
+     [
+      "Konjunktiv II (dilek)",
+      "Wenn er reich wäre, ...",
+      "Zengin olsaydı ... (varsayım)"
+     ],
+     [
+      "Konjunktiv II (yedek)",
+      "Sie sagen, sie hätten Geld.",
+      "Paraları olduğunu söylüyorlar (aktarma)."
+     ],
+     [
+      "sollen",
+      "Er soll reich sein.",
+      "Zenginmiş (söylenti)."
+     ],
+     [
+      "Indikativ",
+      "Er sagt, dass er reich ist.",
+      "Günlük konuşmada aktarma."
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Wenn ich mehr Geld hätte, würde ich ein Haus kaufen.",
+      "tr": "Daha çok param olsaydı bir ev alırdım. (dilek, aktarma değil)"
+     },
+     {
+      "de": "Die Mieter sagen, sie hätten die Miete bezahlt.",
+      "tr": "Kiracılar kirayı ödediklerini söylüyor. (aktarma)"
+     },
+     {
+      "de": "Der Schauspieler soll schwer krank sein.",
+      "tr": "Oyuncu ağır hastaymış. (söylenti)"
+     },
+     {
+      "de": "Er hat mir gesagt, dass er keine Lust hat.",
+      "tr": "Bana canının istemediğini söyledi. (günlük konuşma)"
+     }
+    ]
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "Er sagte, er war müde.",
+    "right": "Er sagte, er sei müde.",
+    "why": "Türkçede 'yorgun olduğunu söyledi' derken geçmiş zaman düşünüldüğü için Präteritum kullanılıyor. Ama aktaran fiil geçmişte olsa bile Konjunktiv I şimdiki zaman biçimi kalır. 'er war' ise hem Indikativ olduğu için aktarma gibi durmaz hem de anlamı değiştirir."
+   },
+   {
+    "wrong": "Sie sagt, sie seie krank.",
+    "right": "Sie sagt, sie sei krank.",
+    "why": "sein düzensizdir ve üçüncü tekil şahısta -e eki almaz. Doğru biçimler şöyledir: ich sei, du seist, er sei, wir seien, ihr seiet, sie seien."
+   },
+   {
+    "wrong": "Die Kinder sagen, sie haben Hunger.",
+    "right": "Die Kinder sagen, sie hätten Hunger.",
+    "why": "Çoğulda Konjunktiv I biçimi olan 'haben', Indikativ ile aynıdır. Aktarma belli olmadığı için Konjunktiv II kullanılır (hätten). sein'da bu sorun yoktur: sie seien."
+   },
+   {
+    "wrong": "Er sagt, er habe nach Berlin gefahren.",
+    "right": "Er sagt, er sei nach Berlin gefahren.",
+    "why": "Geçmiş zamanda yardımcı fiil Perfekt'teki gibi seçilir. fahren, gehen, kommen, fliehen, sein ve bleiben sein ile kurulur, bu yüzden sei gerekir."
+   },
+   {
+    "wrong": "Sie sagt, dass ihr Sohn komme morgen.",
+    "right": "Sie sagt, dass ihr Sohn morgen komme.",
+    "why": "dass, ob ve soru kelimeleriyle kurulan yan cümlelerde çekimli fiil sona gider. dass yoksa fiil ikinci sırada olur: Sie sagt, ihr Sohn komme morgen."
+   }
+  ],
+  "summary": [
+   "Konjunktiv I, başkasının sözlerini tarafsız aktarmak için kullanılır. Türkçedeki -mış ve '-dığını söyledi' yapılarına benzer, en çok haberlerde ve resmi metinlerde görülür.",
+   "Kuruluşu şöyledir: mastar kökü + ek. Üçüncü tekil şahısta fiil her zaman -e ile biter ve ünlü değişmez (er komme, er müsse, er habe). Tek istisna sein'dır: er sei, sie seien.",
+   "Biçim Indikativ ile aynıysa (özellikle çoğulda: sie haben, sie kommen) Konjunktiv II kullanılır: hätten, kämen, würden + mastar.",
+   "Geçmiş zaman sei/habe + Partizip II ile kurulur. Hareket fiilleri ile sein ve bleiben sei alır. Gelecek zaman werde + mastar ile kurulur, çoğulda würden + mastar olur.",
+   "Aktaran fiilin zamanı (sagt, sagte) Konjunktiv I biçimini değiştirmez. dass, ob veya soru kelimesi varsa fiil sona gider.",
+   "Dilek bildiren Konjunktiv II, söylenti bildiren sollen ve günlük konuşmadaki Indikativ, Konjunktiv I ile karıştırılmamalıdır."
+  ]
+ },
+ "nominalisierung": {
+  "sections": [
+   {
+    "heading": "1. Nominalisierung nedir, ne zaman kullanılır?",
+    "text": "Nominalisierung (isimleştirme), bir fiili ya da bütün bir yan cümleyi isme çevirmektir. Yan cümle (Nebensatz), weil, obwohl, bevor gibi bir bağlaçla başlayan ve fiili sonda olan cümledir. Bağlaç (Konjunktion) cümle bağlayan kelime, edat (Präposition) ise bir ismin önüne gelen kelimedir.\nAlmancada iki üslup vardır. Fiilli üslupta (Verbalstil) yan cümle kurulur: Weil es regnet. İsimli üslupta (Nominalstil) bağlaç yerine edat, fiil yerine isim gelir: wegen des Regens. Nominalstil gazete, bilimsel metin, resmi mektup ve C1 sınavlarının yazma bölümünde çok kullanılır. Konuşmada ise çoğunlukla yan cümle tercih edilir.\nTürkçede de aynı şeyi yaparız: \"Yağmur yağdığı için\" yerine \"yağmur nedeniyle\", \"o gitmeden önce\" yerine \"onun gidişinden önce\" deriz. Almancada da bağlaçlı yan cümle, edat + isim grubuna dönüşür.",
+    "table": [],
+    "examples": [
+     {
+      "de": "Weil das Wetter schlecht war, blieben wir zu Hause.",
+      "tr": "Hava kötü olduğu için evde kaldık. (yan cümle)"
+     },
+     {
+      "de": "Wegen des schlechten Wetters blieben wir zu Hause.",
+      "tr": "Kötü hava nedeniyle evde kaldık. (isimleştirme)"
+     },
+     {
+      "de": "Nachdem er zurückgekehrt war, fand er eine neue Stelle.",
+      "tr": "O döndükten sonra yeni bir iş buldu."
+     },
+     {
+      "de": "Nach seiner Rückkehr fand er eine neue Stelle.",
+      "tr": "Dönüşünden sonra yeni bir iş buldu."
+     }
+    ]
+   },
+   {
+    "heading": "2. Adım 1: Bağlacın yerine doğru edatı koymak",
+    "text": "İlk iş, yan cümledeki bağlacın anlamını bulup ona denk gelen edatı seçmektir. Her edat belirli bir hali (Kasus) ister. Genitiv (-in hali, des/der), Dativ (-e hali, dem/der) ya da Akkusativ (-i hali, den/die/das) olabilir. Edatın istediği hal, artikelin ve iyelik zamirinin sonunu belirler.\nDikkat: wegen sebep, trotz ise karşıtlık bildirir. Bevor ile vor (önce), nachdem ile nach (sonra) eşleşir. Seit ise geçmişte başlayıp hâlâ süren bir durumu anlatır.\nwährend hem bağlaç hem edat olabilir. Bağlaç olarak arkasından yan cümle gelir (während wir arbeiten), edat olarak ise Genitiv ister (während der Arbeit).",
+    "table": [
+     [
+      "Yan cümle (bağlaç)",
+      "Anlam",
+      "Edat",
+      "Hal"
+     ],
+     [
+      "weil / da",
+      "-dığı için",
+      "wegen / aufgrund",
+      "Genitiv"
+     ],
+     [
+      "obwohl",
+      "-dığı halde",
+      "trotz",
+      "Genitiv"
+     ],
+     [
+      "während",
+      "-ken, sırasında",
+      "während",
+      "Genitiv"
+     ],
+     [
+      "statt dass / statt zu",
+      "-mek yerine",
+      "statt",
+      "Genitiv"
+     ],
+     [
+      "bevor",
+      "-meden önce",
+      "vor",
+      "Dativ"
+     ],
+     [
+      "nachdem",
+      "-dikten sonra",
+      "nach",
+      "Dativ"
+     ],
+     [
+      "seit / seitdem",
+      "-diğinden beri",
+      "seit",
+      "Dativ"
+     ],
+     [
+      "wenn / als (zaman)",
+      "-ken, -diğinde",
+      "bei (beim)",
+      "Dativ"
+     ],
+     [
+      "um ... zu / damit",
+      "-mek için",
+      "zu (zum / zur)",
+      "Dativ"
+     ],
+     [
+      "wenn / falls (koşul)",
+      "eğer ... ise",
+      "bei",
+      "Dativ"
+     ],
+     [
+      "indem",
+      "-erek",
+      "durch",
+      "Akkusativ"
+     ],
+     [
+      "ohne dass / ohne zu",
+      "-meden",
+      "ohne",
+      "Akkusativ"
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Obwohl sie müde war, arbeitete sie weiter. → Trotz ihrer Müdigkeit arbeitete sie weiter.",
+      "tr": "Yorgun olmasına rağmen çalışmaya devam etti. → Yorgunluğuna rağmen çalışmaya devam etti."
+     },
+     {
+      "de": "Bevor der Film beginnt, kaufen wir Popcorn. → Vor dem Beginn des Films kaufen wir Popcorn.",
+      "tr": "Film başlamadan önce patlamış mısır alıyoruz. → Filmin başlamasından önce patlamış mısır alıyoruz."
+     },
+     {
+      "de": "Während des Unterrichts darf man nicht telefonieren.",
+      "tr": "Ders sırasında telefonla konuşulmaz."
+     },
+     {
+      "de": "Indem man regelmäßig übt, verbessert man die Aussprache. → Durch regelmäßiges Üben verbessert man die Aussprache.",
+      "tr": "Düzenli çalışarak telaffuz gelişir. → Düzenli çalışma sayesinde telaffuz gelişir."
+     },
+     {
+      "de": "Aufgrund der hohen Kosten wurde das Projekt gestoppt.",
+      "tr": "Yüksek maliyetler nedeniyle proje durduruldu."
+     }
+    ]
+   },
+   {
+    "heading": "3. Adım 2: Fiilden isim yapmak",
+    "text": "İkinci adım, yan cümlenin fiilini isme çevirmektir. Bunun üç yolu var.\nBirinci yol: Mastarın kendisini isim yapmak. Fiilin mastar hali büyük harfle yazılır ve her zaman das (nötr) olur: lesen → das Lesen, kochen → das Kochen. Genitiv'de des ve sonda -s gelir: des Kochens. Bu isim, işin kendisini, yani süreci anlatır.\nİkinci yol: Fiil köküne -ung eklemek. -ung ile biten isimlerin hepsi die (dişil) olur: erklären → die Erklärung, verbessern → die Verbesserung. Bu isimler genelde işin sonucunu ya da eylemin adını anlatır.\nÜçüncü yol: Ek almayan, kökten türeyen isimler. Bunların çoğu der olur ve sesli harfi değişebilir: fliegen → der Flug, ausziehen → der Auszug. Bazıları ise die'dir: abfahren → die Abfahrt, ankommen → die Ankunft, abreisen → die Abreise. Bu isimleri tek tek öğrenmek gerekir, çünkü her fiil -ung almaz.",
+    "table": [
+     [
+      "Yöntem",
+      "Fiil",
+      "İsim",
+      "Artikel"
+     ],
+     [
+      "Mastar → isim",
+      "kochen",
+      "das Kochen",
+      "das (her zaman)"
+     ],
+     [
+      "Mastar → isim",
+      "Auto fahren",
+      "das Autofahren",
+      "das (her zaman)"
+     ],
+     [
+      "-ung eki",
+      "erklären",
+      "die Erklärung",
+      "die (her zaman)"
+     ],
+     [
+      "-ung eki",
+      "eröffnen",
+      "die Eröffnung",
+      "die (her zaman)"
+     ],
+     [
+      "-ung eki",
+      "verbessern",
+      "die Verbesserung",
+      "die (her zaman)"
+     ],
+     [
+      "Kökten (ek yok)",
+      "fliegen",
+      "der Flug",
+      "çoğunlukla der"
+     ],
+     [
+      "Kökten (ek yok)",
+      "ausziehen",
+      "der Auszug",
+      "çoğunlukla der"
+     ],
+     [
+      "Kökten (ek yok)",
+      "besuchen",
+      "der Besuch",
+      "çoğunlukla der"
+     ],
+     [
+      "Kökten (ek yok)",
+      "beginnen",
+      "der Beginn",
+      "çoğunlukla der"
+     ],
+     [
+      "Kökten, -t / -e ile",
+      "abfahren / zurückkehren",
+      "die Abfahrt / die Rückkehr",
+      "die"
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Die Erklärung des Lehrers war sehr klar.",
+      "tr": "Öğretmenin açıklaması çok netti."
+     },
+     {
+      "de": "Die Eröffnung des Museums findet im Mai statt.",
+      "tr": "Müzenin açılışı mayısta yapılacak."
+     },
+     {
+      "de": "Das Kochen macht mir Spaß.",
+      "tr": "Yemek yapmak bana keyif veriyor."
+     },
+     {
+      "de": "Seit ihrem Auszug wohnt sie allein.",
+      "tr": "Evden taşındığından beri yalnız yaşıyor."
+     }
+    ]
+   },
+   {
+    "heading": "4. Adım 3: Özne, nesne ve zarf ne olur?",
+    "text": "Yan cümledeki özne ve nesne kaybolmaz, ismin arkasına Genitiv olarak ya da iyelik zamiri (sein, ihr gibi) olarak gelir. Özne bir zamirse (er, sie, wir) iyelik zamiri kullanılır: er kehrt zurück → seine Rückkehr. Özne ya da nesne bir isimse Genitiv olur: die Gäste kommen an → die Ankunft der Gäste. Artikelsiz çoğullarda von + Dativ kullanılır: die Lösung von Aufgaben.\nFiili niteleyen zarf, isimleşince sıfat olur ve çekim eki alır: es schneit heftig → wegen des heftigen Schneefalls.\nİyelik zamirinin ve artikelin sonunu, edatın istediği hal ile ismin cinsi birlikte belirler. Ayrıca bazı edatlar artikelle birleşir: bei + dem = beim, zu + dem = zum, zu + der = zur. Mastardan gelen isimler das olduğu için çoğunlukla beim ve zum ile kullanılır.",
+    "table": [
+     [
+      "İsmin cinsi",
+      "Dativ (vor, nach, seit, bei, zu)",
+      "Genitiv (wegen, trotz, während)"
+     ],
+     [
+      "der (der Besuch)",
+      "seinem / ihrem Besuch",
+      "seines / ihres Besuchs"
+     ],
+     [
+      "die (die Rückkehr)",
+      "seiner / ihrer Rückkehr",
+      "seiner / ihrer Rückkehr"
+     ],
+     [
+      "das (das Kochen)",
+      "dem Kochen → beim / zum Kochen",
+      "des Kochens"
+     ],
+     [
+      "Çoğul (die Ferien)",
+      "den Ferien",
+      "der Ferien"
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Nachdem die Gäste angekommen waren, begann das Fest. → Nach der Ankunft der Gäste begann das Fest.",
+      "tr": "Misafirler geldikten sonra kutlama başladı. → Misafirlerin gelişinden sonra kutlama başladı."
+     },
+     {
+      "de": "Weil die Preise stark gestiegen sind, ... → Wegen des starken Anstiegs der Preise ...",
+      "tr": "Fiyatlar çok arttığı için ... → Fiyatların büyük artışı nedeniyle ..."
+     },
+     {
+      "de": "Wenn man Auto fährt, sollte man nicht telefonieren. → Beim Autofahren sollte man nicht telefonieren.",
+      "tr": "Araba kullanırken telefonla konuşulmamalı."
+     },
+     {
+      "de": "Um die Gesundheit zu verbessern, treibt er Sport. → Zur Verbesserung der Gesundheit treibt er Sport.",
+      "tr": "Sağlığını iyileştirmek için spor yapıyor."
+     },
+     {
+      "de": "Während des Kochens höre ich gern Musik.",
+      "tr": "Yemek yaparken müzik dinlemeyi severim."
+     }
+    ]
+   },
+   {
+    "heading": "5. Karıştırılan noktalar",
+    "text": "bei ile zu karışır. beim + isim \"bir şey yapılırken, sırasında\" demektir ve wenn/als cümlesinin yerine geçer. zum/zur + isim ise \"bir şey için\" anlamındadır ve um ... zu cümlesinin yerine geçer.\nwegen ile trotz karışır. wegen sebep bildirir (weil). trotz ise beklenenin tersini bildirir (obwohl). aufgrund, wegen ile aynı anlamdadır ama daha resmidir. durch ise \"-erek, sayesinde\" demektir (indem), sebep bağlacı weil'in karşılığı değildir.\nvor, nach ve seit karışır. vor = -meden önce (bevor), nach = -dikten sonra (nachdem), seit = -diğinden beri (seit). Üçü de Dativ ister.\nİsim yapan ekler de karışır. -ung fiillerden isim yapar (die). -heit ve -keit ise sıfatlardan isim yapar: krank → die Krankheit, müde → die Müdigkeit. -er eki eylemi yapan kişiyi anlatır (der Leser = okuyucu), eylemin kendisini değil. Boşluktaki artikel de ipucudur: die ___ ise -ung ya da dişil bir isim, das ___ ise mastar isim beklenir.",
+    "table": [
+     [
+      "Edat",
+      "Anlam",
+      "Yan cümle karşılığı",
+      "Örnek"
+     ],
+     [
+      "beim",
+      "-ken, sırasında",
+      "wenn / als",
+      "beim Kochen"
+     ],
+     [
+      "zum / zur",
+      "-mek için",
+      "um ... zu",
+      "zur Verbesserung"
+     ],
+     [
+      "wegen / aufgrund",
+      "nedeniyle",
+      "weil / da",
+      "wegen des Wetters"
+     ],
+     [
+      "trotz",
+      "-e rağmen",
+      "obwohl",
+      "trotz ihrer Müdigkeit"
+     ],
+     [
+      "durch",
+      "-erek, sayesinde",
+      "indem",
+      "durch regelmäßiges Üben"
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Beim Lesen trage ich eine Brille.",
+      "tr": "Okurken gözlük takarım."
+     },
+     {
+      "de": "Zum Lesen brauche ich mehr Licht.",
+      "tr": "Okumak için daha fazla ışığa ihtiyacım var."
+     },
+     {
+      "de": "Seit dem Beginn des Kurses lerne ich jeden Tag.",
+      "tr": "Kurs başladığından beri her gün çalışıyorum."
+     },
+     {
+      "de": "Der Leser findet die Erklärung im Anhang.",
+      "tr": "Okuyucu açıklamayı ekte bulur. (der Leser = kişi, das Lesen = okuma eylemi)"
+     }
+    ]
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "Nach ihre Rückkehr rief sie mich an.",
+    "right": "Nach ihrer Rückkehr rief sie mich an.",
+    "why": "nach Dativ ister. Rückkehr dişil (die) olduğu için Dativ'de iyelik zamiri ihrer olur. ihre, Nominativ ya da Akkusativ halidir."
+   },
+   {
+    "wrong": "Während das Kochen höre ich Musik.",
+    "right": "Während des Kochens höre ich Musik.",
+    "why": "während edat olarak kullanılınca Genitiv ister. Mastardan gelen isimler das olduğu için Genitiv'de des alır ve isme -s eklenir."
+   },
+   {
+    "wrong": "Die Erklärheit des Lehrers war klar.",
+    "right": "Die Erklärung des Lehrers war klar.",
+    "why": "Fiillerden isim -ung ile yapılır. -heit ve -keit sıfatlardan isim yapar (krank → Krankheit). Bu yüzden fiile eklenmez."
+   },
+   {
+    "wrong": "Seit ihrer Ausziehung wohnt sie allein.",
+    "right": "Seit ihrem Auszug wohnt sie allein.",
+    "why": "Her fiil -ung almaz. ausziehen fiilinin ismi der Auszug'dur. seit Dativ ister ve Auszug eril olduğu için ihrem olur."
+   },
+   {
+    "wrong": "Wegen dem schlechten Wetter blieben wir zu Hause.",
+    "right": "Wegen des schlechten Wetters blieben wir zu Hause.",
+    "why": "Günlük konuşmada wegen ile Dativ duyulur. Ama yazı dilinde ve C1 sınavlarında wegen, trotz ve während Genitiv ile kullanılmalıdır."
+   }
+  ],
+  "summary": [
+   "Nominalisierung, yan cümlenin yerine edat + isim grubu kullanmaktır. Yazı dilinde ve resmi metinlerde tercih edilir.",
+   "Bağlacı anlamına göre edata çevir: weil → wegen/aufgrund, obwohl → trotz, bevor → vor, nachdem → nach, seit → seit, wenn → bei, um ... zu → zu, indem → durch.",
+   "wegen, trotz, während ve statt Genitiv ister. vor, nach, seit, bei ve zu Dativ ister. durch ve ohne Akkusativ ister.",
+   "Mastardan yapılan isimler das olur (das Lesen, beim Lesen). -ung ile bitenler die olur (die Erklärung). Kökten türeyenler çoğunlukla der olur (der Flug, der Auszug) ve tek tek öğrenilmelidir.",
+   "Özne zamirse iyelik zamirine (er → sein), isimse Genitiv'e dönüşür. Zarf ise sıfat olur (stark → des starken ...).",
+   "-heit/-keit sıfattan, -ung fiilden isim yapar. -er eki eylemi yapan kişiyi anlatır."
+  ]
+ },
+ "fvg": {
+  "sections": [
+   {
+    "heading": "1. Funktionsverbgefüge nedir, ne işe yarar?",
+    "text": "Funktionsverbgefüge (kısaca FVG), bir isim ile bir fiilin birleşip tek bir anlam oluşturduğu kalıplardır. Böyle bir kalıpta asıl anlamı isim taşır. Fiil ise kendi anlamını büyük ölçüde kaybetmiştir ve yalnızca cümleyi taşır. Bu tür fiillere Funktionsverb (fonksiyon fiili, yani anlamı zayıflamış yardımcı fiil) denir. Örneğin eine Entscheidung treffen kalıbında treffen aslında 'vurmak, isabet ettirmek, buluşmak' demektir, ama burada sadece 'karar vermek' anlamını taşır.\nTürkçede de aynı yapı çok yaygındır: karar vermek, soru sormak, veda etmek, yürürlüğe girmek, dikkate almak, eleştiri yöneltmek. Asıl tuzak, iki dilde kullanılan fiilin genellikle farklı olmasıdır. Türkçede karar 'verilir', Almancada ise 'getroffen' edilir, yani geben kullanılmaz. Bu yüzden FVG'ler kelime kelime çevrilmez, isim ve fiil birlikte, bir bütün olarak ezberlenir.\nFVG'ler özellikle resmî dilde sık geçer: haberlerde, kanun ve yönetmelik metinlerinde, iş yazışmalarında, akademik metinlerde. Çoğunun tek kelimelik bir karşılığı da vardır (entscheiden gibi). Ama FVG daha resmî ve daha nesnel bir ton verir, bazen de anlamı biraz daha belirgin kılar.",
+    "table": [],
+    "examples": [
+     {
+      "de": "Der Minister hat gestern eine Entscheidung getroffen.",
+      "tr": "Bakan dün bir karar verdi."
+     },
+     {
+      "de": "Wir entscheiden morgen über das Projekt.",
+      "tr": "Proje hakkında yarın karar veriyoruz. (tek fiille, daha günlük)"
+     },
+     {
+      "de": "Wir treffen morgen eine Entscheidung über das Projekt.",
+      "tr": "Proje hakkında yarın bir karar alıyoruz. (FVG ile, daha resmî)"
+     },
+     {
+      "de": "Die Lehrerin stellt der Klasse eine schwierige Frage.",
+      "tr": "Öğretmen sınıfa zor bir soru soruyor."
+     }
+    ]
+   },
+   {
+    "heading": "2. Nasıl kurulur? Adım adım",
+    "text": "FVG'ler iki ana tipe ayrılır. Birinci tipte isim Akkusativ (belirtme durumu) nesnesidir: eine Entscheidung treffen, eine Frage stellen, Kritik üben. İkinci tipte isim bir edatla birlikte gelir: in Kraft treten, zur Verfügung stehen, in Betrieb nehmen. İkinci tipte edat ve artikel sabittir, değiştirilemez. Örneğin zur (zu der) her zaman kaynaşmış biçimde kalır.\nCümle kurarken şu adımları izle. 1) Anlamı taşıyan ismi belirle (Kraft, Verfügung, Abschied...). 2) Bu isimle birlikte ezberlediğin fiili seç. 3) Fiili özneye göre çekimle ve ana cümlede ikinci sıraya koy. 4) İsim kısmını (edatıyla birlikte) cümlenin sonuna, ayrılabilen fiillerin ön eki gibi yerleştir. Böylece bir cümle çerçevesi (Satzklammer) oluşur.\nPerfekt'te yardımcı fiili fonksiyon fiili belirler, isim değil. treten ve gehen gibi hareket fiilleri sein alır: ist in Kraft getreten. nehmen, stellen, treffen, üben ise haben alır: hat Abschied genommen. Yan cümlede çekimli fiil en sona gider ve isim kısmı ondan hemen önce durur.",
+    "table": [
+     [
+      "Tip",
+      "Yapı",
+      "Örnek"
+     ],
+     [
+      "Akkusativ isim + fiil",
+      "eine Entscheidung treffen",
+      "Sie trifft heute eine Entscheidung."
+     ],
+     [
+      "Akkusativ isim + fiil",
+      "eine Frage stellen",
+      "Er stellt dem Arzt eine Frage."
+     ],
+     [
+      "Edat + isim + fiil",
+      "in Kraft treten",
+      "Die Regel tritt im Mai in Kraft."
+     ],
+     [
+      "Edat + isim + fiil",
+      "in Betrieb nehmen",
+      "Die Stadt nimmt die Anlage in Betrieb."
+     ],
+     [
+      "Perfekt (sein)",
+      "in Kraft treten",
+      "Die Regel ist im Mai in Kraft getreten."
+     ],
+     [
+      "Perfekt (haben)",
+      "Abschied nehmen",
+      "Er hat Abschied genommen."
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Der Vertrag ist am 1. März in Kraft getreten.",
+      "tr": "Sözleşme 1 Mart'ta yürürlüğe girdi."
+     },
+     {
+      "de": "Die Stadt hat die neue U-Bahn-Linie in Betrieb genommen.",
+      "tr": "Belediye yeni metro hattını işletmeye aldı."
+     },
+     {
+      "de": "Er hat am Bahnhof Abschied von seiner Familie genommen.",
+      "tr": "Garda ailesine veda etti."
+     },
+     {
+      "de": "Ich weiß, dass die neue Regel bald in Kraft tritt.",
+      "tr": "Yeni kuralın yakında yürürlüğe gireceğini biliyorum."
+     }
+    ]
+   },
+   {
+    "heading": "3. Sık kullanılan kalıplar: fiillere göre",
+    "text": "FVG'leri fonksiyon fiiline göre gruplayarak öğrenmek ezberi kolaylaştırır. Aynı fiil birçok kalıpta geçer. stellen ve nehmen en verimli fiillerdir. Bazı kalıplar ayrıca belirli bir edatlı tamlayıcı ister: Kritik üben an + Dativ, Rücksicht nehmen auf + Akkusativ, Abschied nehmen von + Dativ. Bu edatlar da kalıbın parçasıdır ve birlikte öğrenilmelidir.\nTablodaki son sütunda, varsa tek kelimelik karşılık görülüyor. Anlamı hatırlamak için bu karşılık yardımcı olur, ama resmî bir metinde FVG genellikle daha doğal durur. Tire (-) işareti, yaygın bir tek fiil karşılığı olmadığını gösterir.",
+    "table": [
+     [
+      "Fiil",
+      "Kalıp",
+      "Türkçe anlamı",
+      "Tek fiil karşılığı"
+     ],
+     [
+      "treffen",
+      "eine Entscheidung treffen",
+      "karar vermek",
+      "entscheiden"
+     ],
+     [
+      "treffen",
+      "Vorbereitungen treffen",
+      "hazırlık yapmak",
+      "vorbereiten"
+     ],
+     [
+      "stellen",
+      "eine Frage stellen (+ Dativ kişi)",
+      "soru sormak",
+      "fragen"
+     ],
+     [
+      "stellen",
+      "etwas in Frage stellen",
+      "bir şeyi sorgulamak, şüpheyle karşılamak",
+      "bezweifeln"
+     ],
+     [
+      "stellen",
+      "einen Antrag stellen (auf + Akk.)",
+      "başvuruda bulunmak",
+      "beantragen"
+     ],
+     [
+      "stellen",
+      "etwas zur Verfügung stellen",
+      "bir şeyi birinin kullanımına sunmak",
+      "bereitstellen"
+     ],
+     [
+      "stehen",
+      "zur Verfügung stehen",
+      "emrinde olmak, kullanıma hazır olmak",
+      "verfügbar sein"
+     ],
+     [
+      "stehen",
+      "zur Diskussion stehen",
+      "tartışma konusu olmak, gündemde olmak",
+      "diskutiert werden"
+     ],
+     [
+      "nehmen",
+      "Rücksicht nehmen auf + Akk.",
+      "birini/bir şeyi gözetmek, saygı göstermek",
+      "berücksichtigen"
+     ],
+     [
+      "nehmen",
+      "Abschied nehmen von + Dat.",
+      "veda etmek",
+      "sich verabschieden"
+     ],
+     [
+      "nehmen",
+      "etwas in Betrieb nehmen",
+      "işletmeye almak, devreye sokmak",
+      "-"
+     ],
+     [
+      "nehmen",
+      "etwas in Anspruch nehmen",
+      "bir şeyden yararlanmak; (zaman) almak",
+      "beanspruchen"
+     ],
+     [
+      "treten",
+      "in Kraft treten",
+      "yürürlüğe girmek",
+      "gültig werden"
+     ],
+     [
+      "üben",
+      "Kritik üben an + Dat.",
+      "eleştiri yöneltmek",
+      "kritisieren"
+     ],
+     [
+      "bringen",
+      "etwas zum Ausdruck bringen",
+      "bir şeyi ifade etmek",
+      "ausdrücken"
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Die Gewerkschaft übt scharfe Kritik an der Regierung.",
+      "tr": "Sendika hükümete sert eleştiriler yöneltiyor."
+     },
+     {
+      "de": "Bitte nehmen Sie Rücksicht auf ältere Fahrgäste.",
+      "tr": "Lütfen yaşlı yolcuları gözetin."
+     },
+     {
+      "de": "Ich habe einen Antrag auf ein Visum gestellt.",
+      "tr": "Vize için başvuruda bulundum."
+     },
+     {
+      "de": "Viele Bürger nehmen diese Beratung in Anspruch.",
+      "tr": "Birçok vatandaş bu danışmanlık hizmetinden yararlanıyor."
+     },
+     {
+      "de": "Sie hat ihre Dankbarkeit deutlich zum Ausdruck gebracht.",
+      "tr": "Minnettarlığını açıkça ifade etti."
+     }
+    ]
+   },
+   {
+    "heading": "4. Durum mu, değişim mi, biri mi yaptırıyor?",
+    "text": "Birçok FVG aynı isimle farklı fiiller alır ve fiil anlamın türünü belirler. stehen ve sein bir durum bildirir: bir şey o haldedir. treten, gehen ve kommen bir değişim ya da başlangıç bildirir: bir şey o hale girer. stellen, setzen ve nehmen ise birinin bir şeyi o hale getirdiğini bildirir. Bu son grup Akkusativ nesne ister.\nEn önemli ayrım stehen ile stellen arasındadır. zur Verfügung stehen kalıbında özne, hazır olan kişi ya da şeyin kendisidir ve Akkusativ nesne yoktur. zur Verfügung stellen kalıbında ise özne bir şeyi başkasının kullanımına sunar. Aynı şekilde zur Diskussion stehen 'tartışılıyor, gündemde' demektir, edilgen bir anlam taşır. zur Diskussion stellen ise 'tartışmaya açmak' anlamına gelir.\nBu kalıplarda sein, liegen veya geben gibi fiiller kullanılmaz. Durum bildiren kalıplarda kural olarak stehen gelir. Eksik bir alan varsa ve tabloda bir hücre boşsa (-), o biçim yaygın değildir. Kendin bir biçim türetme.",
+    "table": [
+     [
+      "Durum (öyledir)",
+      "Değişim (o hale girer)",
+      "Biri yapar (o hale getirir)"
+     ],
+     [
+      "in Kraft sein",
+      "in Kraft treten",
+      "in Kraft setzen"
+     ],
+     [
+      "in Betrieb sein",
+      "in Betrieb gehen",
+      "in Betrieb nehmen"
+     ],
+     [
+      "zur Verfügung stehen",
+      "-",
+      "zur Verfügung stellen"
+     ],
+     [
+      "zur Diskussion stehen",
+      "-",
+      "zur Diskussion stellen"
+     ],
+     [
+      "in Bewegung sein",
+      "in Bewegung kommen",
+      "in Bewegung setzen"
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Der Konferenzraum steht Ihnen ab 9 Uhr zur Verfügung.",
+      "tr": "Toplantı salonu saat 9'dan itibaren kullanımınıza hazır."
+     },
+     {
+      "de": "Die Firma stellt allen Mitarbeitern einen Laptop zur Verfügung.",
+      "tr": "Şirket tüm çalışanlara bir dizüstü bilgisayar sağlıyor."
+     },
+     {
+      "de": "Der Vorstand hat den Plan zur Diskussion gestellt.",
+      "tr": "Yönetim kurulu planı tartışmaya açtı."
+     },
+     {
+      "de": "Diese Frage steht nicht zur Diskussion.",
+      "tr": "Bu mesele tartışmaya açık değil."
+     },
+     {
+      "de": "Das Kraftwerk ging 1985 in Betrieb.",
+      "tr": "Santral 1985'te faaliyete geçti."
+     }
+    ]
+   },
+   {
+    "heading": "5. Karıştırılan kalıplar ve farkları",
+    "text": "Bazı kalıplar birbirine çok benzer ama anlamları ya da yapıları farklıdır. eine Frage stellen 'soru sormak' demektir ve soru sorulan kişi Dativ olur: Ich stelle dem Lehrer eine Frage. Tek fiil fragen ise kişiyi Akkusativ alır: Ich frage den Lehrer. 'eine Frage fragen' ya da 'eine Frage machen' yanlıştır.\netwas in Frage stellen 'bir şeyi sorgulamak, geçerliliğinden şüphe etmek' anlamına gelir. in Frage kommen ise 'söz konusu olmak, uygun bir seçenek olmak' demektir. Yeni yazımda infrage stellen ve infrage kommen biçimleri de doğrudur. Her iki yazım da kabul edilir.\nTürkçe ve İngilizceden aktarma en sık hata kaynağıdır. 'Karar vermek' geben ile, 'make a decision' ise machen ile kurulmaz: doğrusu eine Entscheidung treffen. 'Eleştiri yapmak' için Kritik machen değil, resmî dilde Kritik üben kullanılır. 'Veda etmek' için Abschied nehmen kalıbı geçerlidir.",
+    "table": [
+     [
+      "Doğru kalıp",
+      "Yanlış (aktarma)",
+      "Not"
+     ],
+     [
+      "eine Entscheidung treffen",
+      "eine Entscheidung machen / geben",
+      "İngilizce make ve Türkçe vermek aktarılmaz"
+     ],
+     [
+      "eine Frage stellen",
+      "eine Frage fragen / machen",
+      "fragen zaten 'sormak' demektir"
+     ],
+     [
+      "Kritik üben an + Dat.",
+      "Kritik machen über",
+      "Edat an'dır, fiil üben'dir"
+     ],
+     [
+      "Rücksicht nehmen auf + Akk.",
+      "Rücksicht geben / machen",
+      "fiil her zaman nehmen'dir"
+     ],
+     [
+      "in Frage stellen (sorgulamak)",
+      "in Frage kommen ile karıştırmak",
+      "kommen: söz konusu olmak"
+     ]
+    ],
+    "examples": [
+     {
+      "de": "Der Journalist stellt dem Minister eine Frage.",
+      "tr": "Gazeteci bakana bir soru soruyor. (kişi Dativ)"
+     },
+     {
+      "de": "Der Journalist fragt den Minister.",
+      "tr": "Gazeteci bakana soruyor. (kişi Akkusativ)"
+     },
+     {
+      "de": "Niemand stellt seine Kompetenz in Frage.",
+      "tr": "Kimse onun yetkinliğini sorgulamıyor."
+     },
+     {
+      "de": "Ein Umzug kommt für uns nicht in Frage.",
+      "tr": "Taşınmak bizim için söz konusu değil."
+     }
+    ]
+   }
+  ],
+  "mistakes": [
+   {
+    "wrong": "Ich habe gestern eine wichtige Entscheidung gemacht.",
+    "right": "Ich habe gestern eine wichtige Entscheidung getroffen.",
+    "why": "İngilizce 'make a decision' ya da Türkçe 'karar vermek' aktarılmış. Almancada Entscheidung ismi yalnızca treffen fiiliyle kullanılır."
+   },
+   {
+    "wrong": "Der Chef hat scharfe Kritik über das Projekt gemacht.",
+    "right": "Der Chef hat scharfe Kritik an dem Projekt geübt.",
+    "why": "Resmî kalıp Kritik üben an + Dativ'dir. Fiil machen değil üben'dir, edat da über değil an'dır."
+   },
+   {
+    "wrong": "Bitte geben Sie Rücksicht auf die Kinder.",
+    "right": "Bitte nehmen Sie Rücksicht auf die Kinder.",
+    "why": "Rücksicht ismi her zaman nehmen fiiliyle kullanılır ve ardından auf + Akkusativ gelir."
+   },
+   {
+    "wrong": "Die neue Verordnung ist im Januar in Kraft gegangen.",
+    "right": "Die neue Verordnung ist im Januar in Kraft getreten.",
+    "why": "Türkçedeki 'yürürlüğe girmek' Almancada in Kraft treten kalıbıyla karşılanır. Perfekt'te yardımcı fiil sein'dır: ist ... getreten."
+   },
+   {
+    "wrong": "Wir haben am Flughafen Abschied von unseren Freunden gemacht.",
+    "right": "Wir haben am Flughafen Abschied von unseren Freunden genommen.",
+    "why": "Türkçedeki 'veda etmek' kalıbı etmek/machen ile kurulmaz. Almanca kalıp Abschied nehmen von + Dativ'dir, Perfekt'te de hat ... genommen olur."
+   }
+  ],
+  "summary": [
+   "Funktionsverbgefüge'de anlamı isim taşır, fonksiyon fiili (treffen, stellen, nehmen, stehen, treten, üben) yalnızca cümleyi taşır.",
+   "Kalıplar kelime kelime çevrilmez. İsim, fiil ve varsa edat birlikte ezberlenir (Rücksicht nehmen auf, Kritik üben an, Abschied nehmen von).",
+   "Çekimli fiil ikinci sıraya, isim kısmı cümlenin sonuna gider. Perfekt'te yardımcı fiili fonksiyon fiili belirler: ist in Kraft getreten, hat Abschied genommen.",
+   "stehen bir durum bildirir (zur Verfügung stehen, zur Diskussion stehen). stellen, nehmen ve setzen ise birinin bir şeyi o hale getirdiğini bildirir ve Akkusativ nesne ister.",
+   "eine Frage stellen (soru sormak) ile in Frage stellen (sorgulamak) ve in Frage kommen (söz konusu olmak) farklı anlamlar taşır.",
+   "FVG'ler resmî dilde, haberlerde, kanun metinlerinde ve iş yazışmalarında çok sık geçer."
+  ]
+ }
+}

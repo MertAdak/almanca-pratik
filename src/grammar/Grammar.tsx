@@ -1,5 +1,7 @@
 import { useState } from "react";
 import data from "../data/grammar.json";
+// Ayrıntılı anlatımlar: scripts/gen_lessons.mjs ile Claude kullanılarak üretildi.
+import lessonData from "../data/grammar_lessons.json";
 import { browserKV, load, save } from "../lib/storage";
 import { addXp, XP } from "../lib/xp";
 import { shuffle } from "../lib/shuffle";
@@ -8,6 +10,52 @@ import type { Submission } from "../lib/store";
 import type { SrsState } from "../lib/srs";
 
 type Topic = (typeof data.topics)[number];
+
+export interface Lesson {
+  sections: { heading: string; text: string; table: string[][]; examples: { de: string; tr: string }[] }[];
+  mistakes: { wrong: string; right: string; why: string }[];
+  summary: string[];
+}
+const LESSONS = lessonData as Record<string, Lesson>;
+
+function Table({ rows: [head, ...rows] }: { rows: string[][] }) {
+  return (
+    <table className="grammar-table">
+      <thead><tr>{head.map((c, i) => <th key={i}>{c}</th>)}</tr></thead>
+      <tbody>{rows.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j}>{c}</td>)}</tr>)}</tbody>
+    </table>
+  );
+}
+
+function LessonView({ lesson }: { lesson: Lesson }) {
+  return (
+    <>
+      {lesson.sections.map((s) => (
+        <section key={s.heading}>
+          <h3>{s.heading}</h3>
+          {s.text.split("\n").filter(Boolean).map((p, i) => <p key={i}>{p}</p>)}
+          {s.table.length > 1 ? <Table rows={s.table} /> : null}
+          <ul className="examples">
+            {s.examples.map((e) => (
+              <li key={e.de}><div lang="de">{e.de}</div><div className="muted small">{e.tr}</div></li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      <h3>Sık yapılan hatalar</h3>
+      <ul className="examples">
+        {lesson.mistakes.map((m) => (
+          <li key={m.wrong}>
+            <div lang="de"><s>{m.wrong}</s> → <b>{m.right}</b></div>
+            <div className="muted small">{m.why}</div>
+          </li>
+        ))}
+      </ul>
+      <h3>Özet</h3>
+      <ul>{lesson.summary.map((s) => <li key={s}>{s}</li>)}</ul>
+    </>
+  );
+}
 
 export const loadGrammarBest = () => load<Record<string, number>>(browserKV, "grammar", {});
 
@@ -82,21 +130,22 @@ export function Grammar({ srs, setSrs, subs }: SrsProps & { subs: Submission[] }
     return <Quiz title={open.title} entries={entries} onBack={() => setQuiz(false)} srs={srs} setSrs={setSrs} />;
   }
   if (open) {
-    const [head, ...rows] = open.table;
+    const lesson = LESSONS[open.id];
+    const actions = (
+      <div className="row start">
+        <button className="primary" onClick={() => setQuiz(true)}>{open.questions.length} soruyu çöz</button>
+        <button onClick={() => setOpen(null)}>Konulara dön</button>
+      </div>
+    );
     return (
-      <>
+      <article className="lesson">
         <header className="page-head"><h2>{open.title}</h2><span className="date">{open.level}</span></header>
         <p>{open.intro}</p>
-        <table className="grammar-table">
-          <thead><tr>{head.map((c, i) => <th key={i}>{c}</th>)}</tr></thead>
-          <tbody>{rows.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j}>{c}</td>)}</tr>)}</tbody>
-        </table>
+        <Table rows={open.table} />
         <ul lang="de">{open.examples.map((e) => <li key={e}>{e}</li>)}</ul>
-        <div className="row start">
-          <button className="primary" onClick={() => setQuiz(true)}>{open.questions.length} soruyu çöz</button>
-          <button onClick={() => setOpen(null)}>Konulara dön</button>
-        </div>
-      </>
+        {lesson ? <>{actions}<LessonView lesson={lesson} /></> : null}
+        {actions}
+      </article>
     );
   }
   const best = loadGrammarBest();
@@ -106,7 +155,7 @@ export function Grammar({ srs, setSrs, subs }: SrsProps & { subs: Submission[] }
   return (
     <>
       <header className="page-head"><h2>Gramer</h2></header>
-      <p className="meta">Kısa anlatım, ardından 10 soru. İnternet ve API gerekmez. Yanlış yaptığın sorular tekrar listene girer.</p>
+      <p className="meta">Konu anlatımı, ardından 10 soru. İnternet ve API gerekmez. Yanlış yaptığın sorular tekrar listene girer.</p>
       {due.length ? (
         <button className="primary" onClick={() => setReview(due.slice(0, 10))}>Yanlışlarını tekrar et ({due.length})</button>
       ) : null}

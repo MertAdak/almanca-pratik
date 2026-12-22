@@ -35,6 +35,7 @@ src/
   data/wiktionary_fixes.json, meaning_review.json  Wiktionary doğrulaması ve anlam incelemesi (scripts/verify_wiktionary.mjs, review_meanings.mjs)
   data/grammar.json       gramer konuları ve soruları
   grammar/, progress/     Gramer ve İlerleme sekmeleri
+  data/grammar_lessons.json  ayrıntılı konu anlatımları (scripts/gen_lessons.mjs)
   chat/                   Konuşma sekmesi (yazılı sohbet)
   quiz/, lib/quiz.ts      Test sekmesi: çalışılan kelimeler için üç aşamalı test
   lib/chat.ts             senaryolar, sohbet isteği ve seans özeti
