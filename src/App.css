@@ -474,18 +474,26 @@ summary > .solved { margin-left: 1.1rem; }
 .badge.hard { color: var(--pen); border-color: var(--pen); background: none; }
 
 /* Konuşma sekmesi */
-/* Mesaj solda, notu sağ sayfada tam karşısında: satır iki sayfayı da kaplar. */
+/* Mesajlar solda sık durur; sağ sayfa kaydırınca yerinde kalır ve yalnızca seçili mesajın notunu gösterir. */
 .chat { display: flex; flex-direction: column; gap: 1.5rem; margin: 1.6rem 0 1.4rem; }
-.turn { width: calc(100cqw - var(--pad) - 2.25rem); display: grid; grid-template-columns: calc(min((100 - var(--rw)) * 1cqw, 100cqw - var(--rmin)) - var(--pad) - var(--gap)) minmax(0, 1fr); column-gap: calc(var(--gap) + 2.25rem); align-items: start; }
+.turn.open { background: linear-gradient(var(--hi), var(--hi)) no-repeat 0 50% / 4px calc(100% - .6rem); margin-left: -1rem; padding-left: 1rem; }
+.turn-state { margin-left: .5rem; padding: 0 .5rem; min-height: 1.75rem; border-color: transparent; background: none; color: var(--ok); font-size: .94rem; }
+.turn-state.bad { color: var(--pen); }
+.turn-state[aria-pressed="true"] { border-color: currentColor; }
+.chat-notes { position: sticky; top: 2.3rem; max-height: calc(100vh - 4.6rem); overflow-y: auto; }
+.chat-notes .fixed { font-size: 1.15rem; line-height: 1.5; margin-bottom: 1rem; }
+.chat-notes .small { margin-top: 1rem; }
+/* Yazma alanı altta sabit; harf tuşları altındaki boşlukta durur, mesajları kapatmaz. */
+.composer { position: sticky; bottom: 0; z-index: 3; background: var(--page); padding: .8rem 0 5.2rem; }
+.leaf:has(> .composer) { padding-bottom: 0 !important; }
+.chat > :last-child { scroll-margin-bottom: 10.5rem; }
 .said p { margin: 2px 0 0; font-size: 1.3rem; line-height: 1.55; }
 .said .pen-line { line-height: 1.7; }
 .who { font-size: .94rem; font-weight: 700; color: var(--ink-2); }
-.note { padding-top: 1.5rem; }
 .note p { margin: 0 0 .5rem; max-width: none; }
 .turn-ok { color: var(--ok); font-weight: 700; }
 .summary { padding: 1.2rem 0; border-top: 1px solid var(--line); }
 @media (max-width: 1079px) {
-  .turn { width: auto; grid-template-columns: minmax(0, 1fr); }
   .note { padding-top: .4rem; }
   .sheet:has(.chat) .side { display: none; }
 }

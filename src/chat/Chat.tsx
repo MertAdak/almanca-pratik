@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Fixes } from "../components/Fixes";
 import { PenLine } from "../components/Pen";
-import { Side } from "../components/Side";
+import { Side, useWide } from "../components/Side";
 import { askChat, buildChatMessage, SCENARIOS, summarize, toSentenceCheck, weekScenario, weekWords, type ChatTurn, type Message, type Scenario } from "../lib/chat";
 import { canCheck } from "../lib/check";
 import { ClaudeError } from "../lib/claude";
@@ -12,7 +12,7 @@ import type { SrsState } from "../lib/srs";
 import { addXp, XP } from "../lib/xp";
 import { LEVELS } from "../data/vocab";
 
-/** Öğrencinin mesajına düşülen not: sağ sayfada, mesajın tam karşısında. */
+/** Mesajın notu: geniş pencerede sağ sayfada (yalnızca seçili mesajınki), darda mesajın altında. */
 function TurnNote({ turn }: { turn: ChatTurn }) {
   const r = toSentenceCheck(turn);
   if (r.correct && !r.errors.length) return <p className="turn-ok">✓ Doğru</p>;
@@ -22,6 +22,13 @@ function TurnNote({ turn }: { turn: ChatTurn }) {
       {r.natural_alternative && r.natural_alternative !== r.corrected ? <p className="small">Daha doğal: <i lang="de">{r.natural_alternative}</i></p> : null}
     </>
   );
+}
+
+/** Mesajın yanındaki kısa durum. */
+function turnLabel(turn: ChatTurn): string {
+  const r = toSentenceCheck(turn);
+  if (r.errors.length) return `${r.errors.length} düzeltme`;
+  return r.correct ? "✓ Doğru" : "Not";
 }
 
 interface Entry extends Message { turn?: ChatTurn }
@@ -37,6 +44,9 @@ function Session({ scenario, onBack, ...props }: Props & { scenario: Scenario; o
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
+  const wide = useWide();
+  // Notu açık mesaj; seçilmediyse en son düzeltilen.
+  const [picked, setPicked] = useState<number | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
   useEffect(() => { if (log.length > 1) endRef.current?.scrollIntoView({ block: "nearest" }); }, [log, busy]);
 
@@ -59,6 +69,7 @@ function Session({ scenario, onBack, ...props }: Props & { scenario: Scenario; o
     try {
       const turn = await askChat(props.settings, props.apiKey, buildChatMessage(scenario, level, log, message));
       setLog([...log, { from: "me", text: message, turn }, { from: "claude", text: turn.reply }]);
+      setPicked(null);
       props.addSubmission({ at: Date.now(), wordId: "chat", sentence: message, result: toSentenceCheck(turn) });
       addXp(turn.check.correct ? XP.sentenceCorrect : XP.sentence);
       setText("");
@@ -72,6 +83,8 @@ function Session({ scenario, onBack, ...props }: Props & { scenario: Scenario; o
   // Claude cevabının Türkçesi: önceki öğrenci mesajının turunda saklı.
   const translation = (i: number) => (i > 0 ? log[i - 1].turn?.reply_tr : undefined);
   const turns = log.flatMap((m) => (m.turn ? [m.turn] : []));
+  const shown = picked ?? log.reduce((last, m, i) => (m.turn ? i : last), -1);
+  const note = log[shown];
 
   return (
     <>
@@ -79,19 +92,34 @@ function Session({ scenario, onBack, ...props }: Props & { scenario: Scenario; o
         <b>{scenario.title}</b><span>{level}</span><span className="spacer" />
         <button className="link" onClick={done || !mine ? onBack : () => setDone(true)}>{done || !mine ? "Senaryolara dön" : "Sohbeti bitir"}</button>
       </div>
-      <Side><h3>Öğretmenin notları</h3></Side>
+      <Side>
+        <section className="chat-notes" aria-live="polite">
+          <h3>Öğretmenin notları</h3>
+          {note?.turn ? (
+            <div key={shown}>
+              {note.turn.check.errors.length ? <p className="fixed" lang="de">{note.turn.check.corrected}</p> : null}
+              <TurnNote turn={note.turn} />
+            </div>
+          ) : <p className="muted">{live ? "Mesaj yazınca düzeltmesi burada çıkar." : "Claude kapalıyken düzeltme yapılmaz."}</p>}
+        </section>
+      </Side>
       {!live ? <p className="small muted">Claude kapalı: sorular sabit, düzeltme yok. Ayarlardan açabilirsin.</p> : null}
       <div className="chat">
         {log.map((m, i) => (
-          <div key={i} className={`turn ${m.from}`}>
+          <div key={i} className={`turn ${m.from}${wide && m.turn && i === shown ? " open" : ""}`}>
             <div className="said">
-              <span className="who">{m.from === "me" ? "Sen" : "Claude"}</span>
+              <div className="who">
+                {m.from === "me" ? "Sen" : "Claude"}
+                {wide && m.turn ? (
+                  <button className={`turn-state${m.turn.check.errors.length ? " bad" : ""}`} aria-pressed={i === shown} title="Notu sağ sayfada göster" onMouseDown={(e) => e.preventDefault()} onClick={() => setPicked(i)}>{turnLabel(m.turn)}</button>
+                ) : null}
+              </div>
               {m.turn && toSentenceCheck(m.turn).errors.length ? (
                 <PenLine sentence={m.text} fixes={toSentenceCheck(m.turn).errors} corrected={m.turn.check.corrected} write />
               ) : <p lang="de">{m.text}</p>}
               {m.from === "claude" && translation(i) ? <details className="small muted"><summary>Türkçesi</summary>{translation(i)}</details> : null}
             </div>
-            {m.turn ? <div className="note"><TurnNote turn={m.turn} /></div> : null}
+            {!wide && m.turn ? <div className="note"><TurnNote turn={m.turn} /></div> : null}
           </div>
         ))}
         {busy ? <p className="muted small" role="status">Cevap yazılıyor…</p> : null}
@@ -109,7 +137,7 @@ function Session({ scenario, onBack, ...props }: Props & { scenario: Scenario; o
           <div className="row start"><button className="primary" onClick={onBack}>Yeni sohbet</button></div>
         </div>
       ) : (
-        <form onSubmit={(e) => { e.preventDefault(); void send(); }}>
+        <form className="composer" onSubmit={(e) => { e.preventDefault(); void send(); }}>
           {error ? <p className="small" role="alert">{error}</p> : null}
           <div className="row">
             <input autoFocus lang="de" aria-label="Mesajın" placeholder="Almanca yaz, Enter" value={text} onChange={(e) => setText(e.target.value)} className="chat-input" />
