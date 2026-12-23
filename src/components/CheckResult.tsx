@@ -12,7 +12,6 @@ export function CheckResult({ result, sentence, missingLabel = "Hedef kelimeyi k
     <div className={`result ${ok ? "ok-box" : "bad-box"}`}>
       <div className="headline">{ok ? "Doğru!" : result.used_target_word ? "Öğretmenin düzeltmeleri" : missingLabel}</div>
       {!ok ? <PenLine sentence={sentence} fixes={result.errors} corrected={result.corrected} write /> : null}
-      {!ok && result.errors.length === 0 ? <p className="pen-line" lang="de">{result.corrected}</p> : null}
       <div className="err-list write-note">
         {result.errors.map((e, i) => (
           <p key={i} className="err pen-note">

@@ -1,8 +1,8 @@
-import { penSegments, type Fix } from "../lib/pen";
+import { penLine, type Fix } from "../lib/pen";
 
 /**
  * Öğretmenin kırmızı kalemi: hatalı kısmın üstünü çizer, doğrusunu el yazısıyla yanına yazar.
- * Cümlede yeri bulunamayan bir düzeltme varsa altına düzeltilmiş cümlenin tamamı yazılır.
+ * Çizilen cümle her zaman `corrected` ile aynı sonucu verir; yeri değişen kelime çizilip yeni yerine yazılır.
  * write: düzeltme yeni geldiyse kalem hareketiyle çizilir.
  */
 export function PenLine({ sentence, fixes, corrected, write = false }: {
@@ -11,19 +11,15 @@ export function PenLine({ sentence, fixes, corrected, write = false }: {
   corrected?: string;
   write?: boolean;
 }) {
-  const { segments, missing } = penSegments(sentence, fixes);
+  const { segments, missing } = penLine(sentence, fixes, corrected);
   return (
     <>
       <p className={`pen-line${write ? " write" : ""}`} lang="de">
         {segments.map((seg, i) => seg.kind === "text" ? seg.text : (
-          <span key={i}><s>{seg.wrong}</s><span className="pen">{seg.fix}</span></span>
+          <span key={i}>{seg.wrong ? <s>{seg.wrong}</s> : null}{seg.fix ? <span className="pen">{seg.fix}</span> : null}</span>
         ))}
       </p>
-      {missing.length && corrected ? (
-        <p className={`pen-line${write ? " write" : ""}`} lang="de" style={{ marginTop: 0 }}>
-          <span className="pen" style={{ marginLeft: 0 }}>{corrected}</span>
-        </p>
-      ) : null}
+      {missing.length ? <p className="small muted" style={{ marginTop: 0 }}>Cümlede yeri bulunamayan düzeltme: {missing.map((f) => `${f.wrong} → ${f.fix}`).join(", ")}</p> : null}
     </>
   );
 }
