@@ -1,7 +1,7 @@
 // Sözlük: Almanca ya da Türkçe arama ve çalışma durumuna göre listeler.
 import { WORDS, type Word } from "../data/vocab";
 import { plain } from "./answer";
-import { cardKey, type SrsState } from "./srs";
+import { cardKey, testOf, type SrsState } from "./srs";
 
 export type DictFilter = "all" | "studied" | "hard" | "wanted";
 
@@ -30,13 +30,8 @@ export function searchWords(query: string, words: Word[] = WORDS): Word[] {
   return hits.sort((a, b) => a.r - b.r || a.w.l.length - b.w.l.length).map((h) => h.w);
 }
 
-/** Zor kelime: en az bir kez unutulmuş ya da FSRS zorluğu yüksek (10 üzerinden 7+). */
-export function isHard(srs: SrsState, id: string): boolean {
-  return (["de-tr", "tr-de"] as const).some((d) => {
-    const c = srs.cards[cardKey(id, d)];
-    return !!c && (c.lapses > 0 || c.difficulty >= 7);
-  });
-}
+/** Zor kelime: kartta zorlanılmış ya da testte, oyunda hata yapılmış; temize çekilince çıkar. */
+export const isHard = (srs: SrsState, id: string): boolean => !!testOf(srs, id)?.hard;
 
 export function filterWords(srs: SrsState, filter: DictFilter, words: Word[] = WORDS): Word[] {
   if (filter === "all") return words;

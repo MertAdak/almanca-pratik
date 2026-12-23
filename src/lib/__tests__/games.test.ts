@@ -17,6 +17,8 @@ describe("markWeak", () => {
     expect(w.cards[cardKey("w1", "de-tr")].due).toBe(later.getTime());
     expect(w.cards[cardKey("w1", "de-tr")].reps).toBe(s.cards[cardKey("w1", "de-tr")].reps);
     expect(w.reviewsByDay).toEqual(s.reviewsByDay);
+    expect(w.tests!.w1).toMatchObject({ hard: true, clean: 0, due: "2026-12-13" });
+    expect(markWeak(w, "w1", later)).toBe(w);
   });
   it("hiç çalışılmamış kelimeye dokunmaz", () => {
     expect(markWeak(EMPTY_STATE, "w1", now)).toBe(EMPTY_STATE);

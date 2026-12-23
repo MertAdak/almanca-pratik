@@ -1,12 +1,10 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import type { Grade } from "ts-fsrs";
 import {
-  buildQueue, dayKey, formatSpan, grade, nextDue, previewIntervals, Rating, streak,
+  buildQueue, dayKey, grade, Rating, streak,
   type QueueItem, type SrsState,
 } from "../lib/srs";
 import type { Settings } from "../lib/storage";
-import { judgeAnswer } from "../lib/answer";
-import { isNewWord } from "../lib/plan";
 import { Lemma, WordDetails } from "./WordDetails";
 import { Stamp } from "./Pen";
 import { Speak } from "./Speak";
@@ -14,20 +12,12 @@ import { displayLemma } from "../data/vocab";
 import { speak } from "../lib/speech";
 import { addXp, XP } from "../lib/xp";
 
-/** all: bugünkü tüm kartlar; due: tekrar ve ters kartlar; new: yeni kelimeler. */
-export type ReviewMode = "all" | "due" | "new";
-const MODE_FILTER: Record<ReviewMode, (q: QueueItem) => boolean> = {
-  all: () => true,
-  due: (q) => !isNewWord(q),
-  new: isNewWord,
-};
-const MODE_TITLE: Record<ReviewMode, string> = { all: "Kartlar", due: "Tekrar kartları", new: "Yeni kelimeler" };
-
-const BUTTONS: { r: Grade; label: string; key: string }[] = [
-  { r: Rating.Again, label: "Tekrar", key: "1" },
-  { r: Rating.Hard, label: "Zor", key: "2" },
-  { r: Rating.Good, label: "İyi", key: "3" },
-  { r: Rating.Easy, label: "Kolay", key: "4" },
+// Kart bir kez çalışılır; puan, kelimenin Test'e ne zaman ve nasıl gireceğini belirler.
+const BUTTONS: { r: Grade; label: string; key: string; note: string }[] = [
+  { r: Rating.Again, label: "Tekrar", key: "1", note: "birazdan yine" },
+  { r: Rating.Hard, label: "Zor", key: "2", note: "zorlandım" },
+  { r: Rating.Good, label: "İyi", key: "3", note: "yarın testte" },
+  { r: Rating.Easy, label: "Kolay", key: "4", note: "3 gün sonra testte" },
 ];
 const EXTRA_NEW = 5;
 /** Bu sayıdan az kart puanlamış kullanıcıya puanların anlamı gösterilir. */
@@ -38,38 +28,35 @@ function isInteractive(el: EventTarget | null) {
   return el instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT|BUTTON|A)$/.test(el.tagName);
 }
 
-interface Snapshot { srs: SrsState; queue: QueueItem[]; done: number; typed: string }
+interface Snapshot { srs: SrsState; queue: QueueItem[]; done: number }
 
 export function Review(props: {
   settings: Settings;
   srs: SrsState;
   setSrs: (s: SrsState) => void;
-  mode: ReviewMode;
   onDone: () => void;
   onWrite: () => void;
+  onTest: () => void;
 }) {
   const { settings, srs, setSrs } = props;
   // Kuyruk oturum başında bir kez kurulur; "Tekrar" alan kart sona eklenir.
   const [queue, setQueue] = useState<QueueItem[]>(() =>
-    buildQueue(srs, settings.levels, settings.newPerDay).filter(MODE_FILTER[props.mode]));
+    buildQueue(srs, settings.levels, settings.newPerDay));
   const [flipped, setFlipped] = useState(false);
-  const [typed, setTyped] = useState("");
   const [done, setDone] = useState(0);
   const [extra, setExtra] = useState(0);
   const [prev, setPrev] = useState<Snapshot | null>(null);
   const item = queue[0];
-  const intervals = useMemo(() => (item ? previewIntervals(srs, item.word.id, item.dir) : null), [item, srs]);
   const total = done + queue.length;
-  const reviewedEver = useMemo(() => Object.values(srs.reviewsByDay).reduce((a, b) => a + b, 0), [srs]);
+  const reviewedEver = Object.values(srs.reviewsByDay).reduce((a, b) => a + b, 0);
 
   function answer(r: Grade) {
     if (!item) return;
-    setPrev({ srs, queue, done, typed });
+    setPrev({ srs, queue, done });
     setSrs(grade(srs, item.word.id, item.dir, r));
     addXp(XP.card);
     setQueue((q) => (r === Rating.Again ? [...q.slice(1), { ...q[0], isNew: false }] : q.slice(1)));
     setFlipped(false);
-    setTyped("");
     setDone((d) => d + 1);
   }
 
@@ -79,43 +66,30 @@ export function Review(props: {
     addXp(-XP.card);
     setQueue(prev.queue);
     setDone(prev.done);
-    setTyped(prev.typed);
     setFlipped(true);
     setPrev(null);
   }
 
-  /** Sadece yeni DE→TR kelime ekler; günlük TR→DE sınırını büyütmez. */
+  /** Günlük sınırın üstüne yeni kelime ekler. */
   function moreNew() {
     const n = extra + EXTRA_NEW;
     setExtra(n);
-    const base = buildQueue(srs, settings.levels, settings.newPerDay).filter(MODE_FILTER[props.mode]);
-    const has = new Set(base.map((q) => `${q.word.id}|${q.dir}`));
-    const fresh = buildQueue(srs, settings.levels, settings.newPerDay + n)
-      .filter((q) => q.isNew && q.dir === "de-tr" && !has.has(`${q.word.id}|${q.dir}`));
-    setQueue([...base, ...fresh]);
+    setQueue(buildQueue(srs, settings.levels, settings.newPerDay + n));
   }
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
-      if ((e.target as HTMLElement)?.tagName === "INPUT") {
-        if (e.key === "Enter") {
-          e.preventDefault();
-          setFlipped(true);
-        }
-        return;
-      }
       if (isInteractive(e.target) && (e.key === " " || e.key === "Enter")) return;
       if (e.key === " " && item && !flipped) {
         e.preventDefault();
         setFlipped(true);
-      } else if (e.key.toLowerCase() === "s" && item && (flipped || item.dir === "de-tr")) {
+      } else if (e.key.toLowerCase() === "s" && item) {
         speak(displayLemma(item.word));
       } else if (e.key.toLowerCase() === "z" && prev) {
         undo();
       } else if (flipped) {
         const b = BUTTONS.find((b) => b.key === e.key);
-        // preventDefault: rakam, sonraki kartın otomatik odaklanan kutusuna yazılmasın.
         if (b) { e.preventDefault(); answer(b.r); }
       }
     }
@@ -128,10 +102,9 @@ export function Review(props: {
   ) : null;
 
   if (!item) {
-    const next = nextDue(srs, settings.levels);
     return (
       <>
-        <header className="page-head"><h2>{done ? `${MODE_TITLE[props.mode]} bitti` : "Burada kart kalmadı"}</h2></header>
+        <header className="page-head"><h2>{done ? "Bugünkü kelimeler bitti" : "Bugün yeni kart kalmadı"}</h2></header>
         <div className="finish" style={{ marginTop: 20 }}>
           {done ? <Stamp note={`${done} kart`} land /> : null}
           <div>
@@ -141,11 +114,12 @@ export function Review(props: {
               <div><b>{streak(srs)}</b><span className="small muted">gün seri</span></div>
             </div>
             <p className="small muted">
-              {next ? `Sıradaki kart ${formatSpan(next - Date.now())} sonra gelecek.` : "Vadesi gelecek kart yok."}
+              Bu kelimeler artık Test'te: 3 ayrı günde hatasız bildiğin kelime temize çekilir.
             </p>
             <div className="row start">
               <button className="primary" onClick={props.onDone}>Bugün'e dön</button>
-              {props.mode !== "due" ? <button onClick={moreNew}>{EXTRA_NEW} yeni kelime daha</button> : null}
+              {srs.newIntroduced[dayKey(new Date())] ? <button onClick={props.onTest}>Bugünkü kelimeleri test et</button> : null}
+              <button onClick={moreNew}>{EXTRA_NEW} yeni kelime daha</button>
               <button onClick={props.onWrite}>Cümle yaz</button>
               {undoButton}
             </div>
@@ -156,7 +130,6 @@ export function Review(props: {
   }
 
   const w = item.word;
-  const verdict = typed.trim() ? judgeAnswer(typed, w) : null;
   return (
     <>
       <div className="progress" role="progressbar" aria-label="Oturum ilerlemesi"
@@ -164,49 +137,21 @@ export function Review(props: {
         <span style={{ width: `${total ? (100 * done) / total : 0}%` }} />
       </div>
       <div className="topline">
-        <b>{MODE_TITLE[props.mode]}</b>
+        <b>Kartlar</b>
         <span>{w.lv}</span>
-        <span>{item.dir === "de-tr" ? "Almanca → Türkçe" : "Türkçe → Almanca"}</span>
+        <span>Almanca → Türkçe</span>
         {item.isNew ? <span className="badge new">yeni</span> : null}
         <span className="spacer" />
         {undoButton}
         <span aria-live="polite">Kalan: {queue.length}</span>
       </div>
       <div className="card" key={`${w.id}|${item.dir}|${done}`}>
-        {item.dir === "de-tr" ? (
-          <div><Lemma word={w} /> <Speak text={displayLemma(w)} /></div>
-        ) : (
-          <>
-            <div className="meaning big">{w.tr.join(", ")}</div>
-            {!flipped ? (
-              <input
-                autoFocus
-                lang="de"
-                aria-label="Almancası"
-                placeholder="Almancasını yaz (isimlerde artikeliyle)"
-                value={typed}
-                onChange={(e) => setTyped(e.target.value)}
-              />
-            ) : null}
-          </>
-        )}
+        <div><Lemma word={w} /> <Speak text={displayLemma(w)} /></div>
         <div aria-live="polite" style={{ display: "contents" }}>
           {flipped ? (
             <div className="reveal">
               <hr />
-              {item.dir === "tr-de" ? (
-                <div>
-                  <Lemma word={w} /> <Speak text={displayLemma(w)} />
-                  {verdict ? (
-                    verdict.ok ? <div className="verdict ok">{verdict.msg}</div> : (
-                      <div className="pen-line write">
-                        <s lang="de">{typed.trim()}</s> <span className="pen-note pen">{verdict.msg.startsWith("Senin") ? "yanlış" : verdict.msg}</span>
-                      </div>
-                    )
-                  ) : null}
-                </div>
-              ) : null}
-              <WordDetails word={w} showMeaning={item.dir === "de-tr"} />
+              <WordDetails word={w} />
             </div>
           ) : null}
         </div>
@@ -214,14 +159,14 @@ export function Review(props: {
       <div className="actions">
         {!flipped ? (
           <button className="primary wide" onClick={() => setFlipped(true)}>
-            Cevabı göster <kbd>{item.dir === "tr-de" ? "Enter" : "Boşluk"}</kbd>
+            Cevabı göster <kbd>Boşluk</kbd>
           </button>
         ) : (
           <div className="grades">
             {BUTTONS.map((b) => (
               <button key={b.r} className={`grade g${b.r}`} onClick={() => answer(b.r)}>
                 {b.label}
-                <span className="small">{intervals?.[b.r]} · {b.key}</span>
+                <span className="small">{b.note} · {b.key}</span>
               </button>
             ))}
           </div>
@@ -229,7 +174,7 @@ export function Review(props: {
       </div>
       {flipped && reviewedEver < HINT_UNTIL ? (
         <p className="hint small muted" style={{ marginInline: "auto" }}>
-          Ne kadar kolay hatırladığını seç. Altındaki süre, kartın bir sonraki gelişi.
+          Ne kadar kolay hatırladığını seç. "Tekrar" ve "Zor" kelimeyi Test'teki zorlandıklarına da ekler.
         </p>
       ) : null}
     </>

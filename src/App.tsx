@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import "./App.css";
 import { Home } from "./components/Home";
-import { Review, type ReviewMode } from "./components/Review";
+import { Review } from "./components/Review";
 import { Writing } from "./components/Writing";
 import { SettingsView } from "./components/SettingsView";
 import { Games } from "./games/Games";
@@ -16,6 +16,8 @@ import { resolveTheme } from "./lib/theme";
 import { useAppState } from "./lib/store";
 import { browserKV, load, save } from "./lib/storage";
 
+/** cards: Fiiller'de form kartları; due / today: Test'te tekrar zamanı gelenler ya da bugünün kelimeleri doğrudan açılır. */
+export type StartOpt = "cards" | "due" | "today";
 export type Tab = "home" | "dict" | "review" | "quiz" | "verbs" | "write" | "chat" | "games" | "grammar" | "progress" | "settings";
 /** Kenar çubuğu bölümleri; başlıksız olanlar en üstte ve en altta. */
 const SECTIONS: { title?: string; tabs: [Tab, string][] }[] = [
@@ -44,15 +46,12 @@ export default function App() {
     dark.addEventListener("change", apply);
     return () => dark.removeEventListener("change", apply);
   }, [app.settings.theme]);
-  const [mode, setMode] = useState<ReviewMode>("all");
   // Her sekme açılışında bileşeni sıfırlamak için anahtar
   const [nonce, setNonce] = useState(0);
-  // opt: Kartlar için hangi kartlar (ReviewMode), Fiiller için "cards" doğrudan form kartlarını açar.
-  const [verbStart, setVerbStart] = useState<"cards" | undefined>();
-  const go = (t: Tab, opt: ReviewMode | "cards" = "all") => {
+  const [start, setStart] = useState<StartOpt | undefined>();
+  const go = (t: Tab, opt?: StartOpt) => {
     setTab(t);
-    setMode(opt === "cards" ? "all" : opt);
-    setVerbStart(opt === "cards" ? "cards" : undefined);
+    setStart(opt);
     setNonce((n) => n + 1);
   };
 
@@ -78,14 +77,14 @@ export default function App() {
       <main className="sheet" key={nonce}>
         {tab === "home" && <Home settings={app.settings} setSettings={app.setSettings} srs={app.srs} subs={app.subs} go={go} />}
         {tab === "review" && (
-          <Review settings={app.settings} srs={app.srs} setSrs={app.setSrs} mode={mode}
-            onDone={() => go("home")} onWrite={() => go("write")} />
+          <Review settings={app.settings} srs={app.srs} setSrs={app.setSrs}
+            onDone={() => go("home")} onWrite={() => go("write")} onTest={() => go("quiz", "today")} />
         )}
         {tab === "dict" && <Dictionary srs={app.srs} setSrs={app.setSrs} />}
-        {tab === "quiz" && <Quiz srs={app.srs} setSrs={app.setSrs} onCards={() => go("review")} />}
+        {tab === "quiz" && <Quiz srs={app.srs} setSrs={app.setSrs} onCards={() => go("review")} start={start === "cards" ? undefined : start} />}
         {tab === "write" && <Writing settings={app.settings} apiKey={app.apiKey} srs={app.srs} subs={app.subs} addSubmission={app.addSubmission} />}
         {tab === "verbs" && (
-          <Verbs settings={app.settings} srs={app.srs} setSrs={app.setSrs} apiKey={app.apiKey} addSubmission={app.addSubmission} start={verbStart} />
+          <Verbs settings={app.settings} srs={app.srs} setSrs={app.setSrs} apiKey={app.apiKey} addSubmission={app.addSubmission} start={start === "cards" ? start : undefined} />
         )}
         {tab === "chat" && <Chat settings={app.settings} apiKey={app.apiKey} srs={app.srs} addSubmission={app.addSubmission} />}
         {tab === "games" && <Games settings={app.settings} srs={app.srs} setSrs={app.setSrs} />}

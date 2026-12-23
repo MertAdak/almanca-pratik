@@ -6,14 +6,14 @@ A1–C1 Almanca kelime çalışması için masaüstü uygulaması (Tauri 2 + Rea
 
 ## Neler var
 
-- **Bugün:** günün planı (tekrar kartları, yeni kelimeler, fiiller, test, cümle yazma, oyun), seri ve günlük XP.
+- **Bugün:** günün planı (yeni kelimeler, tekrar testi, fiiller, cümle yazma, oyun), seri ve günlük XP.
 - **Kelimeler:** A1, A2, B1, B2, C1 seviyelerinde yaklaşık 11.660 kelime; Türkçe çevirili örnek cümleler, eş/zıt anlamlılar, kelime ailesi ve seslendirme. Birden fazla seviye aynı anda seçilebilir.
-- **Kartlar:** [FSRS](https://github.com/open-spaced-repetition/ts-fsrs) ile aralıklı tekrar. Almanca → Türkçe kartı önce gelir; kelime öğrenildikten sonraki bir günde Türkçe → Almanca (yazarak) kartı açılır. Boşluk cevabı gösterir, 1–4 puanlar, S okur, Z geri alır.
-- **Test:** çalışılan kelimeler için üç aşama (anlamını seç, Almancasını seç, yaz); istenen kadar tekrarlanır.
+- **Kartlar:** o günün yeni kelimeleri; önceki günlerin kelimeleri karışmaz, tekrarları Test'tedir. Boşluk cevabı gösterir, 1–4 puanlar, S okur, Z geri alır.
+- **Test:** çalışılan kelimelerin tekrarı, üç aşamada (anlamını seç, Almancasını seç, yaz). Zamanı gelenler, gün gün ya da zorlanılanlar seçilir; 3 ayrı günde hatasız bilinen kelime temize çekilir, sonra seyrek aralıklarla kontrol edilir.
 - **Sözlük:** Almanca, Türkçe ya da çekimli formla (`ging`) arama, zorlanılan kelimeler, elle kart ekleme.
 - **Oyunlar:** eşleştirme, artikel yağmuru, dinle-yaz, boşluk doldurma, cümle dizme.
 - **Gramer:** 13 konu, ayrıntılı Türkçe anlatım ve sorular; yanlışlar tekrara girer.
-- **Fiiller:** Präteritum/Perfekt kartları, haben/sein, çekim tablosu, ünlü desenleri.
+- **Fiiller:** [FSRS](https://github.com/open-spaced-repetition/ts-fsrs) aralıklı tekrarlı Präteritum/Perfekt kartları, haben/sein, çekim tablosu, ünlü desenleri.
 - **Cümle yaz ve Konuşma:** Claude cümleni düzeltir ya da seninle yazılı sohbet eder (isteğe bağlı, aşağıda).
 - **İlerleme ve yedek:** son 30 günün grafikleri; Ayarlar'dan tüm ilerleme JSON olarak dışa/içe aktarılır. API anahtarı yedeğe yazılmaz.
 

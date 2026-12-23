@@ -3,13 +3,13 @@ import { dayKey, type QueueItem } from "./srs";
 /** Günlük cümle hedefi (şimdilik sabit). */
 export const SENTENCE_GOAL = 5;
 
-// Kaba süre tahminleri (dakika): bir tekrar kartı, bir yeni kelime, bir cümle.
-const MIN_PER = { due: 0.4, new: 0.8, write: 2.5 };
+// Kaba süre tahminleri (dakika): testte bir kelime, bir yeni kelime, bir cümle.
+const MIN_PER = { test: 0.5, new: 0.8, write: 2.5 };
 const GAME_MIN = 5;
-/** Test adımı bu kadar çalışılmış kelimeden sonra plana girer. */
-const QUIZ_MIN = 5;
+/** Tekrar testinde bir seferde sorulan en fazla kelime. */
+export const TEST_SIZE = 20;
 
-export type StepId = "due" | "new" | "verbs" | "quiz" | "grammar" | "write" | "game";
+export type StepId = "new" | "verbs" | "quiz" | "grammar" | "write" | "game";
 export interface PlanStep {
   id: StepId;
   title: string;
@@ -18,48 +18,32 @@ export interface PlanStep {
   done: boolean;
   /** Bugün bu adımda yapılacak bir şey yoktu (yeni başlayan, vadesi gelen kart yok). */
   skipped?: boolean;
+  /** Günün bitmesi için gerekmez. */
+  optional?: boolean;
   /** Kalan işin tahmini süresi. */
   minutes: number;
 }
 
-export const isNewWord = (q: QueueItem) => q.isNew && q.dir === "de-tr";
-
-/** Bugünün ödev listesi: tekrar kartları, yeni kelimeler, cümle yazma. */
+/** Bugünün ödev listesi: yeni kelimeler, tekrar testi, fiiller, gramer, cümle yazma, oyun. */
 export function dayPlan(
   queue: QueueItem[],
   submissionTimes: number[],
   newPerDay: number,
   now: Date = new Date(),
-  reviewedToday = 0,
   gamesToday = 0,
   /** Bugün kalan fiil formu kartı; null: adım gösterilmez. */
   verbsLeft: number | null = null,
   verbsToday = 0,
-  /** Test ve gramer tekrarı; çalışılmış kelime ya da vadesi gelen soru yoksa adım gösterilmez. */
-  extra: { studied?: number; quizToday?: number; grammarDue?: number } = {},
+  /** Tekrar testi ve gramer tekrarı; vadesi gelen kelime ya da soru yoksa adım gösterilmez. */
+  extra: { testDue?: number; quizToday?: number; grammarDue?: number } = {},
 ): PlanStep[] {
-  const due = queue.filter((q) => !isNewWord(q));
-  const reverse = due.filter((q) => q.isNew).length;
-  const fresh = queue.filter(isNewWord).length;
+  const fresh = queue.length;
   const today = dayKey(now);
   const written = submissionTimes.filter((t) => dayKey(new Date(t)) === today).length;
   const toWrite = Math.max(0, SENTENCE_GOAL - written);
 
-  const steps: PlanStep[] = [
-    {
-      id: "due",
-      title: "Tekrar kartları",
-      detail: due.length
-        ? [due.length - reverse ? `${due.length - reverse} tekrar` : "", reverse ? `${reverse} ters kart (yazarak)` : ""]
-            .filter(Boolean).join(" · ")
-        : reviewedToday ? "Bugünlük tekrar bitti" : "Bugün vadesi gelen kart yok",
-      remaining: due.length,
-      done: due.length === 0,
-      skipped: due.length === 0 && reviewedToday === 0,
-      minutes: Math.ceil(due.length * MIN_PER.due),
-    },
-  ];
-  if (newPerDay > 0) {
+  const steps: PlanStep[] = [];
+  if (newPerDay > 0 || fresh) {
     steps.push({
       id: "new",
       title: "Yeni kelimeler",
@@ -67,6 +51,22 @@ export function dayPlan(
       remaining: fresh,
       done: fresh === 0,
       minutes: Math.ceil(fresh * MIN_PER.new),
+    });
+  }
+  const testDue = extra.testDue ?? 0;
+  if (testDue || extra.quizToday) {
+    const n = Math.min(testDue, TEST_SIZE);
+    const done = !testDue || !!extra.quizToday;
+    steps.push({
+      id: "quiz",
+      title: "Tekrar testi",
+      detail: done
+        ? [`${extra.quizToday ?? 0} test çözüldü`, testDue ? `${testDue} kelime daha var` : ""].filter(Boolean).join(" · ")
+        : `Zamanı gelen ${testDue > n ? `${testDue} kelimeden ${n}'si` : `${n} kelime`} · isteğe bağlı`,
+      remaining: done ? 0 : n,
+      done,
+      optional: true,
+      minutes: done ? 0 : Math.ceil(n * MIN_PER.test),
     });
   }
   if (verbsLeft !== null) {
@@ -78,17 +78,6 @@ export function dayPlan(
       done: verbsLeft === 0,
       skipped: verbsLeft === 0 && verbsToday === 0,
       minutes: Math.ceil(verbsLeft * 0.7),
-    });
-  }
-  if ((extra.studied ?? 0) >= QUIZ_MIN) {
-    const n = Math.min(extra.studied!, 10);
-    steps.push({
-      id: "quiz",
-      title: "Kendini test et",
-      detail: extra.quizToday ? `${extra.quizToday} test çözüldü` : `En zorlandığın ${n} kelime`,
-      remaining: extra.quizToday ? 0 : 1,
-      done: !!extra.quizToday,
-      minutes: extra.quizToday ? 0 : Math.ceil(n * 0.5),
     });
   }
   if (extra.grammarDue) {

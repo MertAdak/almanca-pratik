@@ -47,7 +47,7 @@ export function Progress({ srs, subs }: { srs: SrsState; subs: Submission[] }) {
   const correct = checked.filter((s) => !s.result!.errors.length).length;
   const tiles: [string | number, string][] = [
     [streak(srs), "gün seri"],
-    [learned, `öğrenilen kelime (${started} başlanan)`],
+    [learned, `temize çekilen kelime (${started} başlanan)`],
     [verbs, "çalışılan fiil"],
     [subs.length, "yazılan cümle"],
     [checked.length ? `%${Math.round((100 * correct) / checked.length)}` : "–", "hatasız cümle"],
@@ -59,9 +59,9 @@ export function Progress({ srs, subs }: { srs: SrsState; subs: Submission[] }) {
       <div className="tiles">{tiles.map(([v, l]) => <div key={l} className="box"><b>{v}</b><span className="small muted">{l}</span></div>)}</div>
       <div className="boxes">
         <Bars title="Günlük XP" unit="XP" data={xp} />
-        <Bars title="Günlük tekrar" unit="kart" data={reviews} />
+        <Bars title="Günlük tekrar" unit="cevap" data={reviews} />
         <section className="box">
-          <h3>Seviyeler (öğrenilen / toplam)</h3>
+          <h3>Seviyeler (temize çekilen / toplam)</h3>
           <div className="levels">
             {LEVELS.map((lv) => {
               const p = levels[lv] ?? { total: 0, learned: 0 };

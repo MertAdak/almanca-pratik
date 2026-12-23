@@ -1,7 +1,6 @@
 // Çalışılan kelimeler için test: her kelime kolaydan zora üç aşamadan geçer, yanlış bilinen aynı aşamada geri gelir.
 import { displayLemma, type Word } from "../data/vocab";
 import { shuffle } from "./shuffle";
-import { cardKey, type SrsState } from "./srs";
 import { browserKV, load, save, type KV } from "./storage";
 
 /** 0: Almanca → Türkçe seçmeli, 1: Türkçe → Almanca seçmeli, 2: Türkçe → Almanca yazarak. */
@@ -13,15 +12,6 @@ export function recordQuiz(day: string, kv: KV = browserKV) {
 
 export type Stage = 0 | 1 | 2;
 export interface Question { id: string; stage: Stage }
-
-/** Kartı olan kelimeler, en zorlanılan önce (çok unutulan, sonra düşük kararlılık). */
-export function studiedWords(srs: SrsState, words: Word[]): Word[] {
-  return words
-    .map((w) => ({ w, c: srs.cards[cardKey(w.id, "de-tr")] }))
-    .filter((x) => x.c)
-    .sort((a, b) => b.c.lapses - a.c.lapses || a.c.stability - b.c.stability)
-    .map((x) => x.w);
-}
 
 /** Önce herkesin ilk aşaması, sonra ikinci ve üçüncü: aynı kelime art arda sorulmaz. */
 export function buildQuiz(words: Word[], random: () => number = Math.random): Question[] {

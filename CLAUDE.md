@@ -44,6 +44,7 @@ src/
   lib/speech.ts, components/Speak.tsx  kelime ve örnek cümle seslendirme
   components/UmlautBar.tsx  `lang="de"` alanlarda ä ö ü ß tuşları; yeni Almanca alanlara `lang="de"` ver
   quiz/, lib/quiz.ts      Test sekmesi: çalışılan kelimeler için üç aşamalı test
+  lib/mastery.ts          kelime tekrarı: testte 3 ayrı hatasız gün = temize çekildi (`SrsState.tests`); kelime kartları yalnızca ilk gün gelir, FSRS fiil ve gramer kartlarını zamanlar
   lib/chat.ts             senaryolar, sohbet isteği ve seans özeti
   lib/sentences.ts        boşluk doldurma ve cümle dizme alıştırması üretimi
   lib/grammar.ts          yanlış gramer sorularının tekrar kartları (`g:konu:soru|grammar`)

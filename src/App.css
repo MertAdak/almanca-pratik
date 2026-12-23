@@ -31,7 +31,8 @@
   --now: #f2a900;         /* yalnızca "sıradaki adım" */
   --now-ink: #3a2a00;
   --stamp: #6a3fb0;       /* yalnızca Aferin */
-  --ok: #0a6f79;
+  --ok: #15803d;          /* doğru cevap; yanlış: --pen */
+  --ok-wash: #e4f5e9; --mark-ink: #ffffff;
   --der: #2563eb; --die: #c2185b; --das: #15803d;
   --focus: #0a6f79;       /* odak halkası: der mavisiyle karışmasın diye kaplıktan */
 
@@ -43,7 +44,7 @@
   --cover: #0b3a40; --cover-ink: #d8f3f5; --cover-deep: #5fd0da;
   --page: #121c33; --ink: #e3e8fb; --ink-2: #a3aed6; --line: #2a3658; --wash: #18233f;
   --margin: #6b2f3a; --pen: #ff7a6b; --pen-wash: #3a1f2b;
-  --now: #f5b82e; --now-ink: #2a1d00; --stamp: #b693ff; --ok: #5fd0da;
+  --now: #f5b82e; --now-ink: #2a1d00; --stamp: #b693ff; --ok: #5fd38a; --ok-wash: #17352a; --mark-ink: #10192e;
   --der: #7aa7ff; --die: #ff6fa5; --das: #5fd38a; --focus: #d8f3f5;
 }
 * { box-sizing: border-box; }
@@ -169,7 +170,14 @@ h3 { font-size: .82rem; font-weight: 700; color: var(--ink-2); margin: 0 0 8px; 
 .examples li { padding: 6px 0; border-top: 1px dashed var(--line); }
 .badge { display: inline-block; margin-left: 6px; padding: 0 7px; border-radius: 6px; background: var(--wash); color: var(--ink-2); font-size: .72rem; font-weight: 700; vertical-align: middle; border: 1px solid var(--line); }
 .badge.new { color: var(--cover-deep); border-color: var(--cover-deep); background: none; }
-.verdict.ok { color: var(--ok); font-weight: 700; }
+/* Doğru / yanlış: renk tek başına kalmasın diye işaretli etiket. */
+.verdict { display: inline-block; margin: 0; padding: 6px 14px; border-radius: 9px; font-weight: 700; }
+span.verdict { padding: 1px 9px; font-size: .9em; }
+.verdict.ok { color: var(--mark-ink); background: var(--ok); }
+.verdict.bad { color: var(--pen); background: var(--pen-wash); box-shadow: inset 0 0 0 1.5px var(--pen); }
+.verdict.bad b { color: var(--ink); }
+.verdict.ok::before { content: "✓ "; }
+.verdict.bad::before { content: "✗ "; }
 
 .actions { margin-top: 12px; min-height: 60px; display: grid; }
 .actions > button.wide { min-height: 60px; }
@@ -191,8 +199,10 @@ h3 { font-size: .82rem; font-weight: 700; color: var(--ink-2); margin: 0 0 8px; 
 .row { display: flex; gap: 8px; margin-top: 12px; align-items: center; flex-wrap: wrap; justify-content: center; }
 .row.start { justify-content: flex-start; }
 .result { width: 100%; text-align: left; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; border: 1.5px solid var(--line); }
-.result.ok-box { border-color: var(--ok); }
+.result.ok-box { border-color: var(--ok); background: var(--ok-wash); }
 .result.bad-box { border-color: var(--pen); }
+.ok-box .headline { color: var(--ok); }
+.bad-box .headline { color: var(--pen); }
 .headline { font-weight: 800; }
 .history { width: 100%; text-align: left; }
 .bad { color: var(--pen); }
@@ -205,7 +215,7 @@ h3 { font-size: .82rem; font-weight: 700; color: var(--ink-2); margin: 0 0 8px; 
 .tile { min-height: 52px; font-size: 1.02rem; text-align: left; padding: 10px 14px; }
 .tile.selected { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
 .tile.matched { color: var(--ink-2); background: var(--wash); border-style: dashed; }
-.tile.wrong { border-color: var(--pen); color: var(--pen); }
+.tile.wrong { border-color: var(--pen); color: var(--pen); background: var(--pen-wash); }
 .rain { position: relative; height: 340px; border: 1.5px solid var(--line); border-radius: 14px; overflow: hidden; margin-top: 8px; background: repeating-linear-gradient(var(--page) 0 39px, var(--wash) 39px 40px); }
 .drop { position: absolute; left: 0; right: 0; top: 14px; display: flex; flex-direction: column; align-items: center; gap: 4px; animation: fall linear both; }
 .drop.stopped { animation-play-state: paused; }
@@ -384,8 +394,24 @@ button:active:not(:disabled) { transform: translateY(1px); }
 .grammar-table th, .grammar-table td { border: 1.5px solid var(--line); padding: 5px 12px; text-align: left; }
 .options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
 .options button { min-height: 52px; }
-.options button.right { border-color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok); }
-.options button.wrong { border-color: var(--pen); color: var(--pen); }
+.options button.right { border-color: var(--ok); background: var(--ok); color: var(--mark-ink); font-weight: 700; }
+.options button.wrong { border-color: var(--pen); background: var(--pen); color: var(--mark-ink); font-weight: 700; }
+.options button.right::before { content: "✓ "; }
+.options button.wrong::before { content: "✗ "; }
+
+.options + button.wide { margin-top: 10px; }
+
+/* Test seçimi */
+.tests, .mastery { list-style: none; padding: 0; margin: 0; }
+.test-row { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; padding: 10px 0; border-top: 1px solid var(--line); }
+.test-row > :first-child { flex: 1; min-width: 0; padding-top: 8px; }
+.test-row summary, .older summary { cursor: pointer; }
+.older { margin-top: 10px; }
+.mastery { margin: 8px 0; }
+.mastery li { display: flex; gap: 8px; align-items: baseline; padding: 5px 0; border-top: 1px dashed var(--line); }
+.mastery .count { margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.mastery .count.clean { color: var(--ok); font-weight: 700; }
+.badge.hard { color: var(--pen); border-color: var(--pen); background: none; }
 
 /* Konuşma sekmesi */
 .chat { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }

@@ -1,5 +1,5 @@
 import { WORDS, type Level, type Word } from "../data/vocab";
-import { cardKey, dayKey, type SrsState } from "../lib/srs";
+import { cardKey, dayKey, testOf, type SrsState } from "../lib/srs";
 import { browserKV, load, save, type KV } from "../lib/storage";
 
 function shuffle<T>(xs: T[], rng: () => number): T[] {
@@ -25,9 +25,9 @@ export function pickGameWords(
 ): Word[] {
   const pool = words.filter((w) => levels.includes(w.lv) && accept(w));
   const studied = pool
-    .map((w) => ({ w, c: srs.cards[cardKey(w.id, "de-tr")] }))
+    .map((w) => ({ w, c: srs.cards[cardKey(w.id, "de-tr")], hard: Number(testOf(srs, w.id)?.hard ?? false) }))
     .filter((x) => x.c)
-    .sort((a, b) => b.c.lapses - a.c.lapses || a.c.stability - b.c.stability)
+    .sort((a, b) => b.hard - a.hard || b.c.lapses - a.c.lapses || a.c.stability - b.c.stability)
     .slice(0, n * 3)
     .map((x) => x.w);
   const weak = shuffle(studied, rng).slice(0, Math.ceil(n * 0.6));

@@ -1,30 +1,29 @@
 import { useEffect, useMemo, useState } from "react";
 import { browserKV, load, save } from "../lib/storage";
-import { LEVELS, WORDS } from "../data/vocab";
+import { LEVELS } from "../data/vocab";
 import grammarData from "../data/grammar.json";
 import { dueGrammar } from "../lib/grammar";
-import { quizzesOn, studiedWords } from "../lib/quiz";
+import { dueWords } from "../lib/mastery";
+import { quizzesOn } from "../lib/quiz";
 import { buildQueue, dayKey, levelProgress, streak, type SrsState } from "../lib/srs";
 import type { Settings } from "../lib/storage";
 import { topErrors, type Submission } from "../lib/store";
 import { dayLabel, FIX_DAYS, recentFixes } from "../lib/history";
 import { dayPlan, type StepId } from "../lib/plan";
-import type { Tab } from "../App";
-import type { ReviewMode } from "./Review";
+import type { StartOpt, Tab } from "../App";
 import { PenLine, Stamp } from "./Pen";
 import { loadGameStats } from "../games/pick";
 import { DAILY_XP_GOAL, xpOn, xpWeek } from "../lib/xp";
 import { buildVerbQueue, VERB_NEW_PER_DAY } from "../lib/verbs";
 import { loadVerbPrefs } from "../verbs/Verbs";
 
-const STEP_TARGET: Record<StepId, [Tab, ReviewMode | "cards"]> = {
-  due: ["review", "due"],
-  new: ["review", "new"],
-  write: ["write", "all"],
-  game: ["games", "all"],
+const STEP_TARGET: Record<StepId, [Tab, StartOpt?]> = {
+  new: ["review"],
+  write: ["write"],
+  game: ["games"],
   verbs: ["verbs", "cards"],
-  quiz: ["quiz", "all"],
-  grammar: ["grammar", "all"],
+  quiz: ["quiz", "due"],
+  grammar: ["grammar"],
 };
 
 function today() {
@@ -36,17 +35,17 @@ export function Home(props: {
   setSettings: (s: Settings) => void;
   srs: SrsState;
   subs: Submission[];
-  go: (tab: Tab, mode?: ReviewMode | "cards") => void;
+  go: (tab: Tab, opt?: StartOpt) => void;
 }) {
   const { settings, srs, subs } = props;
   const queue = useMemo(() => buildQueue(srs, settings.levels, settings.newPerDay), [srs, settings]);
-  const steps = useMemo(() => dayPlan(queue, subs.map((s) => s.at), settings.newPerDay, new Date(), srs.reviewsByDay[dayKey(new Date())] ?? 0,
+  const steps = useMemo(() => dayPlan(queue, subs.map((s) => s.at), settings.newPerDay, new Date(),
       loadGameStats().playedDays[dayKey(new Date())] ?? 0,
       buildVerbQueue(srs, { levels: settings.levels, irregularOnly: loadVerbPrefs().irregularOnly, newPerDay: VERB_NEW_PER_DAY }).length,
       srs.verbIntroduced?.[dayKey(new Date())] ?? 0,
-      { studied: studiedWords(srs, WORDS).length, quizToday: quizzesOn(dayKey(new Date())), grammarDue: dueGrammar(srs, grammarData.topics).length }),
+      { testDue: dueWords(srs).length, quizToday: quizzesOn(dayKey(new Date())), grammarDue: dueGrammar(srs, grammarData.topics).length }),
     [queue, subs, settings.newPerDay, srs]);
-  const nowIdx = steps.findIndex((s) => !s.done);
+  const nowIdx = steps.findIndex((s) => !s.done && !s.optional);
   // Daha önce "bitti" görülmemiş adımlar bu açılışta kalemle çizilir; görülenler hatırlanır.
   const todayKey = dayKey(new Date());
   const [justDone] = useState(() => {
@@ -58,7 +57,7 @@ export function Home(props: {
     save(browserKV, "seenDone", { day: todayKey, ids: steps.filter((s) => s.done && !s.skipped).map((s) => s.id) });
   }, [steps, todayKey]);
   const allDone = nowIdx < 0;
-  const left = steps.reduce((a, s) => a + s.minutes, 0);
+  const left = steps.reduce((a, s) => a + (s.optional ? 0 : s.minutes), 0);
   const progress = useMemo(() => levelProgress(srs), [srs]);
   const [lastFix, ...olderFixes] = useMemo(() => recentFixes(subs), [subs]);
   const errs = topErrors(subs);
@@ -66,8 +65,8 @@ export function Home(props: {
   const week = xpWeek();
 
   function start(i: number) {
-    const [tab, mode] = STEP_TARGET[steps[i].id];
-    props.go(tab, mode);
+    const [tab, opt] = STEP_TARGET[steps[i].id];
+    props.go(tab, opt);
   }
 
   // Enter: sıradaki adıma başla (odak bir düğmede ya da alanda değilse).
@@ -160,7 +159,7 @@ export function Home(props: {
         </section>
 
         <section className="box" aria-labelledby="lv-h">
-          <h3 id="lv-h">Çalıştığın seviyeler</h3>
+          <h3 id="lv-h">Seviyeler (temize çekilen / toplam)</h3>
           <div className="levels">
             {LEVELS.map((lv) => {
               const p = progress[lv] ?? { total: 0, learned: 0 };

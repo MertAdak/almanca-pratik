@@ -1,6 +1,7 @@
 import { useDeferredValue, useMemo, useState } from "react";
 import { filterWords, isHard, searchWords, type DictFilter } from "../lib/dict";
 import { cardKey, toggleWanted, type SrsState } from "../lib/srs";
+import { masteryLabel } from "../lib/mastery";
 import { Lemma, WordDetails } from "../components/WordDetails";
 import { Speak } from "../components/Speak";
 import { displayLemma } from "../data/vocab";
@@ -41,7 +42,7 @@ export function Dictionary({ srs, setSrs }: { srs: SrsState; setSrs: (s: SrsStat
                   </button>
                   <span className="small muted">{w.lv}{isHard(srs, w.id) ? " · zor" : ""}</span>
                   <Speak text={displayLemma(w)} />
-                  {started ? <span className="small muted">kartlarında</span> : (
+                  {started ? <span className="small muted tabnum">{masteryLabel(srs, w.id)}</span> : (
                     <button aria-pressed={wanted.has(w.id)} onClick={() => setSrs(toggleWanted(srs, w.id))}>{wanted.has(w.id) ? "Eklendi" : "Ekle"}</button>
                   )}
                 </div>

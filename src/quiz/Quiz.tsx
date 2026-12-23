@@ -1,16 +1,38 @@
-// Test sekmesi: çalışılan kelimeleri istendiği kadar tekrar ettirir. FSRS puanlamaz, yanlışları öne alır.
+// Test sekmesi: çalışılan kelimelerin tekrarı burada. Sonuçlar mastery.ts ile işlenir (3 hatasız gün: temize çekildi).
 import { useEffect, useMemo, useState } from "react";
 import { WordDetails } from "../components/WordDetails";
 import { WORDS, WORDS_BY_ID, type Word } from "../data/vocab";
 import { judgeAnswer, type Verdict } from "../lib/answer";
-import { buildQuiz, choices, nextQueue, optionLabel, studiedWords, type Question, recordQuiz } from "../lib/quiz";
+import { buildQuiz, choices, nextQueue, optionLabel, type Question, recordQuiz } from "../lib/quiz";
 import { Speak } from "../components/Speak";
-import { dayKey, markWeak, type SrsState } from "../lib/srs";
+import { dayLabel } from "../lib/history";
+import { dueWords, hardWords, masteryLabel, recordTest, studyDays } from "../lib/mastery";
+import { TEST_SIZE } from "../lib/plan";
+import { dayKey, isMastered, MASTERED, testOf, type SrsState } from "../lib/srs";
 import { addXp, XP } from "../lib/xp";
 
-const SIZES = [10, 20, 40];
+/** Bu kadar gün açık görünür, eskileri katlanır. */
+const RECENT_DAYS = 7;
 
-interface Props { srs: SrsState; setSrs: (s: SrsState) => void; onCards: () => void }
+interface Props { srs: SrsState; setSrs: (s: SrsState) => void; onCards: () => void; start?: "due" | "today" }
+
+/** Kelimeler ve temize çekme durumları. */
+function WordList({ srs, words }: { srs: SrsState; words: Word[] }) {
+  return (
+    <ul className="mastery">
+      {words.map((w) => {
+        const rec = testOf(srs, w.id);
+        return (
+          <li key={w.id}>
+            <b lang="de">{optionLabel(w, 1)}</b> <span className="muted">{w.tr[0]}</span>
+            {rec?.hard ? <span className="badge hard">zor</span> : null}
+            <span className={`count ${rec && isMastered(rec) ? "clean" : ""}`}>{masteryLabel(srs, w.id)}</span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
 
 function Session({ words, onRetry, onExit, ...props }: Props & { words: Word[]; onRetry: (w: Word[]) => void; onExit: () => void }) {
   const total = words.length * 3;
@@ -27,10 +49,10 @@ function Session({ words, onRetry, onExit, ...props }: Props & { words: Word[]; 
   function finish(v: Verdict) {
     if (!word) return;
     setResult(v);
-    if (v.ok) return void addXp(XP.point);
-    setMissed((m) => new Set(m).add(word.id));
-    const next = markWeak(props.srs, word.id);
-    if (next !== props.srs) props.setSrs(next);
+    if (v.ok) addXp(XP.point);
+    // Kelime testte bir kez işlenir: ilk hatada, ya da hiç hata yapmadan son aşamayı geçince.
+    if (!missed.has(word.id) && (!v.ok || q.stage === 2)) props.setSrs(recordTest(props.srs, word.id, v.ok));
+    if (!v.ok) setMissed((m) => new Set(m).add(word.id));
   }
 
   function pick(o: Word) {
@@ -61,15 +83,18 @@ function Session({ words, onRetry, onExit, ...props }: Props & { words: Word[]; 
 
   if (!q || !word) {
     const wrong = words.filter((w) => missed.has(w.id));
+    const right = words.filter((w) => !missed.has(w.id));
     return (
       <>
         <header className="page-head"><h2>Test bitti</h2></header>
         <p>{words.length} kelime, {asked} soru. {wrong.length ? `${wrong.length} kelimede takıldın.` : "Hepsini ilk seferde bildin."}</p>
-        {wrong.length ? <p className="small muted" lang="de">{wrong.map((w) => optionLabel(w, 1)).join(", ")}</p> : null}
+        {wrong.length ? <><h3>Takıldıkların</h3><WordList srs={props.srs} words={wrong} /></> : null}
+        {right.length ? <><h3>Hatasız bildiklerin</h3><WordList srs={props.srs} words={right} /></> : null}
+        <p className="small muted">Aynı gün tekrar çözmek sayacı artırmaz; {MASTERED} ayrı gün hatasız bilmen gerekir.</p>
         <div className="row start">
           {wrong.length ? <button className="primary" onClick={() => onRetry(wrong)}>Takıldıklarımı tekrar çöz</button> : null}
           <button className={wrong.length ? "" : "primary"} onClick={() => onRetry(words)}>Aynı testi tekrar çöz</button>
-          <button onClick={onExit}>Yeni test</button>
+          <button onClick={onExit}>Test seçimine dön</button>
         </div>
       </>
     );
@@ -96,7 +121,7 @@ function Session({ words, onRetry, onExit, ...props }: Props & { words: Word[]; 
         ) : null}
         {result ? (
           <>
-            <p className={`verdict ${result.ok ? "ok" : ""}`} role="status">
+            <p className={`verdict ${result.ok ? "ok" : "bad"}`} role="status">
               {result.msg}{result.ok ? "" : <> · Doğrusu: <b>{q.stage === 0 ? optionLabel(word, 0) : optionLabel(word, 1)}</b></>}
             </p>
             <div><Speak text={optionLabel(word, 1)} /></div>
@@ -121,24 +146,59 @@ function Session({ words, onRetry, onExit, ...props }: Props & { words: Word[]; 
   );
 }
 
+/** "2026-12-23" → yerel gün ortası (dayLabel için). */
+const at = (day: string) => { const [y, m, d] = day.split("-").map(Number); return new Date(y, m - 1, d, 12).getTime(); };
+
 export function Quiz(props: Props) {
-  const studied = studiedWords(props.srs, WORDS);
-  const [run, setRun] = useState<{ n: number; words: Word[] } | null>(null);
+  const { srs } = props;
+  const days = useMemo(() => studyDays(srs), [srs]);
+  const due = useMemo(() => dueWords(srs), [srs]);
+  const hard = useMemo(() => hardWords(srs), [srs]);
+  const [run, setRun] = useState<{ n: number; words: Word[] } | null>(() => {
+    const words = props.start === "due" ? due.slice(0, TEST_SIZE)
+      : props.start === "today" ? days.find((d) => d.day === dayKey(new Date()))?.open ?? [] : [];
+    return words.length ? { n: 1, words } : null;
+  });
   const start = (words: Word[]) => setRun((r) => ({ n: (r?.n ?? 0) + 1, words }));
   if (run) return <Session key={run.n} {...props} words={run.words} onRetry={start} onExit={() => setRun(null)} />;
+
+  const dayRow = (d: (typeof days)[number]) => {
+    const clean = d.words.length - d.open.length;
+    return (
+      <li key={d.day} className="test-row">
+        <details>
+          <summary>
+            <b>{dayLabel(at(d.day))}</b>
+            <span className="muted"> · {d.words.length} kelime{d.hard ? `, ${d.hard} tanesinde zorlandın` : ""}{clean ? `, ${clean} temize çekildi` : ""}</span>
+          </summary>
+          <WordList srs={srs} words={d.words} />
+        </details>
+        {d.open.length ? <button aria-label={`${dayLabel(at(d.day))} çalıştıklarını test et`} onClick={() => start(d.open)}>Test et</button> : <span className="small muted">hepsi temiz</span>}
+      </li>
+    );
+  };
+
   return (
     <>
       <header className="page-head"><h2>Test</h2></header>
-      <p className="meta">Çalıştığın kelimeler: önce anlamını seç, sonra Almancasını seç, en son yaz. İstediğin kadar tekrarlayabilirsin.</p>
-      {studied.length ? (
+      <p className="meta">Bir kelimeyi {MASTERED} ayrı günde hatasız bilirsen temize çekilir. Hata yaparsan sayaç sıfırlanır.</p>
+      {days.length ? (
         <>
-          <p>{studied.length} çalışılmış kelimen var. En zorlandıkların önce gelir.</p>
-          <div className="row start">
-            {SIZES.filter((n) => n < studied.length).map((n) => (
-              <button key={n} className="primary" onClick={() => start(studied.slice(0, n))}>{n} kelime</button>
-            ))}
-            <button onClick={() => start(studied)}>Hepsi ({studied.length})</button>
-          </div>
+          <ul className="tests">
+            <li className="test-row">
+              <span><b>Tekrar zamanı gelenler</b> <span className="muted">· {due.length ? `${due.length} kelime${due.length > TEST_SIZE ? `, ${TEST_SIZE}'şer ${TEST_SIZE}'şer` : ""}` : "şu an yok"}</span></span>
+              {due.length ? <button className="primary" onClick={() => start(due.slice(0, TEST_SIZE))}>Test et</button> : null}
+            </li>
+            <li className="test-row">
+              <span><b>Zorlandıklarım</b> <span className="muted">· {hard.length ? `${hard.length} kelime${hard.length > TEST_SIZE ? `, ${TEST_SIZE}'şer ${TEST_SIZE}'şer` : ""}` : "şu an yok"}</span></span>
+              {hard.length ? <button aria-label="Zorlandıklarımı test et" onClick={() => start(hard.slice(0, TEST_SIZE))}>Test et</button> : null}
+            </li>
+          </ul>
+          <h3>Gün gün</h3>
+          <ul className="tests">{days.slice(0, RECENT_DAYS).map(dayRow)}</ul>
+          {days.length > RECENT_DAYS ? (
+            <details className="older"><summary>Daha eski günler ({days.length - RECENT_DAYS})</summary><ul className="tests">{days.slice(RECENT_DAYS).map(dayRow)}</ul></details>
+          ) : null}
         </>
       ) : (
         <>

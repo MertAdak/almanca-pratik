@@ -1,4 +1,4 @@
-import { createEmptyCard, fsrs, Rating, State, type Card, type Grade } from "ts-fsrs";
+import { createEmptyCard, fsrs, Rating, type State, type Card, type Grade } from "ts-fsrs";
 import { WORDS, type Level, type Word } from "../data/vocab";
 import { load, save, type KV } from "./storage";
 
@@ -31,9 +31,34 @@ export interface SrsState {
   reviewsByDay: Record<string, number>;
   /** Sözlükten elle eklenen kelimeler: seviye seçimi ve günlük sınırdan bağımsız kuyruğa girer. */
   wanted?: string[];
+  /** Kelime kimliği -> test durumu. Eski kartlarda yoktur; testOf karttan türetir. */
+  tests?: Record<string, TestRecord>;
 }
 
+/** Bir kelimenin test durumu (günler YYYY-MM-DD). Kurallar: mastery.ts. */
+export interface TestRecord {
+  /** İlk çalışıldığı gün. */
+  first: string;
+  /** Hatasız gün sayısı; MASTERED olunca kelime temize çekilir. */
+  clean: number;
+  hard: boolean;
+  /** Testte yeniden sorulacağı gün ve bekleme süresi. */
+  due: string;
+  gap: number;
+  /** Son test günü: aynı gün iki kez sayılmaz. */
+  last?: string;
+  /** Kartta son puan "Tekrar": oturum yarım kalırsa kart aynı gün yine gelir. */
+  again?: boolean;
+}
+
+/** Temize çekmek için gereken hatasız gün sayısı. */
+export const MASTERED = 3;
+export const isMastered = (r: TestRecord) => r.clean >= MASTERED;
+
 export const EMPTY_STATE: SrsState = { cards: {}, newIntroduced: {}, reviewsByDay: {} };
+
+/** Kartta "Kolay" denen kelimenin ilk testi (gün). */
+const EASY_GAP = 3;
 
 const scheduler = fsrs({ request_retention: 0.9, enable_fuzz: true });
 
@@ -69,6 +94,22 @@ function fromCard(c: Card): StoredCard {
   };
 }
 
+export function addDays(day: string, n: number): string {
+  const [y, m, d] = day.split("-").map(Number);
+  return dayKey(new Date(y, m - 1, d + n));
+}
+
+/** Kelimenin test durumu; kaydı olmayan eski kart 0/3'ten başlar. Kartı yoksa undefined. */
+export function testOf(state: SrsState, wordId: string): TestRecord | undefined {
+  const rec = state.tests?.[wordId];
+  if (rec) return rec;
+  const c = state.cards[cardKey(wordId, "de-tr")];
+  if (!c) return undefined;
+  const hard = [c, state.cards[cardKey(wordId, "tr-de")]].some((x) => !!x && (x.lapses > 0 || x.difficulty >= 7));
+  const first = dayKey(new Date(c.last_review ?? c.due));
+  return { first, clean: 0, hard, due: addDays(first, 1), gap: 1 };
+}
+
 export interface QueueItem {
   word: Word;
   dir: Direction;
@@ -76,10 +117,8 @@ export interface QueueItem {
 }
 
 /**
- * Bugünkü kuyruk: seçili seviyelerde vadesi gelen kartlar (en eskisi önce),
- * ardından günlük limite kadar yeni kelimeler. Yeni kelime önce DE→TR yönüyle gelir;
- * TR→DE kartı, DE→TR kartı öğrenildikten (Review aşaması) sonraki bir günde açılır;
- * günde en fazla `newPerDay` TR→DE kartı açılır, yığılma olmasın diye.
+ * Bugünün kelime kartları: "Tekrar" denip yarım kalanlar, elle eklenenler ve günlük sınıra kadar yeni kelimeler.
+ * Önceki günlerin kelimeleri burada gelmez; onlar Test sekmesinde tekrar edilir (mastery.ts).
  */
 export function buildQueue(
   state: SrsState,
@@ -90,40 +129,20 @@ export function buildQueue(
 ): QueueItem[] {
   const levelSet = new Set(levels);
   const wanted = new Set(state.wanted);
-  const pool = words.filter((w) => levelSet.has(w.lv) || wanted.has(w.id));
-  const t = now.getTime();
-
-  const due: { item: QueueItem; due: number }[] = [];
-  const fresh: QueueItem[] = [];
-  const unlock: { item: QueueItem; due: number }[] = [];
-  for (const w of pool) {
-    const de = state.cards[cardKey(w.id, "de-tr")];
-    const tr = state.cards[cardKey(w.id, "tr-de")];
-    if (!de) {
-      fresh.push({ word: w, dir: "de-tr", isNew: true });
-      continue;
-    }
-    if (de.due <= t) due.push({ item: { word: w, dir: "de-tr", isNew: false }, due: de.due });
-    if (tr) {
-      if (tr.due <= t) due.push({ item: { word: w, dir: "tr-de", isNew: false }, due: tr.due });
-    } else if (
-      de.state === State.Review &&
-      de.last_review != null &&
-      dayKey(new Date(de.last_review)) !== dayKey(now)
-    ) {
-      unlock.push({ item: { word: w, dir: "tr-de", isNew: true }, due: de.last_review });
-    }
-  }
   const today = dayKey(now);
-  const unlockLeft = Math.max(0, newPerDay - (state.reverseIntroduced?.[today] ?? 0));
-  unlock.sort((a, b) => a.due - b.due);
-  due.push(...unlock.slice(0, unlockLeft));
-  due.sort((a, b) => a.due - b.due);
-
+  const again: Word[] = [];
+  const added: Word[] = [];
+  const fresh: Word[] = [];
+  for (const w of words) {
+    const rec = testOf(state, w.id);
+    if (rec) {
+      if (rec.again && rec.first === today) again.push(w);
+    } else if (wanted.has(w.id)) added.push(w);
+    else if (levelSet.has(w.lv)) fresh.push(w);
+  }
   const remaining = Math.max(0, newPerDay - (state.newIntroduced[today] ?? 0));
-  const added = fresh.filter((q) => wanted.has(q.word.id));
-  const rest = fresh.filter((q) => !wanted.has(q.word.id));
-  return [...due.map((d) => d.item), ...added, ...rest.slice(0, Math.max(0, remaining - added.length))];
+  return [...again, ...added, ...fresh.slice(0, Math.max(0, remaining - added.length))]
+    .map((word) => ({ word, dir: "de-tr", isNew: true }));
 }
 
 /** Bir kartı puanlar ve yeni durumu döner (state değiştirilmez). */
@@ -145,8 +164,17 @@ export function grade(
   if (!existing && dir === "verb-forms") verbIntroduced[day] = (verbIntroduced[day] ?? 0) + 1;
   if (!existing && dir === "de-tr") newIntroduced[day] = (newIntroduced[day] ?? 0) + 1;
   if (!existing && dir === "tr-de") reverseIntroduced[day] = (reverseIntroduced[day] ?? 0) + 1;
+  let tests = state.tests;
+  if (dir === "de-tr") {
+    const rec = existing ? testOf(state, wordId)! : { first: day, clean: 0, hard: false };
+    const hard = rec.hard || rating === Rating.Again || rating === Rating.Hard;
+    // Kelime kartı bir kez çalışılır; sonrası testte.
+    const gap = rating === Rating.Easy && !hard ? EASY_GAP : 1;
+    tests = { ...tests, [wordId]: { ...rec, hard, gap, due: addDays(day, gap), again: rating === Rating.Again } };
+  }
   return {
     ...state,
+    tests,
     cards: { ...state.cards, [key]: fromCard(next) },
     newIntroduced,
     reverseIntroduced,
@@ -159,23 +187,6 @@ export function grade(
 export function toggleWanted(state: SrsState, id: string): SrsState {
   const wanted = state.wanted ?? [];
   return { ...state, wanted: wanted.includes(id) ? wanted.filter((w) => w !== id) : [...wanted, id] };
-}
-
-/** Seçili seviyelerde gelecekteki en yakın vade (yoksa null). */
-export function nextDue(
-  state: SrsState,
-  levels: Level[],
-  now: Date = new Date(),
-  words: Word[] = WORDS,
-  dirs: Direction[] = ["de-tr", "tr-de"],
-): number | null {
-  const levelSet = new Set(levels);
-  const ids = new Set([...words.filter((w) => levelSet.has(w.lv)).map((w) => w.id), ...(state.wanted ?? [])]);
-  let min: number | null = null;
-  for (const [key, c] of Object.entries(state.cards)) {
-    if (c.due > now.getTime() && ids.has(key.split("|")[0]) && dirs.includes(key.split("|")[1] as Direction) && (min == null || c.due < min)) min = c.due;
-  }
-  return min;
 }
 
 /** "10 dk", "3 sa", "3 g", "2 ay" */
@@ -201,14 +212,14 @@ export function previewIntervals(state: SrsState, wordId: string, dir: Direction
   } as Record<Grade, string>;
 }
 
-/** Seviye bazında ilerleme: en az bir kez çalışılmış ve "Review" aşamasına geçmiş kelime oranı. */
+/** Seviye bazında ilerleme: temize çekilen kelime sayısı. */
 export function levelProgress(state: SrsState, words: Word[] = WORDS) {
   const out: Record<string, { total: number; learned: number }> = {};
   for (const w of words) {
     const o = (out[w.lv] ??= { total: 0, learned: 0 });
     o.total++;
-    const c = state.cards[cardKey(w.id, "de-tr")];
-    if (c && c.state === State.Review) o.learned++;
+    const rec = testOf(state, w.id);
+    if (rec && isMastered(rec)) o.learned++;
   }
   return out;
 }
@@ -228,12 +239,18 @@ export const loadSrs = (kv: KV) => load<SrsState>(kv, "srs", EMPTY_STATE);
 export const saveSrs = (kv: KV, s: SrsState) => save(kv, "srs", s);
 
 /**
- * Oyunda yanlış yapılan kelimeyi tekrara öne alır: DE→TR kartının vadesini şimdiye çeker.
- * Puanlamaz (FSRS geçmişi bozulmaz); hiç çalışılmamış ya da zaten vadesi gelmiş kartta bir şey yapmaz.
+ * Oyunda yanlış yapılan kartı öne alır: vadesini şimdiye çeker; kelimeyse zorlanılanlara ve bugünün tekrar testine koyar.
+ * Puanlamaz (FSRS geçmişi bozulmaz); hiç çalışılmamış ya da zaten öne alınmış kartta bir şey yapmaz.
  */
 export function markWeak(state: SrsState, wordId: string, now: Date = new Date(), dir: Direction = "de-tr"): SrsState {
   const key = cardKey(wordId, dir);
   const c = state.cards[key];
-  if (!c || c.due <= now.getTime()) return state;
-  return { ...state, cards: { ...state.cards, [key]: { ...c, due: now.getTime() } } };
+  if (!c) return state;
+  let next = state;
+  const rec = dir === "de-tr" ? testOf(state, wordId) : undefined;
+  const today = dayKey(now);
+  if (rec && (!rec.hard || rec.due > today)) {
+    next = { ...next, tests: { ...next.tests, [wordId]: { ...rec, hard: true, due: rec.due < today ? rec.due : today } } };
+  }
+  return c.due <= now.getTime() ? next : { ...next, cards: { ...next.cards, [key]: { ...c, due: now.getTime() } } };
 }

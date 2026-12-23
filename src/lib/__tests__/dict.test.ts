@@ -32,18 +32,19 @@ describe("sözlük", () => {
     const g = grade(s, "3", "de-tr", Rating.Again);
     expect(g.wanted).toEqual(["3"]);
     const later = new Date(Date.now() + 86400000);
-    expect(buildQueue(g, ["B2"], 0, later, words).map((q) => q.word.id)).toEqual(["3"]);
+    expect(buildQueue(g, ["B2"], 0, new Date(), words).map((q) => q.word.id)).toEqual(["3"]);
+    expect(buildQueue(g, ["B2"], 0, later, words)).toEqual([]);
     expect(ids(filterWords(g, "studied", words))).toEqual(["3"]);
     expect(toggleWanted(s, "3").wanted).toEqual([]);
   });
 });
 
 describe("günlük planda test ve gramer", () => {
-  const plan = (extra: Parameters<typeof dayPlan>[8]) => dayPlan([], [], 10, new Date(), 0, 0, null, 0, extra);
+  const plan = (extra: Parameters<typeof dayPlan>[7]) => dayPlan([], [], 10, new Date(), 0, null, 0, extra);
   it("yalnızca yapılacak bir şey varsa görünür", () => {
-    expect(plan({ studied: 4 }).map((s) => s.id)).not.toContain("quiz");
-    expect(plan({ studied: 20, grammarDue: 2 }).map((s) => s.id)).toEqual(expect.arrayContaining(["quiz", "grammar"]));
-    expect(plan({ studied: 20, quizToday: 1 }).find((s) => s.id === "quiz")!.done).toBe(true);
+    expect(plan({ testDue: 0 }).map((s) => s.id)).not.toContain("quiz");
+    expect(plan({ testDue: 20, grammarDue: 2 }).map((s) => s.id)).toEqual(expect.arrayContaining(["quiz", "grammar"]));
+    expect(plan({ testDue: 20, quizToday: 1 }).find((s) => s.id === "quiz")!.done).toBe(true);
   });
   it("biten test güne yazılır", () => {
     const m = new Map<string, string>();

@@ -39,6 +39,7 @@ Ortak kural: her oyun 2–5 dakikalık bir tur, seçili seviyelerden kelime çek
 - [x] Günün planına "Bir oyun turu" adımı
 - [x] **Test sekmesi:** çalışılan kelimeler; seçmeli → seçmeli ters → yazarak; yanlış olan test içinde geri gelir (`src/quiz/`, `src/lib/quiz.ts`)
 - [x] Sözlük sekmesi (Almanca/Türkçe/çekimli form arama, zorlanılanlar, elle kelime ekleme)
+- [x] **Kartlar / Test ayrımı:** kartlar yalnızca günün yeni kelimeleri; tekrar Test'te (zamanı gelenler, gün gün, zorlandıklarım), 3 ayrı hatasız günde temize çekilir (`src/lib/mastery.ts`)
 - [x] Kartlarda, testte ve örnek cümlelerde seslendirme; yazma alanlarında ä ö ü ß tuşları
 - [x] Günlük planda Test ve gramer tekrarı adımları
 - [x] 1155 ek kelime (sık geçen ama eksik olanlar) ve eş/zıt anlamlı, kelime ailesi bağları
