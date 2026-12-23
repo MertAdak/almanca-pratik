@@ -3,8 +3,9 @@ import { displayLemma, type Word } from "../data/vocab";
 import { VOICE_INSTALL, VOICE_UPGRADE } from "../lib/platform";
 import { wordDiff, type DiffPart } from "../lib/diff";
 import { markWeak, type SrsState } from "../lib/srs";
-import { germanVoices, slowChunks } from "../lib/voices";
-import { browserKV, load, save, type Settings } from "../lib/storage";
+import { slowChunks } from "../lib/voices";
+import { useGermanVoices } from "../lib/useVoices";
+import type { Settings } from "../lib/storage";
 import { addXp, XP } from "../lib/xp";
 import { Stamp } from "../components/Pen";
 import { Side, SideStats, SideWords } from "../components/Side";
@@ -26,26 +27,6 @@ function makeRound(srs: SrsState, settings: Settings): Item[] {
     ...words.slice(0, ROUND - withSentence.length).map((w) => ({ word: w, text: displayLemma(w), kind: "kelime" as const })),
   ];
   return items.sort(() => Math.random() - 0.5);
-}
-
-/** Sistemdeki Almanca sesler (doğal olan önce) ve seçilen ses; liste geç yüklenebilir. */
-function useGermanVoices() {
-  const [voices, setVoices] = useState<SpeechSynthesisVoice[] | undefined>(undefined);
-  const [chosen, setChosen] = useState<string>(() => load(browserKV, "voicePick", ""));
-  useEffect(() => {
-    if (!("speechSynthesis" in window)) { setVoices([]); return; }
-    const read = () => {
-      const all = speechSynthesis.getVoices();
-      if (all.length) setVoices(germanVoices(all));
-    };
-    read();
-    speechSynthesis.addEventListener("voiceschanged", read);
-    const t = setTimeout(() => setVoices((v) => v ?? []), 1500);
-    return () => { speechSynthesis.removeEventListener("voiceschanged", read); clearTimeout(t); };
-  }, []);
-  const voice = voices === undefined ? undefined : voices.find((v) => v.voiceURI === chosen) ?? voices[0] ?? null;
-  const choose = (uri: string) => { save(browserKV, "voicePick", uri); setChosen(uri); };
-  return { voice, voices: voices ?? [], choose };
 }
 
 function DiffLine({ parts }: { parts: DiffPart[] }) {

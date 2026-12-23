@@ -1,6 +1,6 @@
 [package]
 name = "almanca-pratik"
-version = "0.6.1"
+version = "0.6.2"
 description = "Almanca kelime ve cümle pratiği"
 authors = []
 edition = "2024"

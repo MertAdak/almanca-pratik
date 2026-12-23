@@ -43,7 +43,7 @@ src/
   data/grammar_lessons.json  ayrıntılı konu anlatımları (scripts/gen_lessons.mjs)
   chat/                   Konuşma sekmesi (yazılı sohbet)
   dict/, lib/dict.ts      Sözlük: arama, zorlanılan kelimeler, elle kelime ekleme (`SrsState.wanted`)
-  lib/speech.ts, components/Speak.tsx  kelime ve örnek cümle seslendirme
+  lib/speech.ts, lib/useVoices.ts, components/Speak.tsx  kelime ve örnek cümle seslendirme; ses Ayarlar'dan seçilir (`voicePick`)
   components/UmlautBar.tsx  `lang="de"` alanlarda ä ö ü ß tuşları; yeni Almanca alanlara `lang="de"` ver
   quiz/, lib/quiz.ts      Test sekmesi: çalışılan kelimeler için üç aşamalı test
   lib/mastery.ts          kelime tekrarı: testte 3 ayrı hatasız gün = temize çekildi (`SrsState.tests`); kelime kartları yalnızca ilk gün gelir, FSRS fiil ve gramer kartlarını zamanlar

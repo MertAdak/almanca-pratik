@@ -3,10 +3,40 @@ import { COVERS, parseHex } from "../lib/covers";
 import { THEMES } from "../lib/theme";
 import { MODEL_LABELS, MODEL_LABELS_PRO } from "../lib/claude";
 import { claudeCodeStatus, INSTALL_COMMAND } from "../lib/claudeCode";
-import { isWindows, KEY_STORE, TERMINAL } from "../lib/platform";
+import { isWindows, KEY_STORE, TERMINAL, VOICE_INSTALL, VOICE_UPGRADE } from "../lib/platform";
 import { browserKV, exportAll, importAll, type ClaudeModel, type Settings } from "../lib/storage";
 import { Side } from "./Side";
+import { speak } from "../lib/speech";
+import { useGermanVoices } from "../lib/useVoices";
 import { flush } from "../lib/db";
+
+/** Seslendirme sesi: kartlar, örnek cümleler, test ve Dinle-yaz aynı seçimi kullanır. */
+function VoicePicker() {
+  const { voice, voices, chosen, choose } = useGermanVoices();
+  const sample = () => speak("Guten Tag! Schön, dass du heute Deutsch lernst.");
+  const lost = !!chosen && !!voice && voice.voiceURI !== chosen;
+  return (
+    <section>
+      <h3>Seslendirme</h3>
+      {voice === undefined ? <p className="muted">Sesler yükleniyor…</p> : voice === null ? (
+        <p className="small muted">Bu bilgisayarda Almanca ses bulunamadı. {VOICE_INSTALL} Sonra uygulamayı yeniden aç.</p>
+      ) : (
+        <>
+          <label className="field">
+            Almanca ses
+            <select value={lost ? "" : chosen} onChange={(e) => { choose(e.target.value); sample(); }}>
+              <option value="">Otomatik (en doğal ses)</option>
+              {voices.map((v) => <option key={v.voiceURI} value={v.voiceURI}>{v.name}</option>)}
+            </select>
+          </label>
+          <button onClick={sample}>Sesi dinle</button>
+          {lost ? <p className="small" role="status">Seçtiğin ses bu bilgisayarda bulunamadı, şimdilik {voice.name} okuyor.</p> : null}
+          <p className="small muted" style={{ marginTop: 10 }}>Yeni ses eklemek için: {VOICE_UPGRADE} Sonra uygulamayı yeniden aç.</p>
+        </>
+      )}
+    </section>
+  );
+}
 
 interface PendingRestore { name: string; json: string; cards: number }
 
@@ -160,6 +190,7 @@ export function SettingsView(props: {
         </div>
       ) : null}
         </section>
+        <VoicePicker />
         <section>
       <h3>Yedek</h3>
       <div className="row start">

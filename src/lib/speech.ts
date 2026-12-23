@@ -1,4 +1,4 @@
-// Almanca seslendirme: Dinle-yaz'da seçilen sesi kullanır, yoksa en doğal Almanca sesi seçer.
+// Almanca seslendirme: Ayarlar'da ya da Dinle-yaz'da seçilen sesi kullanır, yoksa en doğal Almanca sesi seçer.
 import { browserKV, load } from "./storage";
 import { germanVoices } from "./voices";
 
