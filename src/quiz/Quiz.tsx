@@ -7,7 +7,7 @@ import { judgeAnswer, type Verdict } from "../lib/answer";
 import { buildQuiz, choices, nextQueue, optionLabel, type Question, recordQuiz } from "../lib/quiz";
 import { Speak } from "../components/Speak";
 import { dayLabel } from "../lib/history";
-import { dueWords, hardWords, masteryLabel, recordTest, studyDays } from "../lib/mastery";
+import { dueWords, hardWords, lastOk, masteryLabel, recordTest, studyDays, testSummary } from "../lib/mastery";
 import { TEST_SIZE } from "../lib/plan";
 import { dayKey, isMastered, MASTERED, testOf, type SrsState } from "../lib/srs";
 import { addXp, XP } from "../lib/xp";
@@ -23,8 +23,11 @@ function WordList({ srs, words }: { srs: SrsState; words: Word[] }) {
     <ul className="mastery">
       {words.map((w) => {
         const rec = testOf(srs, w.id);
+        const ok = rec && lastOk(rec);
         return (
           <li key={w.id}>
+            <span className={`mark ${ok === undefined ? "" : ok ? "ok" : "bad"}`} role="img"
+              aria-label={ok === undefined ? "Test edilmedi" : ok ? "Son testte doğru" : "Son testte hatalı"}>{ok === undefined ? "–" : ok ? "✓" : "✗"}</span>
             <b lang="de">{optionLabel(w, 1)}</b> <span className="muted">{w.tr[0]}</span>
             {rec?.hard ? <span className="badge hard">zor</span> : null}
             <span className={`count ${rec && isMastered(rec) ? "clean" : ""}`}>{masteryLabel(srs, w.id)}</span>
@@ -32,6 +35,19 @@ function WordList({ srs, words }: { srs: SrsState; words: Word[] }) {
         );
       })}
     </ul>
+  );
+}
+
+/** Kelime grubunun son çözüşü: çözülmedi, yarım kaldı, hatalı kaldı ya da hatasız. */
+function Solved({ srs, words }: { srs: SrsState; words: Word[] }) {
+  const s = testSummary(srs, words);
+  if (!s.last) return <span className="solved">Henüz çözülmedi</span>;
+  const part = s.solved < s.total ? `${s.solved}/${s.total} kelime çözüldü` : "";
+  const state = s.wrong ? `✗ ${s.wrong} kelime hatalı kaldı` : part ? "" : "✓ Hatasız çözüldü";
+  return (
+    <span className={`solved ${s.wrong ? "bad" : part ? "" : "ok"}`}>
+      {[state, part, `son çözüş: ${dayLabel(at(s.last)).replace(/^(Bugün|Dün)$/, (d) => d.toLowerCase())}`].filter(Boolean).join(" · ")}
+    </span>
   );
 }
 
@@ -182,10 +198,11 @@ export function Quiz(props: Props) {
           <summary>
             <b>{dayLabel(at(d.day))}</b>
             <span className="muted"> · {d.words.length} kelime{d.hard ? `, ${d.hard} tanesinde zorlandın` : ""}{clean ? `, ${clean} temize çekildi` : ""}</span>
+            <Solved srs={srs} words={d.words} />
           </summary>
           <WordList srs={srs} words={d.words} />
         </details>
-        {d.open.length ? <button aria-label={`${dayLabel(at(d.day))} çalıştıklarını test et`} onClick={() => start(d.open)}>Test et</button> : <span className="small muted">hepsi temiz</span>}
+        {d.open.length ? <button aria-label={`${dayLabel(at(d.day))} çalıştıklarını ${testSummary(srs, d.open).solved === d.open.length ? "tekrar çöz" : "test et"}`} onClick={() => start(d.open)}>{testSummary(srs, d.open).solved === d.open.length ? "Tekrar çöz" : "Test et"}</button> : <span className="small muted">hepsi temiz</span>}
       </li>
     );
   };
@@ -202,7 +219,7 @@ export function Quiz(props: Props) {
               {due.length ? <button className="primary" onClick={() => start(due.slice(0, TEST_SIZE))}>Test et</button> : null}
             </li>
             <li className="test-row">
-              <span><b>Zorlandıklarım</b> <span className="muted">· {hard.length ? `${hard.length} kelime${hard.length > TEST_SIZE ? `, ${TEST_SIZE}'şer ${TEST_SIZE}'şer` : ""}` : "şu an yok"}</span></span>
+              <span><b>Zorlandıklarım</b> <span className="muted">· {hard.length ? `${hard.length} kelime${hard.length > TEST_SIZE ? `, ${TEST_SIZE}'şer ${TEST_SIZE}'şer` : ""}` : "şu an yok"}</span>{hard.length ? <Solved srs={srs} words={hard} /> : null}</span>
               {hard.length ? <button aria-label="Zorlandıklarımı test et" onClick={() => start(hard.slice(0, TEST_SIZE))}>Test et</button> : null}
             </li>
           </ul>

@@ -47,6 +47,8 @@ export interface TestRecord {
   gap: number;
   /** Son test günü: aynı gün iki kez sayılmaz. */
   last?: string;
+  /** Son çözüşte hatasız mıydı; aynı günkü tekrar da günceller. Eski kayıtlarda yok: lastOk (mastery.ts) türetir. */
+  ok?: boolean;
   /** Kartta son puan "Tekrar": oturum yarım kalırsa kart aynı gün yine gelir. */
   again?: boolean;
 }

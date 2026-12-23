@@ -461,6 +461,12 @@ button:active:not(:disabled) { transform: translateY(1px); }
 .test-row > .small { padding-top: 10px; }
 .test-row summary, .older summary { cursor: pointer; }
 .older { margin-top: 10px; }
+/* Son çözüşün sonucu: grupta satır, kelimede işaret. */
+.solved { display: block; margin-top: 2px; font-size: .94rem; font-weight: 600; color: var(--ink-2); }
+summary > .solved { margin-left: 1.1rem; }
+.solved.ok, .mark.ok { color: var(--ok); }
+.solved.bad, .mark.bad { color: var(--pen); }
+.mark { flex: none; width: 1em; text-align: center; font-weight: 700; color: var(--ink-2); }
 .mastery { margin: 8px 0; }
 .mastery li { display: flex; gap: 8px; align-items: baseline; padding: 5px 0; border-top: 1px dashed var(--line); }
 .mastery .count { margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--ink-2); }

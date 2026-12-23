@@ -1,6 +1,6 @@
 // Test sonuçları: 3 ayrı günde hatasız bilinen kelime "temize çekilir". Kayıt SrsState.tests içinde.
 import { WORDS, type Word } from "../data/vocab";
-import { addDays, dayKey, isMastered, MASTERED, testOf, type SrsState } from "./srs";
+import { addDays, dayKey, isMastered, MASTERED, testOf, type SrsState, type TestRecord } from "./srs";
 
 /** Hatasız 1. ve 2. günden sonra bekleme (gün). */
 const GAPS = [3, 7];
@@ -18,19 +18,20 @@ export function recordTest(state: SrsState, id: string, ok: boolean, now: Date =
   const day = dayKey(now);
   let next;
   if (!ok) {
-    next = { ...rec, clean: 0, hard: true, last: day, gap: 1, due: addDays(day, 1) };
+    next = { ...rec, ok, clean: 0, hard: true, last: day, gap: 1, due: addDays(day, 1) };
   } else {
-    if (rec.last === day) return state;
+    // Aynı günkü tekrar sayacı artırmaz, yalnızca "son çözüş hatasız" diye işaretlenir.
+    if (rec.last === day) return lastOk(rec) ? state : { ...state, tests: { ...state.tests, [id]: { ...rec, ok } } };
     if (isMastered(rec)) {
       // Vadesinden önce çözülen kontrol aralığı uzatmaz.
       const gap = rec.due > day ? rec.gap : Math.min(MAX_GAP, rec.gap * 2);
-      next = { ...rec, hard: false, last: day, gap, due: rec.due > day ? rec.due : addDays(day, gap) };
+      next = { ...rec, ok, hard: false, last: day, gap, due: rec.due > day ? rec.due : addDays(day, gap) };
     } else {
       const clean = rec.clean + 1;
       const done = clean >= MASTERED;
       // Öğrenildiği gün bilinen kelime ertesi gün yine sorulur: aynı günkü başarı pek bir şey göstermez.
       const gap = done ? CHECK_GAP : day === rec.first ? 1 : GAPS[clean - 1];
-      next = { ...rec, clean, hard: done ? false : rec.hard, last: day, gap, due: addDays(day, gap) };
+      next = { ...rec, ok, clean, hard: done ? false : rec.hard, last: day, gap, due: addDays(day, gap) };
     }
   }
   return {
@@ -39,6 +40,24 @@ export function recordTest(state: SrsState, id: string, ok: boolean, now: Date =
     // Test de çalışmadır: seri ve günlük grafik bunu da sayar.
     reviewsByDay: { ...state.reviewsByDay, [day]: (state.reviewsByDay[day] ?? 0) + 1 },
   };
+}
+
+/** Kelimenin son testteki sonucu; hiç test edilmediyse undefined. Eski kayıtta hata sayacı sıfırlamış olur. */
+export const lastOk = (rec: TestRecord): boolean | undefined => (rec.last ? rec.ok ?? rec.clean > 0 : undefined);
+
+export interface TestSummary { total: number; solved: number; wrong: number; /** En son test günü. */ last?: string }
+
+/** Bir kelime grubunun test özeti: kaçı çözüldü, kaçı son çözüşte hatalı kaldı. */
+export function testSummary(state: SrsState, words: Word[]): TestSummary {
+  const out: TestSummary = { total: words.length, solved: 0, wrong: 0 };
+  for (const { rec } of studied(state, words)) {
+    const ok = lastOk(rec);
+    if (ok === undefined) continue;
+    out.solved++;
+    if (!ok) out.wrong++;
+    if (!out.last || rec.last! > out.last) out.last = rec.last;
+  }
+  return out;
 }
 
 const studied = (state: SrsState, words: Word[]) =>

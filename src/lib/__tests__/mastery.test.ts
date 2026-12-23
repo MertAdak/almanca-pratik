@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Word } from "../../data/vocab";
-import { dueWords, hardWords, masteryLabel, recordTest, studyDays } from "../mastery";
+import { dueWords, hardWords, lastOk, masteryLabel, recordTest, studyDays, testSummary } from "../mastery";
 import { EMPTY_STATE, grade, markWeak, Rating, streak, type SrsState } from "../srs";
 
 const words: Word[] = ["a", "b"].map((id) => ({ id, l: id, lv: "B2", p: "other", tr: [id] }));
@@ -31,11 +31,32 @@ describe("temize çekme", () => {
     let s = recordTest(learn("a", 1), "a", true, on(2));
     s = recordTest(s, "a", false, on(5));
     expect(s.tests!.a).toMatchObject({ clean: 0, hard: true, due: "2026-12-06" });
-    expect(recordTest(s, "a", true, on(5))).toBe(s); // hatadan sonra aynı gün düzeltmek sayılmaz
+    // Hatadan sonra aynı gün düzeltmek sayılmaz; yalnızca son çözüş hatasız görünür.
+    const fixed = recordTest(s, "a", true, on(5));
+    expect(fixed.tests!.a).toEqual({ ...s.tests!.a, ok: true });
+    expect(fixed.reviewsByDay).toBe(s.reviewsByDay);
     for (const d of [6, 9]) s = recordTest(s, "a", true, on(d));
     expect(ids(hardWords(s, words))).toEqual(["a"]);
     s = recordTest(s, "a", true, on(16));
     expect(hardWords(s, words)).toEqual([]);
+  });
+
+  it("özet son çözüşü gösterir: çözülmedi, hatalı kaldı, tekrarda hatasız", () => {
+    let s = learn("b", 1, Rating.Good, learn("a", 1));
+    expect(testSummary(s, words)).toEqual({ total: 2, solved: 0, wrong: 0 });
+    s = recordTest(recordTest(s, "a", false, on(2)), "b", true, on(2));
+    expect(testSummary(s, words)).toEqual({ total: 2, solved: 2, wrong: 1, last: "2026-12-02" });
+    s = recordTest(s, "a", true, on(2));
+    expect(testSummary(s, words).wrong).toBe(0);
+    s = recordTest(s, "a", false, on(2)); // yeniden hata yapılırsa yine görünür
+    expect(testSummary(s, words).wrong).toBe(1);
+  });
+
+  it("ok alanı olmayan eski kayıtta sonuç sayaçtan türetilir", () => {
+    const old = { first: "2026-12-01", hard: true, due: "2026-12-03", gap: 1 };
+    expect(lastOk({ ...old, clean: 0 })).toBeUndefined();
+    expect(lastOk({ ...old, clean: 0, last: "2026-12-02" })).toBe(false);
+    expect(lastOk({ ...old, clean: 1, last: "2026-12-02" })).toBe(true);
   });
 
   it("öğrenildiği gün bilinen kelime ertesi gün yine sorulur", () => {
