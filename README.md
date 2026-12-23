@@ -72,6 +72,14 @@ Hazır kurulum dosyan (`Almanca Pratik_…_x64-setup.exe`) varsa derlemeye gerek
 
 **Güncelleme:** uygulamayı kapat, `git pull`, sonra 2. adımı tekrarla.
 
+## Otomatik güncelleme
+
+Uygulama açılışta GitHub'daki sürüme bakar; yenisi varsa sağ altta sorar. **Evet** dersen bir terminal penceresi açılır, yeni sürümü çeker, derler, uygulamayı kapatıp kurar ve yeniden açar (birkaç dakika). **Hayır** dersen bir sonraki açılışta yine sorar.
+
+Çalışması için uygulamanın o bilgisayarda bu repodan derlenmiş olması, repo klasörünün yerinde durması ve yukarıdaki araçların kurulu olması gerekir. Repoda commit edilmemiş değişiklik varsa güncelleme durur. Elle çalıştırmak için: Windows'ta `powershell -ExecutionPolicy Bypass -File scripts\update.ps1`, Mac'te `scripts/update.command`.
+
+Bildirim yalnızca sürüm numarası artınca çıkar: `package.json`, `src-tauri/tauri.conf.json` ve `src-tauri/Cargo.toml` birlikte yükseltilir.
+
 ## İlerleme ve bilgisayarlar
 
 Güncelleme ilerlemeyi silmez; ilerleme uygulamadan ayrı bir klasörde durur. Her bilgisayarın ilerlemesi ayrıdır; Mac ile Windows arasında Ayarlar → Yedek ile taşınır.

@@ -9,6 +9,7 @@ import { Verbs } from "./verbs/Verbs";
 import { Grammar } from "./grammar/Grammar";
 import { Chat } from "./chat/Chat";
 import { Dictionary } from "./dict/Dictionary";
+import { UpdateNotice } from "./components/UpdateNotice";
 import { UmlautBar } from "./components/UmlautBar";
 import { Quiz } from "./quiz/Quiz";
 import { Progress } from "./progress/Progress";
@@ -96,6 +97,7 @@ export default function App() {
         )}
       </main>
       <UmlautBar />
+      <UpdateNotice />
     </div>
   );
 }

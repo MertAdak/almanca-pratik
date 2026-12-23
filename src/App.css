@@ -441,3 +441,7 @@ button:active:not(:disabled) { transform: translateY(1px); }
 .relations > div { display: flex; gap: 12px; }
 .relations dt { flex: 0 0 92px; }
 .relations dd { margin: 0; display: flex; flex-wrap: wrap; gap: 2px 16px; }
+
+/* Yeni sürüm bildirimi */
+.update { position: fixed; right: 22px; bottom: 22px; width: min(340px, calc(100vw - 44px)); padding: 14px 16px; background: var(--page); color: var(--ink); border: 1.5px solid var(--cover-deep); border-radius: 12px; box-shadow: 0 6px 24px rgb(0 0 0 / .18); z-index: 6; }
+.update p { margin: 6px 0 0; }

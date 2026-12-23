@@ -1,4 +1,5 @@
 mod claude_code;
+mod update;
 
 use keyring::{Entry, Error};
 
@@ -42,7 +43,9 @@ pub fn run() {
             get_api_key,
             set_api_key,
             claude_code::claude_code_version,
-            claude_code::claude_code_check
+            claude_code::claude_code_check,
+            update::update_check,
+            update::update_start
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

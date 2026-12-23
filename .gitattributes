@@ -1,0 +1,2 @@
+# macOS betiği Windows'ta da LF kalmalı, yoksa Mac'te çalışmaz.
+*.command text eol=lf
