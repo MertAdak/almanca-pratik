@@ -13,7 +13,7 @@ import { UpdateNotice } from "./components/UpdateNotice";
 import { UmlautBar } from "./components/UmlautBar";
 import { Quiz } from "./quiz/Quiz";
 import { Progress } from "./progress/Progress";
-import { SideContext } from "./components/Side";
+import { SideContext, Splitter } from "./components/Side";
 import { COVER_VARS, coverVars } from "./lib/covers";
 import { resolveTheme } from "./lib/theme";
 import { useAppState } from "./lib/store";
@@ -111,6 +111,7 @@ export default function App() {
         )}
         </div>
         <aside className="side" ref={setSide} aria-label="Yan sayfa" />
+        <Splitter />
       </main>
       </SideContext>
       <UmlautBar />

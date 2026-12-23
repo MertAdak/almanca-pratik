@@ -261,7 +261,7 @@ Defterin araçlarından oluşan bir palet: kaplık turkuazı, sayfa beyazı, tü
 ## Layout
 
 - **Kabuk:** 11.5rem ray + defter. Ray yapışkan ve tam yükseklik; seçili sekme sayfaya bitişik bir ayraç gibi durur.
-- **Açık defter (`.sheet`):** iki sütunlu ızgara, sağ sayfa %38 (`--rw`). Sol sayfa `.leaf`, sağ sayfa `.side`. Sayfaların arasında 28px'lik soluk kıvrım (`--fold` → `--side`).
+- **Açık defter (`.sheet`):** iki sütunlu ızgara, sağ sayfa %38 (`--rw`); aradaki tutamakla (`Splitter`) %20–50 arasında ayarlanır, en az 17.5rem (`--rmin`), çift tıklayınca %38'e döner. Sol sayfa `.leaf`, sağ sayfa `.side`. Sayfaların arasında 28px'lik soluk kıvrım (`--fold` → `--side`).
 - **Sağ sayfa kuralı:** solda iş, sağda o işin notu. Ekranlar içeriği `components/Side.tsx` içindeki `<Side>` ile basar (React portal). Hiçbir şey basılmazsa sağ sayfa kapanır, sol sayfa tam genişlik olur (Desen grupları).
 - **Kenar çizgisi:** `--marg` (4.9rem); yazı `--pad`'de (6.5rem) başlar. Liste numaraları çizginin soluna yazılır.
 - **Sohbet:** mesaj solda, notu sağ sayfada tam karşısında; `.turn` satırı iki sayfayı da kaplar (`cqw` birimiyle).
