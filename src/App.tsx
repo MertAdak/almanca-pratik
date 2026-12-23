@@ -13,6 +13,7 @@ import { UpdateNotice } from "./components/UpdateNotice";
 import { UmlautBar } from "./components/UmlautBar";
 import { Quiz } from "./quiz/Quiz";
 import { Progress } from "./progress/Progress";
+import { COVER_VARS, coverVars } from "./lib/covers";
 import { resolveTheme } from "./lib/theme";
 import { useAppState } from "./lib/store";
 import { browserKV, load, save } from "./lib/storage";
@@ -42,11 +43,17 @@ export default function App() {
   useEffect(() => { document.documentElement.dataset.cover = app.settings.cover; }, [app.settings.cover]);
   useEffect(() => {
     const dark = window.matchMedia("(prefers-color-scheme: dark)");
-    const apply = () => { document.documentElement.dataset.theme = resolveTheme(app.settings.theme, dark.matches); };
+    const apply = () => {
+      const root = document.documentElement;
+      const theme = resolveTheme(app.settings.theme, dark.matches);
+      root.dataset.theme = theme;
+      const vars = app.settings.cover === "ozel" ? coverVars(app.settings.customCover, theme) : null;
+      for (const v of COVER_VARS) vars ? root.style.setProperty(v, vars[v]) : root.style.removeProperty(v);
+    };
     apply();
     dark.addEventListener("change", apply);
     return () => dark.removeEventListener("change", apply);
-  }, [app.settings.theme]);
+  }, [app.settings.theme, app.settings.cover, app.settings.customCover]);
   // Her sekme açılışında bileşeni sıfırlamak için anahtar
   const [nonce, setNonce] = useState(0);
   const [start, setStart] = useState<StartOpt | undefined>();

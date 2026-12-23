@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { COVERS } from "../lib/covers";
+import { COVERS, parseHex } from "../lib/covers";
 import { THEMES } from "../lib/theme";
 import { MODEL_LABELS, MODEL_LABELS_PRO } from "../lib/claude";
 import { claudeCodeStatus, INSTALL_COMMAND } from "../lib/claudeCode";
@@ -19,6 +19,7 @@ export function SettingsView(props: {
   const { settings } = props;
   // null: alana dokunulmadı. Anahtar açılışta geç yüklenebilir; dokunulmadıysa kayıtlı anahtar korunur.
   const [keyDraft, setKeyDraft] = useState<string | null>(null);
+  const [hexDraft, setHexDraft] = useState<string | null>(null);
   const [keyMsg, setKeyMsg] = useState("");
   const [ccMsg, setCcMsg] = useState("");
   const pro = settings.checker === "claude-code";
@@ -88,7 +89,24 @@ export function SettingsView(props: {
             <i style={{ background: c.swatch }} aria-hidden />{c.label}
           </button>
         ))}
+        <button aria-pressed={settings.cover === "ozel"} onClick={() => props.setSettings({ ...settings, cover: "ozel" })}>
+          <i style={{ background: settings.customCover }} aria-hidden />Kendi rengim
+        </button>
       </div>
+      {settings.cover === "ozel" ? (
+        <div className="row start custom-cover">
+          <input type="color" aria-label="Renk seç" value={settings.customCover}
+            onChange={(e) => { setHexDraft(null); props.setSettings({ ...settings, customCover: e.target.value }); }} />
+          <input type="text" aria-label="Renk kodu" spellCheck={false} maxLength={7} value={hexDraft ?? settings.customCover}
+            onChange={(e) => {
+              setHexDraft(e.target.value);
+              const hex = parseHex(e.target.value);
+              if (hex) props.setSettings({ ...settings, customCover: hex });
+            }}
+            onBlur={() => setHexDraft(null)} />
+          <span className="small muted">Kutuya tıklayıp renk seç ya da kodunu yaz. Yazı rengi okunur kalsın diye kendiliğinden ayarlanır.</span>
+        </div>
+      ) : null}
 
       <h3>Cümle kontrolü</h3>
       <div className="choice" role="radiogroup" aria-label="Cümle kontrolü yolu">

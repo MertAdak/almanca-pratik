@@ -12,6 +12,8 @@ export interface Settings {
   model: ClaudeModel;
   checker: Checker;
   cover: CoverId;
+  /** cover "ozel" iken kullanılan renk (#rrggbb). */
+  customCover: string;
   theme: ThemeId;
 }
 
@@ -21,6 +23,7 @@ export const DEFAULT_SETTINGS: Settings = {
   model: "claude-opus-5-5",
   checker: "claude-code",
   cover: "turkuaz",
+  customCover: "#0a7f8b",
   theme: "system",
 };
 
