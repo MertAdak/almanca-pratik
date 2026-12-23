@@ -9,6 +9,8 @@ import { cardKey, type SrsState } from "../lib/srs";
 import type { Settings } from "../lib/storage";
 import type { Submission } from "../lib/store";
 import { Lemma, WordDetails } from "./WordDetails";
+import { Fixes } from "./Fixes";
+import { Side } from "./Side";
 import { SENTENCE_GOAL } from "../lib/plan";
 import { dayKey } from "../lib/srs";
 
@@ -140,15 +142,18 @@ export function Writing(props: { settings: Settings; apiKey: string; srs: SrsSta
             </div>
           </div>
         ) : null}
-        {result ? <CheckResult result={result} sentence={sent ?? text} /> : null}
-        {showHelp ? <WordDetails word={word} showMeaning={false} /> : null}
-        {history.length ? (
-          <div className="history small muted">
-            Bu kelimeyle önceki cümlelerin:
-            <ul>{history.map((h) => <li key={h.at}>{h.sentence}</li>)}</ul>
-          </div>
-        ) : null}
       </div>
+      <Side>
+        <div aria-live="polite">{result ? <CheckResult result={result} sentence={sent ?? text} /> : null}</div>
+        {showHelp ? <section><h3>Karşılaştır</h3><WordDetails word={word} showMeaning={false} /></section> : null}
+        {history.length ? (
+          <section>
+            <h3>Bu kelimeyle önceki cümlelerin</h3>
+            <ul className="examples">{history.map((h) => <li key={h.at} lang="de">{h.sentence}</li>)}</ul>
+          </section>
+        ) : null}
+        {!result && !showHelp ? <Fixes subs={props.subs} /> : null}
+      </Side>
     </>
   );
 }

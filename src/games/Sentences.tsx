@@ -7,6 +7,7 @@ import { markWeak, type SrsState } from "../lib/srs";
 import type { Settings } from "../lib/storage";
 import { addXp, XP } from "../lib/xp";
 import { Stamp } from "../components/Pen";
+import { Side, SideStats, SideWords } from "../components/Side";
 import { loadGameStats, pickGameWords, recordRound, type GameId } from "./pick";
 
 const ROUND = 10;
@@ -43,8 +44,8 @@ type Round = ReturnType<typeof useRound<{ word: Word }>>;
 
 function Frame({ title, hint, r, onBack, children }: { title: string; hint: string; r: Round; onBack: () => void; children: React.ReactNode }) {
   if (!r.items.length) return <p className="muted">Bu seviyelerde oyun için yeterli örnek cümle yok. Bugün sayfasından başka bir seviye seç.</p>;
+  const best = loadGameStats().best[title === "Boşluk doldurma" ? "gap" : "order"];
   if (r.over) {
-    const best = loadGameStats().best[title === "Boşluk doldurma" ? "gap" : "order"];
     return (
       <>
         <header className="page-head"><h2>{r.over.record ? "Yeni rekor!" : `${title} bitti`}</h2></header>
@@ -68,10 +69,13 @@ function Frame({ title, hint, r, onBack, children }: { title: string; hint: stri
       </div>
       <div className="topline">
         <b>{title}</b><span>{hint}</span><span className="spacer" />
-        <span className="tabnum">{r.i + 1}/{r.items.length} · Skor: {r.score}</span>
+        <button className="link" onClick={onBack}>Oyunlara dön</button>
       </div>
       {children}
-      <p className="hint small muted"><button className="link" onClick={onBack}>Oyunlara dön</button></p>
+      <Side>
+        <SideStats items={[[`${r.i + 1}/${r.items.length}`, "sıra"], [r.score, "doğru"], ...(best != null ? [[best, "en iyin"] as [number, string]] : [])]} />
+        <SideWords title="Bu turda geçenler" words={r.items.slice(0, r.i).map((x) => x.word)} />
+      </Side>
     </>
   );
 }
@@ -113,7 +117,7 @@ export function GapFill(props: Props) {
       {item ? (
         <>
           <div className="card" key={r.key}>
-            <div className="meaning" lang="de">{item.gap.before}<b>{picked ? item.gap.answer : "_____"}</b>{item.gap.after}</div>
+            <div className="meaning" lang="de">{item.gap.before}<b className="gap">{picked ? item.gap.answer : ""}</b>{item.gap.after}</div>
             {picked ? (
               <p className="small" role="status">
                 {picked === item.gap.answer ? "Doğru. " : "Yanlış. "}{item.word.tr.slice(0, 2).join(", ")}
@@ -170,7 +174,7 @@ export function Ordering(props: Props) {
       {item ? (
         <>
           <div className="card" key={r.key}>
-            {item.order.tr ? <p className="small muted" style={{ marginTop: 0 }}>{item.order.tr}</p> : null}
+            {item.order.tr ? <p className="meaning prompt">{item.order.tr}</p> : null}
             <div className="row start" style={{ flexWrap: "wrap", minHeight: 44 }} aria-label="Kurduğun cümle">
               {chosen.map((t) => (
                 <button key={t} lang="de" disabled={result !== null} onClick={() => setChosen(chosen.filter((c) => c !== t))}>{item.order.tokens[t]}</button>

@@ -15,15 +15,15 @@ export function CheckResult({ result, sentence, missingLabel = "Hedef kelimeyi k
       {!ok && result.errors.length === 0 ? <p className="pen-line" lang="de">{result.corrected}</p> : null}
       <div className="err-list write-note">
         {result.errors.map((e, i) => (
-          <div key={i} className="err small">
+          <p key={i} className="err pen-note">
             <span className="tag">{e.type.replace(/_/g, " ")}</span>{e.explanation_tr}
-          </div>
+          </p>
         ))}
       </div>
       {result.natural_alternative && result.natural_alternative !== result.corrected ? (
-        <div className="small">Daha doğal: <i>{result.natural_alternative}</i></div>
+        <div>Daha doğal: <i lang="de">{result.natural_alternative}</i></div>
       ) : null}
-      {result.tip_tr ? <div className="small muted">İpucu: {result.tip_tr}</div> : null}
+      {result.tip_tr ? <div className="muted">İpucu: {result.tip_tr}</div> : null}
     </div>
   );
 }

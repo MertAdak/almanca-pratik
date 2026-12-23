@@ -4,6 +4,7 @@ import { articlesOf } from "../lib/answer";
 import { markWeak, type SrsState } from "../lib/srs";
 import type { Settings } from "../lib/storage";
 import { Stamp } from "../components/Pen";
+import { Side, SideStats, SideWords } from "../components/Side";
 import { loadGameStats, pickGameWords, recordRound } from "./pick";
 import { addXp, XP } from "../lib/xp";
 
@@ -87,8 +88,7 @@ export function ArticleRain(props: { settings: Settings; srs: SrsState; setSrs: 
         <b>Artikel yağmuru</b>
         <span>Kelime yere düşmeden artikelini seç</span>
         <span className="spacer" />
-        <span className="tabnum">Skor: {score}</span>
-        <span aria-label={`${lives} can`}>{"●".repeat(lives)}<span className="muted">{"○".repeat(LIVES - lives)}</span></span>
+        <button className="link" onClick={props.onBack}>Oyunlara dön</button>
       </div>
 
       {over ? (
@@ -142,6 +142,14 @@ export function ArticleRain(props: { settings: Settings; srs: SrsState; setSrs: 
           </div>
         </>
       )}
+      <Side>
+        <SideStats items={[
+          [score, "doğru"],
+          [<span className="lives" aria-label={`${lives} can`}>{"●".repeat(lives)}<span className="muted">{"○".repeat(LIVES - lives)}</span></span>, "can"],
+          ...(best != null ? [[best, "en iyin"] as [number, string]] : []),
+        ]} />
+        {over ? null : <SideWords title="Kaçırdıkların" words={missed} />}
+      </Side>
     </>
   );
 }

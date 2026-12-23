@@ -4,6 +4,7 @@ import { markWeak, type SrsState } from "../lib/srs";
 import type { Settings } from "../lib/storage";
 import { AUX_VERBS } from "../lib/verbs";
 import { Lemma } from "../components/WordDetails";
+import { Side, SideStats, SideWords } from "../components/Side";
 import { Stamp } from "../components/Pen";
 import { loadGameStats, recordRound } from "../games/pick";
 import { addXp, XP } from "../lib/xp";
@@ -124,7 +125,7 @@ export function AuxRound(props: { settings: Settings; srs: SrsState; setSrs: (s:
         <b>haben mi sein mi?</b>
         <span>Perfekt'te hangi yardımcı fiil?</span>
         <span className="spacer" />
-        <span className="tabnum">{i + 1}/{words.length} · Skor: {score}</span>
+        <button className="link" onClick={props.onBack}>Fiillere dön</button>
       </div>
       <div className="card" key={w.id}>
         <Lemma word={w} />
@@ -146,6 +147,10 @@ export function AuxRound(props: { settings: Settings; srs: SrsState; setSrs: (s:
           <button className="primary wide" autoFocus onClick={() => advance()}>Devam <kbd>Boşluk</kbd></button>
         </div>
       ) : null}
+      <Side>
+        <SideStats items={[[`${i + 1}/${words.length}`, "sıra"], [score, "doğru"], ...(best != null ? [[best, "en iyin"] as [number, string]] : [])]} />
+        <SideWords title="Karıştırdıkların" words={missed} detail={(m) => <span lang="de">{SHORT[(m.v?.aux ?? "haben") as Aux]} {m.v?.p2}</span>} />
+      </Side>
     </>
   );
 }

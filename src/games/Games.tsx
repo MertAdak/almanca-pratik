@@ -5,6 +5,7 @@ import { ArticleRain } from "./ArticleRain";
 import { Match } from "./Match";
 import { Dictation } from "./Dictation";
 import { GapFill, Ordering } from "./Sentences";
+import { Side } from "../components/Side";
 import { loadGameStats, type GameId } from "./pick";
 
 const GAMES: { id: GameId; title: string; detail: string; best: (n: number) => string }[] = [
@@ -12,31 +13,31 @@ const GAMES: { id: GameId; title: string; detail: string; best: (n: number) => s
     id: "match",
     title: "Eşleştirme",
     detail: "6 Almanca kelimeyi Türkçe anlamlarıyla eşleştir, süreye karşı.",
-    best: (n) => `En iyi: ${Math.floor(n / 60)}:${String(n % 60).padStart(2, "0")}`,
+    best: (n) => `${Math.floor(n / 60)}:${String(n % 60).padStart(2, "0")}`,
   },
   {
     id: "rain",
     title: "Artikel yağmuru",
     detail: "İsimler düşer, yere değmeden der / die / das seç. ← ↓ → tuşları. Hız giderek artar, 3 can.",
-    best: (n) => `En iyi: ${n} doğru`,
+    best: (n) => `${n} doğru`,
   },
   {
     id: "gap",
     title: "Boşluk doldurma",
     detail: "Örnek cümledeki boşluğa uyan kelimeyi 4 şıktan seç.",
-    best: (n) => `En iyi: ${n}/10`,
+    best: (n) => `${n}/10`,
   },
   {
     id: "order",
     title: "Cümle dizme",
     detail: "Karışık kelimelerden cümleyi kur. Fiilin yeri pratiği.",
-    best: (n) => `En iyi: ${n}/10`,
+    best: (n) => `${n}/10`,
   },
   {
     id: "dictation",
     title: "Dinle-yaz",
     detail: "Bilgisayarın Almanca sesi bir kelime ya da kısa cümle okur, duyduğunu yazarsın. ↑ tekrar dinle, ⇧↑ yavaş.",
-    best: (n) => `En iyi: ${n}/10`,
+    best: (n) => `${n}/10`,
   },
 ];
 
@@ -59,11 +60,19 @@ export function Games(props: { settings: Settings; srs: SrsState; setSrs: (s: Sr
           <li key={g.id} className="step">
             <span className="n" aria-hidden>{i + 1}</span>
             <span className="t"><b>{g.title}</b><span>{g.detail}</span></span>
-            <span className="min">{stats.best[g.id] != null ? g.best(stats.best[g.id]!) : ""}</span>
+            <span className="min" />
             <button className="go" onClick={() => setGame(g.id)}>Oyna</button>
           </li>
         ))}
       </ol>
+      <Side>
+        <section>
+          <h3>En iyi sonuçların</h3>
+          <dl className="scores">
+            {GAMES.map((g) => <div key={g.id}><dt>{g.title}</dt><dd>{stats.best[g.id] != null ? g.best(stats.best[g.id]!) : <span className="muted">henüz yok</span>}</dd></div>)}
+          </dl>
+        </section>
+      </Side>
     </>
   );
 }

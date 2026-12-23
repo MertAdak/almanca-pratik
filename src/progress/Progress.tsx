@@ -2,6 +2,7 @@ import { useState } from "react";
 import { LEVELS } from "../data/vocab";
 import { series, type DayPoint } from "../lib/dashboard";
 import { levelProgress, streak, type SrsState } from "../lib/srs";
+import { Side } from "../components/Side";
 import { browserKV, load } from "../lib/storage";
 import { topErrors, type Submission } from "../lib/store";
 
@@ -13,7 +14,7 @@ function Bars({ title, unit, data }: { title: string; unit: string; data: DayPoi
   const max = Math.max(1, ...data.map((d) => d.value));
   const total = data.reduce((a, d) => a + d.value, 0);
   return (
-    <section className="box">
+    <section className="chart-box">
       <h3>{title}</h3>
       <p className="chart-read" aria-live="polite">{hover ? `${hover.label}: ${hover.value} ${unit}` : `Toplam ${total} ${unit} · en yüksek gün ${total ? max : 0}`}</p>
       <div className="chart" role="img" aria-label={`${title}: son ${data.length} günde toplam ${total} ${unit}`} onMouseLeave={() => setHover(null)}>
@@ -56,18 +57,19 @@ export function Progress({ srs, subs }: { srs: SrsState; subs: Submission[] }) {
     <>
       <header className="page-head"><h2>İlerleme</h2></header>
       <p className="meta">Son {DAYS} gün.</p>
-      <div className="tiles">{tiles.map(([v, l]) => <div key={l} className="box"><b>{v}</b><span className="small muted">{l}</span></div>)}</div>
-      <div className="boxes">
-        <Bars title="Günlük XP" unit="XP" data={xp} />
-        <Bars title="Günlük tekrar" unit="cevap" data={reviews} />
-        <section className="box">
-          <h3>Seviyeler (temize çekilen / toplam)</h3>
+      <Bars title="Günlük XP" unit="XP" data={xp} />
+      <Bars title="Günlük tekrar" unit="cevap" data={reviews} />
+      <ul className="facts">{tiles.map(([v, l]) => <li key={l}><b>{v}</b><span className="muted">{l}</span></li>)}</ul>
+      <Side>
+        <section>
+          <h3>Seviyeler</h3>
+          <p className="small muted">Temize çekilen / toplam kelime</p>
           <div className="levels">
             {LEVELS.map((lv) => {
               const p = levels[lv] ?? { total: 0, learned: 0 };
               return (
-                <div key={lv} className="level">
-                  <span /><span className="lv">{lv}</span>
+                <div key={lv} className="level plain">
+                  <span className="lv">{lv}</span>
                   <span className="bar"><span style={{ width: p.learned ? `max(4px, ${(100 * p.learned) / p.total}%)` : 0 }} /></span>
                   <span className="count">{p.learned}/{p.total}</span>
                 </div>
@@ -75,17 +77,18 @@ export function Progress({ srs, subs }: { srs: SrsState; subs: Submission[] }) {
             })}
           </div>
         </section>
-        <section className="box">
-          <h3>En sık hatalar (son 50 cümle)</h3>
+        <section>
+          <h3>En sık hatalar</h3>
+          <p className="small muted">Son 50 cümle</p>
           {errors.length ? errors.map(([t, n]) => (
-            <div key={t} className="err-row small">
+            <div key={t} className="err-row">
               <span>{t.replace(/_/g, " ")}</span>
               <span className="bar"><span style={{ width: `${(100 * n) / errMax}%` }} /></span>
               <span className="count">{n}</span>
             </div>
           )) : <p className="small muted">Claude'un kontrol ettiği cümlelerde hata çıktıkça burada birikir.</p>}
         </section>
-      </div>
+      </Side>
     </>
   );
 }

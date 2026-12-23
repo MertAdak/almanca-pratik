@@ -28,9 +28,9 @@ export function PenLine({ sentence, fixes, corrected, write = false }: {
   );
 }
 
-export function Stamp({ note, land = false, corner = false }: { note?: string; land?: boolean; corner?: boolean }) {
+export function Stamp({ note, land = false }: { note?: string; land?: boolean }) {
   return (
-    <div className={`stamp${land ? " land" : ""}${corner ? " corner" : ""}`} role="img" aria-label={`Aferin${note ? `, ${note}` : ""}`}>
+    <div className={`stamp${land ? " land" : ""}`} role="img" aria-label={`Aferin${note ? `, ${note}` : ""}`}>
       {/* Istampa mürekkebinin pürüzü: kenarları hafifçe dağıtır. */}
       <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden>
         <filter id="stamp-ink">

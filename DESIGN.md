@@ -187,19 +187,19 @@ components:
 
 **Creative North Star: "Okul defteri"**
 
-Uygulama bir Türk okul defteridir. Solda turkuaz naylon kaplığın sırtı (menü rayı), sağda kaplığın içinden çıkan beyaz bir sayfa; sayfanın solunda ince pembe-kırmızı kenar çizgisi. Günün planı numaralı bir ödev listesi gibi okunur, sıradaki ödev amberle işaretlenir, biten ödevin üstü çizilir. Claude'un düzeltmeleri öğretmenin kırmızı kalemidir: yanlış kısmın üstü çizilir, doğrusu el yazısıyla yanına yazılır. Gün bitince sayfanın köşesine mor "Aferin" ıstampası basılır.
+Uygulama bir Türk okul defteridir. Solda turkuaz naylon kaplığın sırtı (menü rayı), sağda kaplığın içinden çıkan **iki sayfası açık** beyaz bir defter: sol sayfada iş, sağ sayfada o işin notları (düzeltme, örnek cümle, skor, kelime listesi). Sol sayfanın solunda ince pembe-kırmızı kenar çizgisi. Günün planı numaralı bir ödev listesi gibi okunur, sıradaki ödev amberle işaretlenir, biten ödevin üstü çizilir. Claude'un düzeltmeleri öğretmenin kırmızı kalemidir: yanlış kısmın üstü çizilir, doğrusu el yazısıyla yanına yazılır. Gün bitince sayfanın köşesine mor "Aferin" ıstampası basılır.
 
 Her şey tek bir tükenmez kalemle yazılmış gibidir: metin ve tüm nötrler lacivertten türetilir, gri yoktur. Renkler defterdeki gerçek araçlara karşılık gelir ve yalnızca o aracın işini yapar; kırmızı kalem süs değildir, amber vurgu değildir, mor kutlama rengi değil yalnızca damgadır. Reddedilen varsayılan: gri kartlı, istatistik kutulu jenerik öğrenme paneli.
 
 Masada, klavyeyle, bir saatlik odaklı oturum için tasarlanmıştır; yoğun panel yok, her ekran tek bir işe bakar. Koyu temada kaplık koyu petrole, sayfa koyu mürekkep mavisine döner; aynı roller aynı araçlarla korunur.
 
 **Key Characteristics:**
-- Turkuaz kaplık rayı + beyaz sayfa + kırmızı kenar çizgisi kabuğu.
+- Turkuaz kaplık rayı + açık defter (sol iş, sağ not) + kırmızı kenar çizgisi kabuğu.
 - Lacivert tükenmez mürekkep; nötrlerin hepsi lacivert tonlu.
 - Kırmızı kalem yalnızca düzeltmede, üstü çizme + el yazısı olarak.
 - Amber yalnızca "sıradaki adım", mor yalnızca Aferin damgası.
 - der mavi, die koyu pembe-kırmızı, das yeşil: artikel renkleri bir marka taahhüdüdür.
-- Düz yüzeyler, ince lacivert tonlu çerçeveler; gölge yalnızca sıradaki adımda.
+- Düz yüzeyler, çizgili defter satırları; kart çerçevesi ve gölge yok.
 
 ## Colors
 
@@ -220,7 +220,7 @@ Defterin araçlarından oluşan bir palet: kaplık turkuazı, sayfa beyazı, tü
 
 ### Tertiary (tek işli vurgular)
 - **Öğretmenin kalemi** (#d92d20; koyu: #ff7a6b): Üstü çizme çizgisi, el yazısı düzeltme, hata türü etiketi, hata mesajları, geri yükleme uyarısının çerçevesi. Zemini **kalem lekesi** (#fdecea; koyu: #3a1f2b).
-- **Sıradaki adım amberi** (#f2a900; koyu: #f5b82e): Yalnızca plandaki sıradaki adımın çerçevesi, gölgesi ve numara dolgusu; üstündeki yazı **amber mürekkebi** (#3a2a00; koyu: #2a1d00).
+- **Sıradaki adım amberi** (#f2a900; koyu: #f5b82e): Yalnızca plandaki sıradaki adımın numara dolgusu ve başlığındaki fosforlu kalem (`--hi` #ffdf8a; koyu: #6a4d0c); üstündeki yazı **amber mürekkebi** (#3a2a00; koyu: #2a1d00).
 - **Istampa moru** (#6a3fb0; koyu: #b693ff): Yalnızca Aferin damgası.
 - **Doğru** (#0a6f79; koyu: #5fd0da): "Doğru" kararı ve doğru sonuç kutusunun çerçevesi; derin turkuazla aynı değer.
 - **Odak** (#0a6f79; koyu: #d8f3f5): 2px odak halkası; der mavisiyle karışmasın diye kaplıktan alınır.
@@ -260,22 +260,20 @@ Defterin araçlarından oluşan bir palet: kaplık turkuazı, sayfa beyazı, tü
 
 ## Layout
 
-- **Kabuk:** iki sütunlu ızgara: 172px ray + esnek sayfa (760px altında 132px ray). Ray yapışkan ve tam yükseklik; sekmeler üstte, seçili seviyeler ve günlük yeni kelime sayısı en altta.
-- **Sayfa:** kaplığın içinde 14px boşlukla duran beyaz yaprak (sağ, üst, alt); iç boşluk 26px 30px 30px 74px. Kenar çizgisi soldan 52px'te. 760px altında iç boşluk 22px 20px 24px 46px, çizgi 30px'te.
-- **Plan:** dikey liste, adımlar arası 10px; adım ızgarası 34px numara + esnek başlık + süre + düğme, aralık 14px.
-- **Kutular:** iki eşit sütun, aralık 14px, plandan 22px aşağıda; 760px altında tek sütun.
-- **Kart:** ortalanmış dikey yığın, en az 270px yükseklik, öğeler arası 10px. Eylem alanı en az 60px; çevirme düğmesi ve dört puan düğmesi (4 sütun, 8px aralık) aynı yüksekliği tutar ki kart çevrilince düzen zıplamasın.
-- **Ritim:** 4 / 8 / 10 / 14 / 20 / 28px tekrar eden adımlar; bölüm başlıkları 32px üst boşlukla.
-- **Kırılma noktası:** tek bir kırılma, 760px. Pencere 900×780 varsayılan, en küçük 640×560.
+- **Kabuk:** 11.5rem ray + defter. Ray yapışkan ve tam yükseklik; seçili sekme sayfaya bitişik bir ayraç gibi durur.
+- **Açık defter (`.sheet`):** iki sütunlu ızgara, sağ sayfa %38 (`--rw`). Sol sayfa `.leaf`, sağ sayfa `.side`. Sayfaların arasında 28px'lik soluk kıvrım (`--fold` → `--side`).
+- **Sağ sayfa kuralı:** solda iş, sağda o işin notu. Ekranlar içeriği `components/Side.tsx` içindeki `<Side>` ile basar (React portal). Hiçbir şey basılmazsa sağ sayfa kapanır, sol sayfa tam genişlik olur (Desen grupları).
+- **Kenar çizgisi:** `--marg` (4.9rem); yazı `--pad`'de (6.5rem) başlar. Liste numaraları çizginin soluna yazılır.
+- **Sohbet:** mesaj solda, notu sağ sayfada tam karşısında; `.turn` satırı iki sayfayı da kaplar (`cqw` birimiyle).
+- **Kelime ekranları:** kelime doğrudan sayfaya, sola dayalı yazılır; eylem alanı en az 66px ki çevirme ile puanlama arasında düzen zıplamasın.
+- **Ölçek:** kök yazı boyutu 16–19px arasında pencereyle büyür (`clamp`); yeni ölçüleri `rem` ile ver.
+- **Kırılma noktaları:** 1080px altında sağ sayfa alta iner (aynı değer `useWide()` içinde); 760px altında ray ve kenar daralır.
 
 ## Elevation & Depth
 
-Defter düzdür: derinlik gölgeyle değil, kaplık ile sayfa arasındaki renk farkıyla ve ince lacivert tonlu çerçevelerle (1.5px) kurulur.
+Defter düzdür: derinlik kaplık ile sayfa arasındaki renk farkı ve iki sayfanın arasındaki kıvrımla kurulur. Gölge yoktur (tek istisna: güncelleme bildirimi).
 
-**Shadow Vocabulary**
-- **Sıradaki adım ışığı** (`0 3px 8px color-mix(in srgb, var(--now) 35%, transparent)`): Yalnızca `.step.now`; amber çerçeveyle birlikte sıradaki ödevi sayfadan hafifçe kaldırır.
-
-**The Only the Next Step Lifts Rule.** Sayfada yükselen tek şey sıradaki adımdır. Kartlar, kutular ve düğmeler gölgesizdir.
+**The Highlighter Rule.** Sıradaki adım gölgeyle değil, amber numara ve fosforlu kalemle öne çıkar. Fosforlu kalem yalnızca "şimdi buradasın" demektir.
 
 ## Shapes
 
@@ -299,19 +297,21 @@ Tükenmezle çizilmiş sade düğmeler.
 - Klavye ipuçları `<kbd>` olarak düğmenin içinde, 0.78em, %75 opaklık.
 
 ### Plan adımı (imza bileşeni)
-Numaralı ödev satırı: 30px daire numara, başlık + ayrıntı, süre, eylem. 12px köşe, 1.5px çerçeve, 12px 16px.
-- **Sıradaki:** amber çerçeve + amber ışık; numara amber dolgu, amber mürekkebi yazı; birincil "Başla ↵".
-- **Bitti:** başlığın üstü 2px çizgiyle çizilir ve soluklaşır; numara tükenmez dolgu. Süre yerine "bitti".
-- **Atlandı:** kesikli çerçeve, soluk başlık.
+
+Çizgili defter satırı: numara kenar çizgisinin solunda, başlık + ayrıntı, süre, eylem. Kutu ve köşe yok, altında 1px satır çizgisi, en az 5.25rem. Bütün listeler (oyunlar, gramer, fiiller, senaryolar) aynı satırı kullanır. Bugün'de listenin altı boş defter satırlarıyla devam eder (`.ruled`).
+- **Sıradaki:** daha yüksek satır, amber daire içinde numara, başlıkta fosforlu kalem; birincil "Başla ↵".
+- **Bitti:** başlığın üstü 2px çizgiyle çizilir ve soluklaşır. Süre yerine "bitti".
+- **Atlandı:** soluk başlık.
 
 ### Kırmızı kalem (`PenLine`)
-Öğretmenin düzeltmesi. Yanlış kısım 2px kırmızı üstü çizgiyle soluk tükenmeze döner, doğrusu hemen yanında el yazısıyla kırmızı yazılır. Cümlede bulunamayan düzeltme sona eklenir. Açıklama notu el yazısıyla kırmızı; hata türü küçük bir kalem lekesi etiketidir. Yazılı kartta yanlış cevap da aynı dille gösterilir.
+Öğretmenin düzeltmesi. Yanlış kısım 2px kırmızı üstü çizgiyle soluk tükenmeze döner, doğrusu hemen yanında el yazısıyla kırmızı yazılır. Cümlede bulunamayan düzeltme sona eklenir. Açıklama notu el yazısıyla kırmızı (1.5rem) ve sağ sayfada; hata türü küçük bir kalem lekesi etiketidir. Yazılı kartta yanlış cevap da aynı dille gösterilir.
 
 ### Aferin damgası (`Stamp`)
-Gün tamamlanınca sayfanın sağ alt köşesine basılan mor ıstampa: 124px daire, 4px mor çerçeve, -12° eğik, el yazısı "Aferin" + not, %95 opaklık. Mürekkep pürüzü SVG `feTurbulence` + `feDisplacementMap` (ölçek 2.5) ile. Basılırken 1.6 kattan 1'e 0.42s iner (yalnızca `prefers-reduced-motion: no-preference`). 760px altında köşeden çıkar, akışın içinde sağa yaslanır.
+Gün tamamlanınca sağ sayfanın altına basılan mor ıstampa: 124px daire, 4px mor çerçeve, -12° eğik, el yazısı "Aferin" + not, %95 opaklık. Mürekkep pürüzü SVG `feTurbulence` + `feDisplacementMap` (ölçek 2.5) ile. Basılırken 1.6 kattan 1'e 0.42s iner (yalnızca `prefers-reduced-motion: no-preference`).
 
 ### Kart
-Çalışma kartı: 14px köşe, 1.5px çerçeve, 26px iç boşluk, en az 270px, ortalanmış. Üstünde 4px ince oturum ilerleme çubuğu (tükenmez dolgu, genişlik 0.3s geçişle) ve sayaç/rozet satırı.
+
+Çerçevesiz: kelime doğrudan sayfaya yazılır, sola dayalı, en çok 5rem. Uzun kelimeler kademeli küçülür (`Lemma` içinde `long` 14+, `xlong` 22+ harf). Cevapta anlam ve biçimler solda, örnek cümleler ve kelime ailesi sağ sayfada açılır. Beklenen puan düğmesi dolu (`.grade.rec`): kartlarda "İyi", fiillerde cevaba göre.
 
 ### Alanlar
 Sayfa zemini, 1.5px satır çizgisi çerçeve, 9px köşe, 10px 12px, 400 ağırlık. Ayarlar alanları en çok 520px, etiket üstte 600 ağırlık. Textarea çizgili defter satırıdır (bkz. Shapes).
@@ -338,5 +338,7 @@ Sayfa zemini, 1.5px satır çizgisi çerçeve, 9px köşe, 10px 12px, 400 ağır
 - **Don't** saf gri kullanma (#f5f5f7, #888 gibi); nötrler lacivert tonludur.
 - **Don't** kırmızı kalemi (#d92d20) süs, başlık ya da vurgu için kullanma; die pembesini (#c2185b) kalem kırmızısına yaklaştırma.
 - **Don't** el yazısını düğmelerde, başlıklarda ya da sayılarda kullanma.
-- **Don't** kartlara, kutulara ya da düğmelere gölge ekleme; tek gölge sıradaki adımın amber ışığıdır.
+- **Don't** kartlara, kutulara ya da düğmelere gölge ekleme.
+- **Don't** listeleri ve kelimeleri kutuya koyma; satır çizgisi yeter.
+- **Don't** sağ sayfayı doldurmak için içerik uydurma; o ekranın işine yaramıyorsa boş kalsın.
 - **Don't** kenar çizgisi rengini (#f2b3ae) sayfa kenarı dışında kullanma.

@@ -13,6 +13,7 @@ import { UpdateNotice } from "./components/UpdateNotice";
 import { UmlautBar } from "./components/UmlautBar";
 import { Quiz } from "./quiz/Quiz";
 import { Progress } from "./progress/Progress";
+import { SideContext } from "./components/Side";
 import { COVER_VARS, coverVars } from "./lib/covers";
 import { resolveTheme } from "./lib/theme";
 import { useAppState } from "./lib/store";
@@ -57,7 +58,11 @@ export default function App() {
   // Her sekme açılışında bileşeni sıfırlamak için anahtar
   const [nonce, setNonce] = useState(0);
   const [start, setStart] = useState<StartOpt | undefined>();
+  // Açık defterin sağ sayfası; ekranlar <Side> ile doldurur.
+  const [side, setSide] = useState<HTMLElement | null>(null);
   const go = (t: Tab, opt?: StartOpt) => {
+    // Odak menü düğmesinde kalırsa Boşluk ve Enter kart yerine menüye gider.
+    (document.activeElement as HTMLElement | null)?.blur();
     setTab(t);
     setStart(opt);
     setNonce((n) => n + 1);
@@ -82,7 +87,9 @@ export default function App() {
         ))}
         <div className="foot">{app.settings.levels.join(" · ")} seçili<br />Günde {app.settings.newPerDay} yeni kelime</div>
       </nav>
+      <SideContext value={side}>
       <main className="sheet" key={nonce}>
+        <div className="leaf">
         {tab === "home" && <Home settings={app.settings} setSettings={app.setSettings} srs={app.srs} subs={app.subs} go={go} />}
         {tab === "review" && (
           <Review settings={app.settings} srs={app.srs} setSrs={app.setSrs}
@@ -94,7 +101,7 @@ export default function App() {
         {tab === "verbs" && (
           <Verbs settings={app.settings} srs={app.srs} setSrs={app.setSrs} apiKey={app.apiKey} addSubmission={app.addSubmission} start={start === "cards" ? start : undefined} />
         )}
-        {tab === "chat" && <Chat settings={app.settings} apiKey={app.apiKey} srs={app.srs} addSubmission={app.addSubmission} />}
+        {tab === "chat" && <Chat settings={app.settings} apiKey={app.apiKey} srs={app.srs} subs={app.subs} addSubmission={app.addSubmission} />}
         {tab === "games" && <Games settings={app.settings} srs={app.srs} setSrs={app.setSrs} />}
         {tab === "grammar" && <Grammar srs={app.srs} setSrs={app.setSrs} subs={app.subs} />}
         {tab === "progress" && <Progress srs={app.srs} subs={app.subs} />}
@@ -102,7 +109,10 @@ export default function App() {
           <SettingsView settings={app.settings} setSettings={app.setSettings}
             apiKey={app.apiKey} setApiKey={app.setApiKey} apiKeyError={app.apiKeyError} />
         )}
+        </div>
+        <aside className="side" ref={setSide} aria-label="Yan sayfa" />
       </main>
+      </SideContext>
       <UmlautBar />
       <UpdateNotice />
     </div>

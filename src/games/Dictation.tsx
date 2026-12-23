@@ -7,6 +7,7 @@ import { germanVoices, slowChunks } from "../lib/voices";
 import { browserKV, load, save, type Settings } from "../lib/storage";
 import { addXp, XP } from "../lib/xp";
 import { Stamp } from "../components/Pen";
+import { Side, SideStats, SideWords } from "../components/Side";
 import { loadGameStats, pickGameWords, recordRound } from "./pick";
 
 const ROUND = 10;
@@ -163,7 +164,7 @@ export function Dictation(props: { settings: Settings; srs: SrsState; setSrs: (s
         <b>Dinle-yaz</b>
         <span>{item.kind === "cümle" ? "Cümleyi" : "Kelimeyi (isimse artikeliyle)"} duyduğun gibi yaz</span>
         <span className="spacer" />
-        <span className="tabnum">{i + 1}/{items.length} · Skor: {score}</span>
+        <button className="link" onClick={props.onBack}>Oyunlara dön</button>
       </div>
       <div className="card" key={`${round}-${i}`}>
         <div className="row">
@@ -208,6 +209,10 @@ export function Dictation(props: { settings: Settings; srs: SrsState; setSrs: (s
           <button className="primary wide" onClick={next} autoFocus>{i + 1 >= items.length ? "Sonucu gör" : "Sonraki"} <kbd>Enter</kbd></button>
         )}
       </div>
+      <Side>
+        <SideStats items={[[`${i + 1}/${items.length}`, "sıra"], [score, "doğru"], ...(best != null ? [[best, "en iyin"] as [number, string]] : [])]} />
+        <SideWords title="Bu turda geçenler" words={items.slice(0, res ? i + 1 : i).map((x) => x.word)} />
+      </Side>
     </>
   );
 }

@@ -1,6 +1,7 @@
 // Test sekmesi: çalışılan kelimelerin tekrarı burada. Sonuçlar mastery.ts ile işlenir (3 hatasız gün: temize çekildi).
 import { useEffect, useMemo, useState } from "react";
-import { WordDetails } from "../components/WordDetails";
+import { WordHead, WordMore } from "../components/WordDetails";
+import { Side } from "../components/Side";
 import { WORDS, WORDS_BY_ID, type Word } from "../data/vocab";
 import { judgeAnswer, type Verdict } from "../lib/answer";
 import { buildQuiz, choices, nextQueue, optionLabel, type Question, recordQuiz } from "../lib/quiz";
@@ -125,7 +126,7 @@ function Session({ words, onRetry, onExit, ...props }: Props & { words: Word[]; 
               {result.msg}{result.ok ? "" : <> · Doğrusu: <b>{q.stage === 0 ? optionLabel(word, 0) : optionLabel(word, 1)}</b></>}
             </p>
             <div><Speak text={optionLabel(word, 1)} /></div>
-            <WordDetails word={word} />
+            <WordHead word={word} />
           </>
         ) : null}
       </div>
@@ -142,6 +143,17 @@ function Session({ words, onRetry, onExit, ...props }: Props & { words: Word[]; 
       ) : null}
       {result ? <button className="primary wide" autoFocus onClick={next}>Sonraki</button> : null}
       <p className="hint small muted"><button className="link" onClick={onExit}>Testi bırak</button></p>
+      <Side>
+        {result ? <section><h3>Cümle içinde</h3><WordMore word={word} /></section> : (
+          <section>
+            <h3>Her kelime üç kez sorulur</h3>
+            <ol className="stages">
+              {["Anlamını seç", "Almancasını seç", "Almancasını yaz"].map((s, k) => <li key={s} aria-current={q.stage === k ? "step" : undefined}>{s}</li>)}
+            </ol>
+          </section>
+        )}
+        {missed.size ? <section><h3>Takıldıkların</h3><WordList srs={props.srs} words={words.filter((w) => missed.has(w.id))} /></section> : null}
+      </Side>
     </>
   );
 }
@@ -181,7 +193,7 @@ export function Quiz(props: Props) {
   return (
     <>
       <header className="page-head"><h2>Test</h2></header>
-      <p className="meta">Bir kelimeyi {MASTERED} ayrı günde hatasız bilirsen temize çekilir. Hata yaparsan sayaç sıfırlanır.</p>
+      <p className="meta">Bir kelimeyi {MASTERED} ayrı günde hatasız bilirsen temize çekilir.</p>
       {days.length ? (
         <>
           <ul className="tests">
@@ -199,6 +211,15 @@ export function Quiz(props: Props) {
           {days.length > RECENT_DAYS ? (
             <details className="older"><summary>Daha eski günler ({days.length - RECENT_DAYS})</summary><ul className="tests">{days.slice(RECENT_DAYS).map(dayRow)}</ul></details>
           ) : null}
+          <Side>
+            {hard.length ? (
+              <section><h3>Zorlandıkların</h3><WordList srs={srs} words={hard.slice(0, 10)} /></section>
+            ) : null}
+            <section>
+              <h3>Temize çekmek</h3>
+              <p>Aynı kelimeyi {MASTERED} ayrı günde hatasız bil. Bir hata sayacı sıfırlar, kelime ertesi gün yeniden sorulur.</p>
+            </section>
+          </Side>
         </>
       ) : (
         <>

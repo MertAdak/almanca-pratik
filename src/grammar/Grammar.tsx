@@ -7,6 +7,7 @@ import { addXp, XP } from "../lib/xp";
 import { shuffle } from "../lib/shuffle";
 import { answerGrammar, dueGrammar, suggestTopic } from "../lib/grammar";
 import type { Submission } from "../lib/store";
+import { Side, SideStats } from "../components/Side";
 import type { SrsState } from "../lib/srs";
 
 type Topic = (typeof data.topics)[number];
@@ -42,17 +43,24 @@ function LessonView({ lesson }: { lesson: Lesson }) {
           </ul>
         </section>
       ))}
-      <h3>Sık yapılan hatalar</h3>
-      <ul className="examples">
-        {lesson.mistakes.map((m) => (
-          <li key={m.wrong}>
-            <div lang="de"><s>{m.wrong}</s> → <b>{m.right}</b></div>
-            <div className="muted small">{m.why}</div>
-          </li>
-        ))}
-      </ul>
-      <h3>Özet</h3>
-      <ul>{lesson.summary.map((s) => <li key={s}>{s}</li>)}</ul>
+      <Side>
+        <section>
+          <h3>Özet</h3>
+          <ul className="notes">{lesson.summary.map((s) => <li key={s}>{s}</li>)}</ul>
+        </section>
+        <section>
+          <h3>Sık yapılan hatalar</h3>
+          <ul className="examples">
+            {lesson.mistakes.map((m) => (
+              <li key={m.wrong}>
+                <div className="pen-line" lang="de"><s>{m.wrong}</s></div>
+                <div className="pen-note" lang="de">{m.right}</div>
+                <div className="muted small">{m.why}</div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </Side>
     </>
   );
 }
@@ -104,10 +112,9 @@ function Quiz({ title, entries, review, onBack, srs, setSrs }: SrsProps & {
   }
   return (
     <>
-      <div className="topline"><b>{title}</b><span className="spacer" /><span className="tabnum">{i + 1}/{items.length} · Doğru: {score}</span></div>
+      <div className="topline"><b>{title}</b><span className="spacer" /><button className="link" onClick={onBack}>Konulara dön</button></div>
       <div className="card" key={i}>
         <div className="meaning" lang="de">{q.text}</div>
-        {picked ? <p className="small" role="status">{picked === q.answer ? "Doğru. " : `Doğrusu: ${q.answer}. `}{q.why}</p> : null}
       </div>
       <div className="options actions">
         {q.options.map((o) => (
@@ -115,7 +122,15 @@ function Quiz({ title, entries, review, onBack, srs, setSrs }: SrsProps & {
         ))}
       </div>
       {picked ? <button className="primary wide" autoFocus onClick={next}>{i + 1 >= items.length ? "Sonucu gör" : "Sonraki"}</button> : null}
-      <p className="hint small muted"><button className="link" onClick={onBack}>Konulara dön</button></p>
+      <Side>
+        <SideStats items={[[`${i + 1}/${items.length}`, "soru"], [score, "doğru"]]} />
+        {picked ? (
+          <section role="status">
+            <h3>{picked === q.answer ? "Neden doğru?" : "Neden yanlış?"}</h3>
+            {picked === q.answer ? <p>{q.why}</p> : <><p className="pen-line write" lang="de"><s>{picked}</s><span className="pen">{q.answer}</span></p><p className="pen-note write-note">{q.why}</p></>}
+          </section>
+        ) : null}
+      </Side>
     </>
   );
 }
@@ -156,14 +171,23 @@ export function Grammar({ srs, setSrs, subs }: SrsProps & { subs: Submission[] }
     <>
       <header className="page-head"><h2>Gramer</h2></header>
       <p className="meta">Konu anlatımı, ardından 10 soru. İnternet ve API gerekmez. Yanlış yaptığın sorular tekrar listene girer.</p>
-      {due.length ? (
-        <button className="primary" onClick={() => setReview(due.slice(0, 10))}>Yanlışlarını tekrar et ({due.length})</button>
-      ) : null}
-      {tip && suggested ? (
-        <p className="small">
-          Önerilen: <button className="link" onClick={() => setOpen(suggested)}>{suggested.title}</button> — son cümlelerinde {tip.count} {tip.type.replace(/_/g, " ")} hatası.
-        </p>
-      ) : null}
+      <Side>
+        <SideStats items={[[`${Object.keys(best).length}/${data.topics.length}`, "çözülen konu"], [due.length, "tekrar bekleyen soru"]]} />
+        {due.length ? (
+          <section>
+            <h3>Yanlışların</h3>
+            <p>Yanlış yaptığın sorulardan zamanı gelenler.</p>
+            <button className="primary" onClick={() => setReview(due.slice(0, 10))}>Yanlışlarını tekrar et ({due.length})</button>
+          </section>
+        ) : null}
+        {tip && suggested ? (
+          <section>
+            <h3>Önerilen konu</h3>
+            <p><b>{suggested.title}</b><br /><span className="muted">Son cümlelerinde {tip.count} {tip.type.replace(/_/g, " ")} hatası var.</span></p>
+            <button onClick={() => setOpen(suggested)}>Konuyu aç</button>
+          </section>
+        ) : null}
+      </Side>
       <ol className="plan">
         {data.topics.map((t, i) => (
           <li key={t.id} className="step">

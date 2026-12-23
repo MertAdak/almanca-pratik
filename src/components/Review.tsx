@@ -5,10 +5,11 @@ import {
   type QueueItem, type SrsState,
 } from "../lib/srs";
 import type { Settings } from "../lib/storage";
-import { Lemma, WordDetails } from "./WordDetails";
+import { Lemma, WordHead, WordMore } from "./WordDetails";
+import { Side, SideWords } from "./Side";
 import { Stamp } from "./Pen";
 import { Speak } from "./Speak";
-import { displayLemma } from "../data/vocab";
+import { displayLemma, type Word } from "../data/vocab";
 import { speak } from "../lib/speech";
 import { addXp, XP } from "../lib/xp";
 
@@ -28,7 +29,7 @@ function isInteractive(el: EventTarget | null) {
   return el instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT|BUTTON|A)$/.test(el.tagName);
 }
 
-interface Snapshot { srs: SrsState; queue: QueueItem[]; done: number }
+interface Snapshot { srs: SrsState; queue: QueueItem[]; done: number; seen: Word[] }
 
 export function Review(props: {
   settings: Settings;
@@ -46,13 +47,16 @@ export function Review(props: {
   const [done, setDone] = useState(0);
   const [extra, setExtra] = useState(0);
   const [prev, setPrev] = useState<Snapshot | null>(null);
+  // Yan sayfadaki liste: bu oturumda puanlanan kelimeler.
+  const [seen, setSeen] = useState<Word[]>([]);
   const item = queue[0];
   const total = done + queue.length;
   const reviewedEver = Object.values(srs.reviewsByDay).reduce((a, b) => a + b, 0);
 
   function answer(r: Grade) {
     if (!item) return;
-    setPrev({ srs, queue, done });
+    setPrev({ srs, queue, done, seen });
+    setSeen([...seen.filter((x) => x.id !== item.word.id), item.word]);
     setSrs(grade(srs, item.word.id, item.dir, r));
     addXp(XP.card);
     setQueue((q) => (r === Rating.Again ? [...q.slice(1), { ...q[0], isNew: false }] : q.slice(1)));
@@ -66,6 +70,7 @@ export function Review(props: {
     addXp(-XP.card);
     setQueue(prev.queue);
     setDone(prev.done);
+    setSeen(prev.seen);
     setFlipped(true);
     setPrev(null);
   }
@@ -125,6 +130,7 @@ export function Review(props: {
             </div>
           </div>
         </div>
+        <Side><SideWords title="Bu oturumdaki kelimeler" words={seen} /></Side>
       </>
     );
   }
@@ -150,8 +156,7 @@ export function Review(props: {
         <div aria-live="polite" style={{ display: "contents" }}>
           {flipped ? (
             <div className="reveal">
-              <hr />
-              <WordDetails word={w} />
+              <WordHead word={w} />
             </div>
           ) : null}
         </div>
@@ -164,9 +169,8 @@ export function Review(props: {
         ) : (
           <div className="grades">
             {BUTTONS.map((b) => (
-              <button key={b.r} className={`grade g${b.r}`} onClick={() => answer(b.r)}>
-                {b.label}
-                <span className="small">{b.note} · {b.key}</span>
+              <button key={b.r} className={`grade${b.r === Rating.Good ? " rec" : ""}`} onClick={() => answer(b.r)}>
+                <span>{b.label}<span className="small">{b.note}</span></span><kbd>{b.key}</kbd>
               </button>
             ))}
           </div>
@@ -177,6 +181,19 @@ export function Review(props: {
           Ne kadar kolay hatırladığını seç. "Tekrar" ve "Zor" kelimeyi Test'teki zorlandıklarına da ekler.
         </p>
       ) : null}
+      <Side>
+        {flipped ? <section><h3>Cümle içinde</h3><WordMore word={w} /></section> : seen.length ? <SideWords title="Bu oturumda çalıştıkların" words={seen} /> : (
+          <section>
+            <h3>Klavye</h3>
+            <dl className="keys">
+              <dt><kbd>Boşluk</kbd></dt><dd>cevabı göster</dd>
+              <dt><kbd>1</kbd> – <kbd>4</kbd></dt><dd>ne kadar kolay hatırladığını seç</dd>
+              <dt><kbd>S</kbd></dt><dd>kelimeyi dinle</dd>
+              <dt><kbd>Z</kbd></dt><dd>son puanı geri al</dd>
+            </dl>
+          </section>
+        )}
+      </Side>
     </>
   );
 }

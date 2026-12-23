@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Grade } from "ts-fsrs";
+import type { Word } from "../data/vocab";
 import { grade, previewIntervals, Rating, type QueueItem, type SrsState } from "../lib/srs";
 import type { Settings } from "../lib/storage";
 import { buildVerbQueue, checkVerbForms, isIrregular, PERSONS, VERB_NEW_PER_DAY, type Person, type VerbPrefs } from "../lib/verbs";
 import { Lemma } from "../components/WordDetails";
+import { Side, SideWords } from "../components/Side";
 import { Stamp } from "../components/Pen";
 import { addXp, XP } from "../lib/xp";
 
@@ -47,6 +49,7 @@ export function VerbCards(props: {
   const [checked, setChecked] = useState(false);
   const [done, setDone] = useState(0);
   const pfRef = useRef<HTMLInputElement>(null);
+  const [seen, setSeen] = useState<Word[]>([]);
   const item = queue[0];
   const w = item?.word;
   // Her kartta kişi rastgele değişir; böylece zamanla her fiil farklı eklerle yazılır.
@@ -60,6 +63,7 @@ export function VerbCards(props: {
     if (!item) return;
     setSrs(grade(srs, item.word.id, "verb-forms", r));
     addXp(XP.verbCard);
+    setSeen((s) => [...s.filter((x) => x.id !== item.word.id), item.word]);
     setQueue((q) => (r === Rating.Again ? [...q.slice(1), { ...q[0], isNew: false }] : q.slice(1)));
     setPt(""); setPf(""); setChecked(false); setDone((d) => d + 1);
   }
@@ -73,6 +77,8 @@ export function VerbCards(props: {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   });
+
+  const doneList = <SideWords title="Bu oturumda çalıştıkların" words={seen} detail={(x) => <span lang="de">{x.v?.pt} · {x.v?.pf}</span>} />;
 
   if (!item || !w) {
     return (
@@ -88,6 +94,7 @@ export function VerbCards(props: {
             </div>
           </div>
         </div>
+        <Side>{doneList}</Side>
       </>
     );
   }
@@ -138,14 +145,23 @@ export function VerbCards(props: {
         ) : (
           <div className="grades">
             {BUTTONS.map((b) => (
-              <button key={b.r} className={`grade g${b.r}${suggested === b.r ? " suggested" : ""}`} onClick={() => answer(b.r)}>
-                {b.label}
-                <span className="small">{intervals?.[b.r]} · {b.key}</span>
+              <button key={b.r} className={`grade${suggested === b.r ? " rec" : ""}`} onClick={() => answer(b.r)}>
+                <span>{b.label}<span className="small">{intervals?.[b.r]}</span></span><kbd>{b.key}</kbd>
               </button>
             ))}
           </div>
         )}
       </div>
+      <Side>
+        <section>
+          <h3>Präteritum ekleri</h3>
+          <p className="small muted">Düzensiz fiilde ich ve er/sie eksizdir.</p>
+          <dl className="scores" lang="de">
+            {PERSONS.map((p, k) => <div key={p} aria-current={k === person || undefined}><dt>{p}</dt><dd>{["–", "-st", "–", "-en", "-t", "-en"][k]}</dd></div>)}
+          </dl>
+        </section>
+        {doneList}
+      </Side>
     </>
   );
 }

@@ -7,11 +7,12 @@ import { dueWords } from "../lib/mastery";
 import { quizzesOn } from "../lib/quiz";
 import { buildQueue, dayKey, levelProgress, streak, type SrsState } from "../lib/srs";
 import type { Settings } from "../lib/storage";
-import { topErrors, type Submission } from "../lib/store";
-import { dayLabel, FIX_DAYS, recentFixes } from "../lib/history";
+import type { Submission } from "../lib/store";
 import { dayPlan, type StepId } from "../lib/plan";
 import type { StartOpt, Tab } from "../App";
-import { PenLine, Stamp } from "./Pen";
+import { Stamp } from "./Pen";
+import { Fixes } from "./Fixes";
+import { Side } from "./Side";
 import { loadGameStats } from "../games/pick";
 import { DAILY_XP_GOAL, xpOn, xpWeek } from "../lib/xp";
 import { buildVerbQueue, VERB_NEW_PER_DAY } from "../lib/verbs";
@@ -59,8 +60,6 @@ export function Home(props: {
   const allDone = nowIdx < 0;
   const left = steps.reduce((a, s) => a + (s.optional ? 0 : s.minutes), 0);
   const progress = useMemo(() => levelProgress(srs), [srs]);
-  const [lastFix, ...olderFixes] = useMemo(() => recentFixes(subs), [subs]);
-  const errs = topErrors(subs);
   const xp = xpOn(new Date());
   const week = xpWeek();
 
@@ -92,11 +91,6 @@ export function Home(props: {
       <header className="page-head">
         <h2>Bugünün planı</h2>
         <span className="date">{today()}</span>
-        <span className="streak"><b>{streak(srs)}</b> gün seri</span>
-        <span className="xp" title={`Son 7 gün: ${week.join(", ")} XP`}>
-          <span><b>{xp}</b>/{DAILY_XP_GOAL} XP</span>
-          <span className="xp-bar" aria-hidden><span style={{ width: `${Math.min(100, (100 * xp) / DAILY_XP_GOAL)}%` }} /></span>
-        </span>
       </header>
       <p className="meta">
         {allDone ? "Bugünkü ödevlerin bitti." : `Kalan: yaklaşık ${left} dk · sıradaki: ${steps[nowIdx].title.toLowerCase()}`}
@@ -125,41 +119,20 @@ export function Home(props: {
         })}
       </ol>
 
-      <div className="boxes">
-        <section className="box" aria-labelledby="fix-h">
-          <h3 id="fix-h">Son düzeltme</h3>
-          {lastFix?.result ? (
-            <>
-              <PenLine sentence={lastFix.sentence} fixes={lastFix.result.errors} corrected={lastFix.result.corrected} />
-              <p className="pen-note" style={{ margin: 0 }}>{lastFix.result.errors[0].explanation_tr}</p>
-            </>
-          ) : (
-            <p className="small muted" style={{ margin: 0 }}>Son {FIX_DAYS} günde Claude'un düzelttiği cümleler burada, kırmızı kalemle görünür.</p>
-          )}
-          {olderFixes.length ? (
-            <details className="fix-history">
-              <summary>Son {FIX_DAYS} günün diğer düzeltmeleri ({olderFixes.length})</summary>
-              {olderFixes.map((f, i) => {
-                const day = dayLabel(f.at);
-                return (
-                  <div key={f.at}>
-                    {i === 0 || dayLabel(olderFixes[i - 1].at) !== day ? <div className="fix-day">{day}</div> : null}
-                    <PenLine sentence={f.sentence} fixes={f.result!.errors} corrected={f.result!.corrected} />
-                    {f.result!.errors.map((e, j) => <p key={j} className="small muted" style={{ margin: 0 }}>{e.explanation_tr}</p>)}
-                  </div>
-                );
-              })}
-            </details>
-          ) : null}
-          {errs.length ? (
-            <p className="small muted" style={{ margin: "8px 0 0" }}>
-              En sık: {errs.slice(0, 3).map(([t, n]) => `${t.replace(/_/g, " ")} (${n})`).join(", ")}
-            </p>
-          ) : null}
-        </section>
+      <div className="ruled" aria-hidden />
 
-        <section className="box" aria-labelledby="lv-h">
-          <h3 id="lv-h">Seviyeler (temize çekilen / toplam)</h3>
+      <Side>
+        <section className="side-stats" title={`Son 7 gün: ${week.join(", ")} XP`}>
+          <div><b>{streak(srs)}</b><span className="muted">gün seri</span></div>
+          <div className="grow">
+            <span><b>{xp}</b><span className="muted">/{DAILY_XP_GOAL} XP</span></span>
+            <span className="bar" aria-hidden><span style={{ width: `${Math.min(100, (100 * xp) / DAILY_XP_GOAL)}%` }} /></span>
+          </div>
+        </section>
+        <Fixes subs={subs} />
+        <section aria-labelledby="lv-h">
+          <h3 id="lv-h">Seviyeler</h3>
+          <p className="small muted">Temize çekilen / toplam kelime</p>
           <div className="levels">
             {LEVELS.map((lv) => {
               const p = progress[lv] ?? { total: 0, learned: 0 };
@@ -178,9 +151,8 @@ export function Home(props: {
             })}
           </div>
         </section>
-      </div>
-
-      {allDone ? <Stamp note="bugün" corner land /> : null}
+        {allDone ? <Stamp note="bugün" land /> : null}
+      </Side>
     </>
   );
 }

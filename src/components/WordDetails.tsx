@@ -11,7 +11,10 @@ export function articleClass(w: Word): string {
 }
 
 export function Lemma({ word }: { word: Word }) {
-  return <span className={`lemma ${articleClass(word)}`}>{displayLemma(word)}</span>;
+  const text = displayLemma(word);
+  // Uzun kelimeler sayfadan taşmasın diye kademeli küçülür.
+  const size = text.length > 22 ? " xlong" : text.length > 14 ? " long" : "";
+  return <span className={`lemma${size} ${articleClass(word)}`} lang="de">{text}</span>;
 }
 
 /** Türkçe anlam; kullanıcı yanlış bulduğunu düzeltebilir (boş bırakırsa eski anlam döner). */
@@ -64,8 +67,8 @@ function Relations({ word }: { word: Word }) {
   );
 }
 
-/** `showMeaning` false: anlam zaten soru olarak gösterildiyse tekrar yazılmaz. */
-export function WordDetails({ word, showMeaning = true }: { word: Word; showMeaning?: boolean }) {
+/** Anlam, çoğul ve fiil biçimleri. */
+export function WordHead({ word, showMeaning = true }: { word: Word; showMeaning?: boolean }) {
   return (
     <div className="details">
       {showMeaning ? <Meaning key={word.id} word={word} /> : null}
@@ -76,7 +79,14 @@ export function WordDetails({ word, showMeaning = true }: { word: Word; showMean
           {word.v.g ? <span className="badge">haben/sein tahmini</span> : null}
         </div>
       ) : null}
-      <Relations word={word} />
+    </div>
+  );
+}
+
+/** Örnek cümleler ve kelime ailesi. */
+export function WordMore({ word }: { word: Word }) {
+  return (
+    <div className="details">
       {word.ex?.length ? (
         <ul className="examples">
           {word.ex.map((e) => (
@@ -89,6 +99,12 @@ export function WordDetails({ word, showMeaning = true }: { word: Word; showMean
       ) : null}
       {word.ex?.length && word.exGen ? <div className="muted small">Örnek cümleler Claude ile üretildi.</div> : null}
       {word.ex?.length && word.exTr ? <div className="muted small">Türkçe çeviriler Claude ile yapıldı.</div> : null}
+      <Relations word={word} />
     </div>
   );
+}
+
+/** `showMeaning` false: anlam zaten soru olarak gösterildiyse tekrar yazılmaz. */
+export function WordDetails({ word, showMeaning = true }: { word: Word; showMeaning?: boolean }) {
+  return <><WordHead word={word} showMeaning={showMeaning} /><WordMore word={word} /></>;
 }

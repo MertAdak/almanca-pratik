@@ -4,6 +4,7 @@ import { markWeak, type SrsState } from "../lib/srs";
 import type { Settings } from "../lib/storage";
 import { articleClass } from "../components/WordDetails";
 import { Stamp } from "../components/Pen";
+import { Side, SideStats, SideWords } from "../components/Side";
 import { loadGameStats, pickGameWords, recordRound } from "./pick";
 import { addXp, XP } from "../lib/xp";
 
@@ -133,8 +134,7 @@ export function Match(props: { settings: Settings; srs: SrsState; setSrs: (s: Sr
         <b>Eşleştirme</b>
         <span>Almanca kelimeyi Türkçe anlamıyla eşleştir</span>
         <span className="spacer" />
-        <span className="tabnum">{fmt(Math.round(((result ? start + result.sec * 1000 : now) - start) / 1000))}</span>
-        <span>Hata: {mistakes}</span>
+        <button className="link" onClick={props.onBack}>Oyunlara dön</button>
       </div>
 
       {result ? (
@@ -183,6 +183,14 @@ export function Match(props: { settings: Settings; srs: SrsState; setSrs: (s: Sr
           </div>
         </div>
       )}
+      <Side>
+        <SideStats items={[
+          [fmt(Math.round(((result ? start + result.sec * 1000 : now) - start) / 1000)), "süre"],
+          [mistakes, "hata"],
+          ...(best != null ? [[fmt(best), "en iyin"] as [string, string]] : []),
+        ]} />
+        <SideWords title="Karıştırdıkların" words={words.filter((w) => missed.has(w.id))} />
+      </Side>
     </>
   );
 }

@@ -4,6 +4,7 @@ import { markWeak, type SrsState } from "../lib/srs";
 import type { Settings } from "../lib/storage";
 import { checkPreterite, isIrregular, PERSONS, VERBS, type FormCheck, type Person } from "../lib/verbs";
 import { Lemma } from "../components/WordDetails";
+import { Side, SideStats } from "../components/Side";
 import { Stamp } from "../components/Pen";
 import { loadGameStats, recordRound } from "../games/pick";
 import { addXp, XP } from "../lib/xp";
@@ -97,7 +98,7 @@ export function TableRound(props: { settings: Settings; srs: SrsState; setSrs: (
         <b>Präteritum tablosu</b>
         <span>Altı kişinin hepsini yaz</span>
         <span className="spacer" />
-        <span className="tabnum">{i + 1}/{words.length} · {score}/{total}</span>
+        <button className="link" onClick={props.onBack}>Fiillere dön</button>
       </div>
       <div className="card" key={w.id}>
         <Lemma word={w} />
@@ -139,6 +140,13 @@ export function TableRound(props: { settings: Settings; srs: SrsState; setSrs: (
           </button>
         )}
       </div>
+      <Side>
+        <SideStats items={[[`${i + 1}/${words.length}`, "fiil"], [`${score}/${total}`, "doğru"], ...(best != null ? [[best, "en iyin"] as [number, string]] : [])]} />
+        <section>
+          <h3>Ekler</h3>
+          <details><summary>Takılırsan aç</summary><p lang="de">ich – · du -st · er/sie/es – · wir -en · ihr -t · sie/Sie -en</p><p className="muted">Kök t, d ya da s ile bitiyorsa araya e girebilir: du fandest, ihr fandet.</p></details>
+        </section>
+      </Side>
     </>
   );
 }

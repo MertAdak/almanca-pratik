@@ -28,6 +28,8 @@ Almanca Pratik: Türkçe konuşan bir öğrencinin (Mert) A1–C1 Almanca kelime
 src/
   App.tsx, App.css        sekmeler: Bugün, Kartlar, Test, Sözlük, Fiiller, Cümle yaz, Konuşma, Oyunlar, Gramer, İlerleme, Ayarlar
   components/             Home, Review (kartlar), Writing (cümle yazma), SettingsView, WordDetails, Pen
+  components/Side.tsx     açık defterin sağ sayfası: ekranlar notlarını <Side> ile basar (portal); useWide() iki sayfa yan yana mı
+  components/Fixes.tsx    son düzeltmeler (Bugün, Cümle yaz, Konuşma sağ sayfası)
   data/vocab.json         10.510 kelime (A1–C1), scripts/prepare_vocab.py ile üretilir
   data/vocab_extra.json   1155 ek kelime (scripts/extract_wiktionary.mjs → gen_vocab.mjs); vocab.ts seviyelerin arasına serpiştirir
   data/relations.json     eş/zıt anlamlılar, kelime ailesi (scripts/build_relations.mjs; kelime eklenince yeniden çalıştır)

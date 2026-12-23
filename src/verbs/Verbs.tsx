@@ -9,6 +9,8 @@ import { TableRound } from "./TableRound";
 import { Patterns } from "./Patterns";
 import { TransformRound } from "./TransformRound";
 import type { Submission } from "../lib/store";
+import { Side } from "../components/Side";
+import { PatternKey } from "./Patterns";
 import { PATTERN_GROUPS } from "../lib/patterns";
 
 export const loadVerbPrefs = () => load<VerbPrefs>(browserKV, "verbPrefs", DEFAULT_VERB_PREFS);
@@ -99,6 +101,16 @@ export function Verbs(props: {
           <button onClick={() => setMode("transform")}>Başla</button>
         </li>
       </ol>
+      <Side>
+        <section>
+          <h3>En sık desenler</h3>
+          <p className="muted">Düzensiz fiillerin çoğu birkaç ünlü desenine uyar.</p>
+          <ul className="pattern-list">
+            {PATTERN_GROUPS.slice(0, 6).map((g) => <li key={g.key}><PatternKey k={g.key} /><span lang="de">{g.examples[0]?.l} – {g.examples[0]?.v?.pt} – {g.examples[0]?.v?.p2}</span></li>)}
+          </ul>
+          <button onClick={() => setMode("patterns")}>Desenlere çalış</button>
+        </section>
+      </Side>
     </>
   );
 }

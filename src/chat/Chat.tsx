@@ -1,6 +1,8 @@
 // Konuşma sekmesi: senaryo seç, Almanca yazış, her mesaj için düzeltme al.
 import { useEffect, useRef, useState } from "react";
-import { CheckResult } from "../components/CheckResult";
+import { Fixes } from "../components/Fixes";
+import { PenLine } from "../components/Pen";
+import { Side } from "../components/Side";
 import { askChat, buildChatMessage, SCENARIOS, summarize, toSentenceCheck, weekScenario, weekWords, type ChatTurn, type Message, type Scenario } from "../lib/chat";
 import { canCheck } from "../lib/check";
 import { ClaudeError } from "../lib/claude";
@@ -9,6 +11,18 @@ import type { Submission } from "../lib/store";
 import type { SrsState } from "../lib/srs";
 import { addXp, XP } from "../lib/xp";
 import { LEVELS } from "../data/vocab";
+
+/** Öğrencinin mesajına düşülen not: sağ sayfada, mesajın tam karşısında. */
+function TurnNote({ turn }: { turn: ChatTurn }) {
+  const r = toSentenceCheck(turn);
+  if (r.correct && !r.errors.length) return <p className="turn-ok">✓ Doğru</p>;
+  return (
+    <>
+      {r.errors.map((e, i) => <p key={i} className="pen-note write-note"><span className="tag">{e.type.replace(/_/g, " ")}</span>{e.explanation_tr}</p>)}
+      {r.natural_alternative && r.natural_alternative !== r.corrected ? <p className="small">Daha doğal: <i lang="de">{r.natural_alternative}</i></p> : null}
+    </>
+  );
+}
 
 interface Entry extends Message { turn?: ChatTurn }
 
@@ -65,20 +79,26 @@ function Session({ scenario, onBack, ...props }: Props & { scenario: Scenario; o
         <b>{scenario.title}</b><span>{level}</span><span className="spacer" />
         <button className="link" onClick={done || !mine ? onBack : () => setDone(true)}>{done || !mine ? "Senaryolara dön" : "Sohbeti bitir"}</button>
       </div>
+      <Side><h3>Öğretmenin notları</h3></Side>
       {!live ? <p className="small muted">Claude kapalı: sorular sabit, düzeltme yok. Ayarlardan açabilirsin.</p> : null}
       <div className="chat">
         {log.map((m, i) => (
-          <div key={i} className={`bubble ${m.from}`}>
-            <div lang="de">{m.text}</div>
-            {m.from === "claude" && translation(i) ? <details className="small muted"><summary>Türkçesi</summary>{translation(i)}</details> : null}
-            {m.turn ? <CheckResult result={toSentenceCheck(m.turn)} sentence={m.text} /> : null}
+          <div key={i} className={`turn ${m.from}`}>
+            <div className="said">
+              <span className="who">{m.from === "me" ? "Sen" : "Claude"}</span>
+              {m.turn && toSentenceCheck(m.turn).errors.length ? (
+                <PenLine sentence={m.text} fixes={toSentenceCheck(m.turn).errors} corrected={m.turn.check.corrected} write />
+              ) : <p lang="de">{m.text}</p>}
+              {m.from === "claude" && translation(i) ? <details className="small muted"><summary>Türkçesi</summary>{translation(i)}</details> : null}
+            </div>
+            {m.turn ? <div className="note"><TurnNote turn={m.turn} /></div> : null}
           </div>
         ))}
         {busy ? <p className="muted small" role="status">Cevap yazılıyor…</p> : null}
         <div ref={endRef} />
       </div>
       {done ? (
-        <div className="card">
+        <div className="summary">
           <b>Seans özeti</b>
           <p className="small" style={{ margin: 0 }}>
             {mine} mesaj yazdın.
@@ -101,7 +121,7 @@ function Session({ scenario, onBack, ...props }: Props & { scenario: Scenario; o
   );
 }
 
-export function Chat(props: Props & { srs: SrsState }) {
+export function Chat(props: Props & { srs: SrsState; subs: Submission[] }) {
   const [scenario, setScenario] = useState<Scenario | null>(null);
   if (scenario) return <Session {...props} scenario={scenario} onBack={() => setScenario(null)} />;
   const words = weekWords(props.srs);
@@ -120,6 +140,7 @@ export function Chat(props: Props & { srs: SrsState }) {
           </li>
         ))}
       </ol>
+      <Side><Fixes subs={props.subs} /></Side>
     </>
   );
 }

@@ -5,6 +5,7 @@ import { MODEL_LABELS, MODEL_LABELS_PRO } from "../lib/claude";
 import { claudeCodeStatus, INSTALL_COMMAND } from "../lib/claudeCode";
 import { isWindows, KEY_STORE, TERMINAL } from "../lib/platform";
 import { browserKV, exportAll, importAll, type ClaudeModel, type Settings } from "../lib/storage";
+import { Side } from "./Side";
 import { flush } from "../lib/db";
 
 interface PendingRestore { name: string; json: string; cards: number }
@@ -77,37 +78,6 @@ export function SettingsView(props: {
           onChange={(e) => props.setSettings({ ...settings, newPerDay: Math.min(100, Math.max(0, Number(e.target.value) || 0)) })} />
       </label>
 
-      <h3>Görünüm</h3>
-      <div className="swatches" role="group" aria-label="Tema" style={{ marginBottom: 8 }}>
-        {THEMES.map((t) => (
-          <button key={t.id} aria-pressed={settings.theme === t.id} onClick={() => props.setSettings({ ...settings, theme: t.id })}>{t.label}</button>
-        ))}
-      </div>
-      <div className="swatches" role="group" aria-label="Kenar çubuğu rengi">
-        {COVERS.map((c) => (
-          <button key={c.id} aria-pressed={settings.cover === c.id} onClick={() => props.setSettings({ ...settings, cover: c.id })}>
-            <i style={{ background: c.swatch }} aria-hidden />{c.label}
-          </button>
-        ))}
-        <button aria-pressed={settings.cover === "ozel"} onClick={() => props.setSettings({ ...settings, cover: "ozel" })}>
-          <i style={{ background: settings.customCover }} aria-hidden />Kendi rengim
-        </button>
-      </div>
-      {settings.cover === "ozel" ? (
-        <div className="row start custom-cover">
-          <input type="color" aria-label="Renk seç" value={settings.customCover}
-            onChange={(e) => { setHexDraft(null); props.setSettings({ ...settings, customCover: e.target.value }); }} />
-          <input type="text" aria-label="Renk kodu" spellCheck={false} maxLength={7} value={hexDraft ?? settings.customCover}
-            onChange={(e) => {
-              setHexDraft(e.target.value);
-              const hex = parseHex(e.target.value);
-              if (hex) props.setSettings({ ...settings, customCover: hex });
-            }}
-            onBlur={() => setHexDraft(null)} />
-          <span className="small muted">Kutuya tıklayıp renk seç ya da kodunu yaz. Yazı rengi okunur kalsın diye kendiliğinden ayarlanır.</span>
-        </div>
-      ) : null}
-
       <h3>Cümle kontrolü</h3>
       <div className="choice" role="radiogroup" aria-label="Cümle kontrolü yolu">
         <label>
@@ -157,6 +127,40 @@ export function SettingsView(props: {
         </>
       )}
 
+      <Side>
+        <section>
+      <h3>Görünüm</h3>
+      <div className="swatches" role="group" aria-label="Tema" style={{ marginBottom: 8 }}>
+        {THEMES.map((t) => (
+          <button key={t.id} aria-pressed={settings.theme === t.id} onClick={() => props.setSettings({ ...settings, theme: t.id })}>{t.label}</button>
+        ))}
+      </div>
+      <div className="swatches" role="group" aria-label="Kenar çubuğu rengi">
+        {COVERS.map((c) => (
+          <button key={c.id} aria-pressed={settings.cover === c.id} onClick={() => props.setSettings({ ...settings, cover: c.id })}>
+            <i style={{ background: c.swatch }} aria-hidden />{c.label}
+          </button>
+        ))}
+        <button aria-pressed={settings.cover === "ozel"} onClick={() => props.setSettings({ ...settings, cover: "ozel" })}>
+          <i style={{ background: settings.customCover }} aria-hidden />Kendi rengim
+        </button>
+      </div>
+      {settings.cover === "ozel" ? (
+        <div className="row start custom-cover">
+          <input type="color" aria-label="Renk seç" value={settings.customCover}
+            onChange={(e) => { setHexDraft(null); props.setSettings({ ...settings, customCover: e.target.value }); }} />
+          <input type="text" aria-label="Renk kodu" spellCheck={false} maxLength={7} value={hexDraft ?? settings.customCover}
+            onChange={(e) => {
+              setHexDraft(e.target.value);
+              const hex = parseHex(e.target.value);
+              if (hex) props.setSettings({ ...settings, customCover: hex });
+            }}
+            onBlur={() => setHexDraft(null)} />
+          <span className="small muted">Kutuya tıklayıp renk seç ya da kodunu yaz. Yazı rengi okunur kalsın diye kendiliğinden ayarlanır.</span>
+        </div>
+      ) : null}
+        </section>
+        <section>
       <h3>Yedek</h3>
       <div className="row start">
         <button onClick={backup}>İlerlemeyi dışa aktar</button>
@@ -175,6 +179,8 @@ export function SettingsView(props: {
           </div>
         </div>
       ) : null}
+        </section>
+      </Side>
     </>
   );
 }

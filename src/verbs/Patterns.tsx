@@ -6,6 +6,7 @@ import { PATTERN_GROUPS, pickPatternRound, type PatternGroup } from "../lib/patt
 import { checkPreterite, ER, type FormCheck } from "../lib/verbs";
 import { Lemma } from "../components/WordDetails";
 import { Stamp } from "../components/Pen";
+import { Side } from "../components/Side";
 import { recordRound } from "../games/pick";
 import { addXp, XP } from "../lib/xp";
 
@@ -17,7 +18,7 @@ function Triple({ w }: { w: Word }) {
 }
 
 /** Desen anahtarında hangi ünlü hangi biçime ait, vurgulu gösterilir. */
-function PatternKey({ k }: { k: string }) {
+export function PatternKey({ k }: { k: string }) {
   return (
     <span className="pattern-key" aria-label={`Desen ${k}`}>
       {k.split("–").map((v, i) => <b key={i}>{v}</b>)}
@@ -67,13 +68,14 @@ function Round(props: { group: PatternGroup; settings: Settings; srs: SrsState; 
   }
 
   const head = (
-    <div className="pattern-head">
+    <Side><section className="pattern-head">
+      <h3>Desen</h3>
       <PatternKey k={props.group.key} />
       {/* Sorulan fiil örneklerde gösterilmez, yoksa cevap ekranda yazar. */}
-      <span className="muted small">
+      <span className="pattern-exs">
         {props.group.verbs.filter((e) => over || e.id !== w?.id).slice(0, 3).map((e) => <span key={e.id} className="pattern-ex"><Triple w={e} /></span>)}
       </span>
-    </div>
+    </section></Side>
   );
 
   if (over) {
@@ -110,10 +112,11 @@ function Round(props: { group: PatternGroup; settings: Settings; srs: SrsState; 
       <div className="topline">
         <b>Desen grubu</b>
         <span className="spacer" />
-        <span className="tabnum">{i + 1}/{words.length} · {score}/{total}</span>
+        <span className="tabnum">{i + 1}/{words.length} · Doğru: {score}/{total}</span>
+        <button className="link" onClick={props.onBack}>Desenlere dön</button>
       </div>
       {head}
-      <div className="card" key={w.id} style={{ marginTop: 12 }}>
+      <div className="card" key={w.id}>
         <Lemma word={w} />
         <div className="meaning">{w.tr.slice(0, 3).join(", ")}</div>
         <form className="forms" onSubmit={(e) => { e.preventDefault(); if (res) next(); else check(); }}>
@@ -163,7 +166,7 @@ export function Patterns(props: { settings: Settings; srs: SrsState; setSrs: (s:
         Düzensiz fiillerin çoğu birkaç ünlü desenine uyar: mastar – Präteritum – Partizip II. Bir deseni öğrenince
         grubundaki fiiller de kolaylaşır.
       </p>
-      <ol className="plan">
+      <ol className="plan two">
         {PATTERN_GROUPS.map((g) => (
           <li key={g.key} className="step pattern-step">
             <PatternKey k={g.key} />

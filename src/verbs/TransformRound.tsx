@@ -9,6 +9,7 @@ import { isIrregular, presentSentence, VERBS } from "../lib/verbs";
 import { addXp, XP } from "../lib/xp";
 import { Lemma } from "../components/WordDetails";
 import { CheckResult } from "../components/CheckResult";
+import { Side } from "../components/Side";
 
 /** Seçili seviyelerden, önce düzensiz fiiller; Präsens örnek cümlesi olanlar. */
 function pickVerb(levels: string[], exclude?: string): { w: Word; sentence: string } | null {
@@ -107,7 +108,6 @@ export function TransformRound(props: {
           <button onClick={next}>{result || selfCheck ? "Sonraki cümle" : "Başka cümle"}</button>
         </div>
         {error ? <div className="bad" role="alert">{error}</div> : null}
-        {result ? <CheckResult result={result} sentence={sent ?? text} missingLabel="Fiili kullanmadın" /> : null}
         {selfCheck ? (
           <div className="result" role="status">
             <div className="headline">Cümlen kaydedildi.</div>
@@ -121,6 +121,17 @@ export function TransformRound(props: {
           <p className="muted small">Claude kontrolü kapalı. Ayarlar'dan Claude Pro üyeliğini ya da API anahtarını seçersen cümlen kontrol edilir.</p>
         ) : null}
       </div>
+      <Side>
+        <div aria-live="polite">
+          {result ? <CheckResult result={result} sentence={sent ?? text} missingLabel="Fiili kullanmadın" /> : (
+            <section>
+              <h3>Perfekt nasıl kurulur?</h3>
+              <p>haben ya da sein ikinci sırada, Partizip II cümlenin en sonunda.</p>
+              <p className="muted" lang="de">Ich <b>habe</b> gestern lange <b>gearbeitet</b>.</p>
+            </section>
+          )}
+        </div>
+      </Side>
     </>
   );
 }
