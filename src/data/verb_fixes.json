@@ -230,5 +230,525 @@
   "pf": "ist eingeschritten",
   "aux": "sein",
   "g": false
+ },
+ "de-01214": {
+  "pr": "bereitet vor",
+  "pt": "bereitete vor",
+  "p2": "vorbereitet",
+  "pf": "hat vorbereitet",
+  "aux": "haben",
+  "g": false
+ },
+ "de-01534": {
+  "pr": "stellt dar",
+  "pt": "stellte dar",
+  "p2": "dargestellt",
+  "pf": "hat dargestellt",
+  "aux": "haben",
+  "g": false
+ },
+ "de-01995": {
+  "pr": "geht kaputt",
+  "pt": "ging kaputt",
+  "p2": "kaputtgegangen",
+  "pf": "ist kaputtgegangen",
+  "aux": "sein",
+  "g": false
+ },
+ "de-01999": {
+  "pr": "macht kaputt",
+  "pt": "machte kaputt",
+  "p2": "kaputtgemacht",
+  "pf": "hat kaputtgemacht",
+  "aux": "haben",
+  "g": false
+ },
+ "de-02967": {
+  "pr": "bereitet zu",
+  "pt": "bereitete zu",
+  "p2": "zubereitet",
+  "pf": "hat zubereitet",
+  "aux": "haben",
+  "g": false
+ },
+ "de-02973": {
+  "pr": "kommt zurecht",
+  "pt": "kam zurecht",
+  "p2": "zurechtgekommen",
+  "pf": "ist zurechtgekommen",
+  "aux": "sein",
+  "g": false
+ },
+ "de-03760": {
+  "pr": "kommt vorbei",
+  "pt": "kam vorbei",
+  "p2": "vorbeigekommen",
+  "pf": "ist vorbeigekommen",
+  "aux": "sein",
+  "g": false
+ },
+ "de-04057": {
+  "pr": "lässt frei",
+  "pt": "ließ frei",
+  "p2": "freigelassen",
+  "pf": "hat freigelassen",
+  "aux": "haben",
+  "g": false
+ },
+ "de-04509": {
+  "pr": "vergräbt",
+  "pt": "vergrub",
+  "p2": "vergraben",
+  "pf": "hat vergraben",
+  "aux": "haben",
+  "g": false
+ },
+ "de-04520": {
+  "pr": "stellt sicher",
+  "pt": "stellte sicher",
+  "p2": "sichergestellt",
+  "pf": "hat sichergestellt",
+  "aux": "haben",
+  "g": false
+ },
+ "de-04593": {
+  "pr": "macht fertig",
+  "pt": "machte fertig",
+  "p2": "fertiggemacht",
+  "pf": "hat fertiggemacht",
+  "aux": "haben",
+  "g": false
+ },
+ "de-04672": {
+  "pr": "kommt davon",
+  "pt": "kam davon",
+  "p2": "davongekommen",
+  "pf": "ist davongekommen",
+  "aux": "sein",
+  "g": false
+ },
+ "de-04758": {
+  "pr": "bleibt stehen",
+  "pt": "blieb stehen",
+  "p2": "stehengeblieben",
+  "pf": "ist stehengeblieben",
+  "aux": "sein",
+  "g": false
+ },
+ "de-04846": {
+  "pr": "schwillt",
+  "pt": "schwoll",
+  "p2": "geschwollen",
+  "pf": "ist geschwollen",
+  "aux": "sein",
+  "g": false
+ },
+ "de-04876": {
+  "pr": "geht schief",
+  "pt": "ging schief",
+  "p2": "schiefgegangen",
+  "pf": "ist schiefgegangen",
+  "aux": "sein",
+  "g": false
+ },
+ "de-04900": {
+  "pr": "fügt hinzu",
+  "pt": "fügte hinzu",
+  "p2": "hinzugefügt",
+  "pf": "hat hinzugefügt",
+  "aux": "haben",
+  "g": false
+ },
+ "de-05365": {
+  "pr": "stellt wieder her",
+  "pt": "stellte wieder her",
+  "p2": "wiederhergestellt",
+  "pf": "hat wiederhergestellt",
+  "aux": "haben",
+  "g": false
+ },
+ "de-05385": {
+  "pr": "schlägt nieder",
+  "pt": "schlug nieder",
+  "p2": "niedergeschlagen",
+  "pf": "hat niedergeschlagen",
+  "aux": "haben",
+  "g": false
+ },
+ "de-05475": {
+  "pr": "weicht aus",
+  "pt": "wich aus",
+  "p2": "ausgewichen",
+  "pf": "ist ausgewichen",
+  "aux": "sein",
+  "g": false
+ },
+ "de-05522": {
+  "pr": "erkennt wieder",
+  "pt": "erkannte wieder",
+  "p2": "wiedererkannt",
+  "pf": "hat wiedererkannt",
+  "aux": "haben",
+  "g": false
+ },
+ "de-05687": {
+  "pr": "nimmt wahr",
+  "pt": "nahm wahr",
+  "p2": "wahrgenommen",
+  "pf": "hat wahrgenommen",
+  "aux": "haben",
+  "g": false
+ },
+ "de-05752": {
+  "pr": "stellt heraus",
+  "pt": "stellte heraus",
+  "p2": "herausgestellt",
+  "pf": "hat herausgestellt",
+  "aux": "haben",
+  "g": false
+ },
+ "de-06129": {
+  "pr": "steht bevor",
+  "pt": "stand bevor",
+  "p2": "bevorgestanden",
+  "pf": "hat bevorgestanden",
+  "aux": "haben/sein",
+  "g": false
+ },
+ "de-06195": {
+  "pr": "sagt vorher",
+  "pt": "sagte vorher",
+  "p2": "vorhergesagt",
+  "pf": "hat vorhergesagt",
+  "aux": "haben",
+  "g": false
+ },
+ "de-06461": {
+  "pr": "spricht frei",
+  "pt": "sprach frei",
+  "p2": "freigesprochen",
+  "pf": "hat freigesprochen",
+  "aux": "haben",
+  "g": false
+ },
+ "de-06654": {
+  "pr": "gibt preis",
+  "pt": "gab preis",
+  "p2": "preisgegeben",
+  "pf": "hat preisgegeben",
+  "aux": "haben",
+  "g": false
+ },
+ "de-06769": {
+  "pr": "hält stand",
+  "pt": "hielt stand",
+  "p2": "standgehalten",
+  "pf": "hat standgehalten",
+  "aux": "haben",
+  "g": false
+ },
+ "de-07055": {
+  "pr": "lässt nieder",
+  "pt": "ließ nieder",
+  "p2": "niedergelassen",
+  "pf": "hat niedergelassen",
+  "aux": "haben",
+  "g": false
+ },
+ "de-07166": {
+  "pr": "milkt",
+  "pt": "molk",
+  "p2": "gemolken",
+  "pf": "hat gemolken",
+  "aux": "haben",
+  "g": false
+ },
+ "de-07352": {
+  "pr": "schlägt tot",
+  "pt": "schlug tot",
+  "p2": "totgeschlagen",
+  "pf": "hat totgeschlagen",
+  "aux": "haben",
+  "g": false
+ },
+ "de-07479": {
+  "pr": "kommt zuvor",
+  "pt": "kam zuvor",
+  "p2": "zuvorgekommen",
+  "pf": "ist zuvorgekommen",
+  "aux": "sein",
+  "g": false
+ },
+ "de-07555": {
+  "pr": "führt herum",
+  "pt": "führte herum",
+  "p2": "herumgeführt",
+  "pf": "hat herumgeführt",
+  "aux": "haben",
+  "g": false
+ },
+ "de-07653": {
+  "pr": "kehrt heim",
+  "pt": "kehrte heim",
+  "p2": "heimgekehrt",
+  "pf": "ist heimgekehrt",
+  "aux": "sein",
+  "g": false
+ },
+ "de-07864": {
+  "pr": "stellt fertig",
+  "pt": "stellte fertig",
+  "p2": "fertiggestellt",
+  "pf": "hat fertiggestellt",
+  "aux": "haben",
+  "g": false
+ },
+ "de-07908": {
+  "pr": "schreitet fort",
+  "pt": "schritt fort",
+  "p2": "fortgeschritten",
+  "pf": "ist fortgeschritten",
+  "aux": "sein",
+  "g": false
+ },
+ "de-07910": {
+  "pr": "schlägt fehl",
+  "pt": "schlug fehl",
+  "p2": "fehlgeschlagen",
+  "pf": "ist fehlgeschlagen",
+  "aux": "sein",
+  "g": false
+ },
+ "de-07915": {
+  "pr": "lacht tot",
+  "pt": "lachte tot",
+  "p2": "totgelacht",
+  "pf": "hat totgelacht",
+  "aux": "haben",
+  "g": false
+ },
+ "de-07957": {
+  "pr": "gibt heraus",
+  "pt": "gab heraus",
+  "p2": "herausgegeben",
+  "pf": "hat herausgegeben",
+  "aux": "haben",
+  "g": false
+ },
+ "de-07991": {
+  "pr": "schreckt ab",
+  "pt": "schreckte ab",
+  "p2": "abgeschreckt",
+  "pf": "hat abgeschreckt",
+  "aux": "haben",
+  "g": false
+ },
+ "de-08200": {
+  "pr": "stellt bereit",
+  "pt": "stellte bereit",
+  "p2": "bereitgestellt",
+  "pf": "hat bereitgestellt",
+  "aux": "haben",
+  "g": false
+ },
+ "de-08262": {
+  "pr": "kommt herunter",
+  "pt": "kam herunter",
+  "p2": "heruntergekommen",
+  "pf": "ist heruntergekommen",
+  "aux": "sein",
+  "g": false
+ },
+ "de-08343": {
+  "pr": "tankt voll",
+  "pt": "tankte voll",
+  "p2": "vollgetankt",
+  "pf": "hat vollgetankt",
+  "aux": "haben",
+  "g": false
+ },
+ "de-08406": {
+  "pr": "heißt gut",
+  "pt": "hieß gut",
+  "p2": "gutgeheißen",
+  "pf": "hat gutgeheißen",
+  "aux": "haben",
+  "g": false
+ },
+ "de-08534": {
+  "pr": "legt dar",
+  "pt": "legte dar",
+  "p2": "dargelegt",
+  "pf": "hat dargelegt",
+  "aux": "haben",
+  "g": false
+ },
+ "de-08541": {
+  "pr": "macht frei",
+  "pt": "machte frei",
+  "p2": "freigemacht",
+  "pf": "hat freigemacht",
+  "aux": "haben",
+  "g": false
+ },
+ "de-08751": {
+  "pr": "führt herbei",
+  "pt": "führte herbei",
+  "p2": "herbeigeführt",
+  "pf": "hat herbeigeführt",
+  "aux": "haben",
+  "g": false
+ },
+ "de-08779": {
+  "pr": "schwillt an",
+  "pt": "schwoll an",
+  "p2": "angeschwollen",
+  "pf": "ist angeschwollen",
+  "aux": "sein",
+  "g": false
+ },
+ "de-08881": {
+  "pr": "bringt durcheinander",
+  "pt": "brachte durcheinander",
+  "p2": "durcheinandergebracht",
+  "pf": "hat durcheinandergebracht",
+  "aux": "haben",
+  "g": false
+ },
+ "de-08919": {
+  "pr": "steht gegenüber",
+  "pt": "stand gegenüber",
+  "p2": "gegenübergestanden",
+  "pf": "hat gegenübergestanden",
+  "aux": "haben",
+  "g": false
+ },
+ "de-08921": {
+  "pr": "wächst heran",
+  "pt": "wuchs heran",
+  "p2": "herangewachsen",
+  "pf": "ist herangewachsen",
+  "aux": "sein",
+  "g": false
+ },
+ "de-09044": {
+  "pr": "macht zurecht",
+  "pt": "machte zurecht",
+  "p2": "zurechtgemacht",
+  "pf": "hat zurechtgemacht",
+  "aux": "haben",
+  "g": false
+ },
+ "de-09094": {
+  "pr": "umkreist",
+  "pt": "umkreiste",
+  "p2": "umkreist",
+  "pf": "hat umkreist",
+  "aux": "haben",
+  "g": false
+ },
+ "de-09178": {
+  "pr": "schweigt still",
+  "pt": "schwieg still",
+  "p2": "stillgeschwiegen",
+  "pf": "hat stillgeschwiegen",
+  "aux": "haben",
+  "g": false
+ },
+ "de-09285": {
+  "pr": "geht vorüber",
+  "pt": "ging vorüber",
+  "p2": "vorübergegangen",
+  "pf": "ist vorübergegangen",
+  "aux": "sein",
+  "g": false
+ },
+ "de-09508": {
+  "pr": "bekommt wieder",
+  "pt": "bekam wieder",
+  "p2": "wiederbekommen",
+  "pf": "hat wiederbekommen",
+  "aux": "haben",
+  "g": false
+ },
+ "de-09622": {
+  "pr": "legt nieder",
+  "pt": "legte nieder",
+  "p2": "niedergelegt",
+  "pf": "hat niedergelegt",
+  "aux": "haben",
+  "g": false
+ },
+ "de-09764": {
+  "pr": "gibt acht",
+  "pt": "gab acht",
+  "p2": "achtgegeben",
+  "pf": "hat achtgegeben",
+  "aux": "haben",
+  "g": false
+ },
+ "de-09872": {
+  "pr": "geht voran",
+  "pt": "ging voran",
+  "p2": "vorangegangen",
+  "pf": "ist vorangegangen",
+  "aux": "sein",
+  "g": false
+ },
+ "de-10058": {
+  "pr": "weicht ab",
+  "pt": "wich ab",
+  "p2": "abgewichen",
+  "pf": "ist abgewichen",
+  "aux": "sein",
+  "g": false
+ },
+ "de-10156": {
+  "pr": "stellt zufrieden",
+  "pt": "stellte zufrieden",
+  "p2": "zufriedengestellt",
+  "pf": "hat zufriedengestellt",
+  "aux": "haben",
+  "g": false
+ },
+ "de-10177": {
+  "pr": "lungert herum",
+  "pt": "lungerte herum",
+  "p2": "herumgelungert",
+  "pf": "hat herumgelungert",
+  "aux": "haben/sein",
+  "g": false
+ },
+ "de-10186": {
+  "pr": "steht bereit",
+  "pt": "stand bereit",
+  "p2": "bereitgestanden",
+  "pf": "hat bereitgestanden",
+  "aux": "haben",
+  "g": false
+ },
+ "de-10251": {
+  "pr": "läuft eis",
+  "pt": "lief eis",
+  "p2": "eisgelaufen",
+  "pf": "ist eisgelaufen",
+  "aux": "sein",
+  "g": false
+ },
+ "de-10392": {
+  "pr": "weicht zurück",
+  "pt": "wich zurück",
+  "p2": "zurückgewichen",
+  "pf": "ist zurückgewichen",
+  "aux": "sein",
+  "g": false
+ },
+ "de-09475": {
+  "pr": "fährt Rad",
+  "pt": "fuhr Rad",
+  "p2": "radgefahren",
+  "pf": "ist radgefahren",
+  "aux": "sein",
+  "g": false
  }
 }

@@ -6,17 +6,19 @@ export const VERBS = WORDS.filter((w) => w.p === "verb" && w.v?.pt && w.v?.pf &&
 
 /** Ayrılan ön ekli fiilde ("fuhr ab") kökü, değilse lemmanın kendisini döner. */
 function baseVerb(w: Word): string {
-  // "(aus)tauschen", "spazieren gehen" gibi lemmalarda çekilen fiil son kelimedir.
-  const last = w.l.replace(/\([^)]*\)/g, "").trim().split(" ").pop()!;
-  const parts = (w.v?.pt ?? "").split(" ");
-  return parts.length === 2 && last.startsWith(parts[1]) ? last.slice(parts[1].length) : last;
+  // "(aus)tauschen", "(an-)/(aus)ziehen", "spazieren gehen" gibi lemmalarda çekilen fiil son kelimedir.
+  const last = w.l.replace(/\([^)]*\)/g, "").trim().split(/[ /]/).pop()!;
+  // "stellte wieder her" → wiederher + stellen
+  const particle = (w.v?.pt ?? "").split(" ").slice(1).join("").toLowerCase();
+  return particle && last.startsWith(particle) && last !== particle ? last.slice(particle.length) : last;
 }
 
 /** Kurala uyan (zayıf) Präteritum: kök + -te; t/d ya da ünsüz+m/n ile biten kökte -ete. */
 export function regularPreterite(w: Word): string {
   const base = baseVerb(w);
   const stem = /(el|er)n$/.test(base) ? base.slice(0, -1) : base.endsWith("en") ? base.slice(0, -2) : base.endsWith("n") ? base.slice(0, -1) : base;
-  const needsE = /[td]$/.test(stem) || /[^aeiouäöülrhmn][mn]$/.test(stem);
+  // rechnen → rechnete; wohnen → wohnte (h ünlüyü uzatır, ch ünsüzdür).
+  const needsE = /[td]$/.test(stem) || /([^aeiouäöülrhmn]|ch)[mn]$/.test(stem);
   return `${stem}${needsE ? "e" : ""}te`;
 }
 
@@ -59,6 +61,42 @@ export function preteriteFor(w: Word, person: Person): string[] {
       [`${t}en`],
     ][person];
   }
+  return forms.map((f) => f + tail);
+}
+
+/** Yalnızca 3. kişide kullanılan fiiller: es regnet; es geschieht, sie geschehen. */
+const WEATHER = new Set(["regnen", "hageln", "schneien", "nieseln", "weihnachten"]);
+const THIRD_ONLY = new Set(["ereignen", "geschehen", "hallen", "erfolgen", "beruhen", "schiefgehen", "vorfallen", "verheilen", "bevorstehen",
+  "vorliegen", "klumpen", "fasern", "fehlschlagen", "anbelangen", "zutreffen", "bewölken", "verrosten", "zusammengehören"]);
+/** Çekim tablosunda gösterilecek kişiler. */
+export const personsOf = (w: Word): Person[] => (WEATHER.has(w.l) ? [2] : THIRD_ONLY.has(w.l) ? [2, 5] : [0, 1, 2, 3, 4, 5]);
+
+/** Kurala uymayan Präsens: ich, du, er/sie/es, wir, ihr, sie/Sie. */
+const PRESENT_SPECIAL: Record<string, string[]> = {
+  sein: ["bin", "bist", "ist", "sind", "seid", "sind"],
+  werden: ["werde", "wirst", "wird", "werden", "werdet", "werden"],
+};
+
+/**
+ * Präsens'in altı kişisi. er/sie/es veri setinden gelir; du ondan (fährt → fährst), öbürleri mastardan üretilir.
+ * Veri setinde Präsens yoksa null.
+ */
+export function presentForms(w: Word): string[] | null {
+  const [er, ...particle] = (w.v?.pr ?? "").split(" ");
+  if (!er) return null;
+  const tail = particle.length ? ` ${particle.join(" ")}` : "";
+  const base = er === "ist" ? "sein" : baseVerb(w); // "dabei" (sein) lemmada fiilsiz
+  const forms = PRESENT_SPECIAL[base] ?? (() => {
+    const short = /(el|er)n$/.test(base); // handeln, wandern
+    const stem = short || !base.endsWith("en") ? base.slice(0, -1) : base.slice(0, -2);
+    const needsE = !short && (/[td]$/.test(stem) || er.endsWith("et")); // ihr arbeitet, rechnet, haltet
+    // Modal fiiller ve wissen: ich ile er aynı (kann, weiß).
+    const ich = !er.endsWith("t") ? er : base.endsWith("eln") ? `${stem.slice(0, -2)}le` : `${stem}e`;
+    // hält, rät, tritt: t köke aittir, düşmez.
+    const root = !er.endsWith("t") || (/t$/.test(stem) && !er.endsWith("et")) ? er : er.slice(0, -1);
+    const du = /[sßxz]$/.test(root) ? `${root}t` : `${root}st`;
+    return [ich, du, er, base, `${stem}${needsE ? "e" : ""}t`, base];
+  })();
   return forms.map((f) => f + tail);
 }
 

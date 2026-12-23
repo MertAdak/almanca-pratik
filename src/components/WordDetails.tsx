@@ -2,6 +2,7 @@ import { useState } from "react";
 import { displayLemma, relationsOf, type Word } from "../data/vocab";
 import { setMeaning } from "../lib/meanings";
 import { articlesOf } from "../lib/answer";
+import { PERSONS, personsOf, presentForms, preteriteFor } from "../lib/verbs";
 import { Speak } from "./Speak";
 
 /** Tek artikelli isimlere renk verir; "der/das" gibi çiftler renksiz kalır. */
@@ -67,13 +68,39 @@ function Relations({ word }: { word: Word }) {
   );
 }
 
-/** Anlam, çoğul ve fiil biçimleri. */
-export function WordHead({ word, showMeaning = true }: { word: Word; showMeaning?: boolean }) {
+/** Fiil çekimi: Präsens ve Präteritum altı kişide; Perfekt için yardımcı fiil ve Partizip II yeter. */
+function Conjugation({ word }: { word: Word }) {
+  const v = word.v;
+  const present = presentForms(word);
+  if (!v?.pt || !present) return null;
+  return (
+    <section className="conjugation">
+      <h3>Çekim</h3>
+      <table>
+        <thead><tr><td /><th scope="col" lang="de">Präsens</th><th scope="col" lang="de">Präteritum</th></tr></thead>
+        <tbody lang="de">
+          {personsOf(word).map((p) => (
+            <tr key={p}><th scope="row">{PERSONS[p]}</th><td>{present[p]}</td><td>{preteriteFor(word, p)[0]}</td></tr>
+          ))}
+        </tbody>
+      </table>
+      {v.p2 ? (
+        <p><span className="muted" lang="de">Perfekt</span> <b lang="de">{(v.aux ?? "haben").replace("/", " / ")}</b> + <b lang="de">{v.p2}</b>
+          {v.g ? <span className="badge">haben/sein tahmini</span> : null}</p>
+      ) : null}
+    </section>
+  );
+}
+
+/** Anlam, çoğul ve fiil biçimleri; `table` ile fiilin tam çekim tablosu. */
+export function WordHead({ word, showMeaning = true, table = false }: { word: Word; showMeaning?: boolean; table?: boolean }) {
+  // Tablo temel biçimleri zaten içerir; kurulamıyorsa kısa satır kalır.
+  const full = table && !!word.v?.pt && !!presentForms(word);
   return (
     <div className="details">
       {showMeaning ? <Meaning key={word.id} word={word} /> : null}
       {word.pl ? <div className="muted">Çoğul: die {word.pl}</div> : null}
-      {word.v ? (
+      {full ? <Conjugation word={word} /> : word.v ? (
         <div className="verb">
           <span>{word.v.pr}</span> · <span>{word.v.pt}</span> · <span>{word.v.pf}</span>
           {word.v.g ? <span className="badge">haben/sein tahmini</span> : null}
@@ -105,6 +132,6 @@ export function WordMore({ word }: { word: Word }) {
 }
 
 /** `showMeaning` false: anlam zaten soru olarak gösterildiyse tekrar yazılmaz. */
-export function WordDetails({ word, showMeaning = true }: { word: Word; showMeaning?: boolean }) {
-  return <><WordHead word={word} showMeaning={showMeaning} /><WordMore word={word} /></>;
+export function WordDetails({ word, showMeaning = true, table = false }: { word: Word; showMeaning?: boolean; table?: boolean }) {
+  return <><WordHead word={word} showMeaning={showMeaning} table={table} /><WordMore word={word} /></>;
 }

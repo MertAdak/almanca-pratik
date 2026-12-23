@@ -64,7 +64,7 @@ src/
   lib/claudeCode.ts       Claude Pro yolu: Claude Code (claude -p) ile kontrol
   games/                  Oyunlar sekmesi: pick.ts (kelime seçimi, skorlar), Match, ArticleRain, Dictation, Sentences
   verbs/                  Fiiller sekmesi: Verbs, VerbCards (Präteritum/Perfekt kartları), AuxRound (haben/sein), TableRound (çekim tablosu), Patterns (desen grupları)
-  lib/verbs.ts            fiil listesi, düzensiz tespiti, form kontrolü, fiil kart kuyruğu
+  lib/verbs.ts            fiil listesi, Präsens/Präteritum çekimi (sözlükteki tablo), düzensiz tespiti, form kontrolü, fiil kart kuyruğu
   lib/update.ts, components/UpdateNotice.tsx  açılışta sürüm kontrolü ve güncelleme bildirimi (Rust: src/update.rs; betikler: scripts/update.ps1, update.command). Bildirim için sürümü package.json, tauri.conf.json ve Cargo.toml içinde birlikte artır
   lib/platform.ts         Windows/macOS ayrımı (arayüz metinleri, kısayol etiketi)
   lib/patterns.ts         düzensiz fiillerin ünlü desenleri (i–a–u …), desen grupları

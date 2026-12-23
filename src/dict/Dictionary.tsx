@@ -50,7 +50,7 @@ export function Dictionary({ srs, setSrs }: { srs: SrsState; setSrs: (s: SrsStat
                     <button aria-pressed={wanted.has(w.id)} onClick={() => setSrs(toggleWanted(srs, w.id))}>{wanted.has(w.id) ? "Eklendi" : "Ekle"}</button>
                   )}
                 </div>
-                {open === w.id && !wide ? <WordDetails word={w} /> : null}
+                {open === w.id && !wide ? <WordDetails word={w} table /> : null}
               </li>
             );
           })}
@@ -60,9 +60,9 @@ export function Dictionary({ srs, setSrs }: { srs: SrsState; setSrs: (s: SrsStat
       {wide ? (
         <Side>
           {shown ? (
-            <section aria-live="polite" key={shown.id}><div className="side-lemma"><Lemma word={shown} /> <Speak text={displayLemma(shown)} /></div><WordDetails word={shown} /></section>
+            <section aria-live="polite" key={shown.id}><div className="side-lemma"><Lemma word={shown} /> <Speak text={displayLemma(shown)} /></div><WordDetails word={shown} table /></section>
           ) : (
-            <section><h3>Kelime ayrıntısı</h3><p className="muted">Bir kelimeye tıkla: anlamı, örnek cümleleri ve kelime ailesi burada açılır.</p></section>
+            <section><h3>Kelime ayrıntısı</h3><p className="muted">Bir kelimeye tıkla: anlamı, fiilse çekimi, örnek cümleleri ve kelime ailesi burada açılır.</p></section>
           )}
         </Side>
       ) : null}

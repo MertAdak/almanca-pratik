@@ -531,7 +531,16 @@ summary > .solved { margin-left: 1.1rem; }
 .side-words li { display: flex; flex-wrap: wrap; gap: 0 .9rem; justify-content: space-between; padding: .45rem 0; border-top: 1px dashed var(--line); }
 .side-words li:first-child, .pattern-list li:first-child { border-top: 0; }
 .side-lemma { margin-bottom: .6rem; }
-.side .details { display: grid; gap: .7rem; }
+/* Sözlükte fiil çekimi */
+.conjugation h3 { font-size: 1.05rem; color: var(--ink); margin: .4rem 0 .3rem; }
+.conjugation table { width: 100%; max-width: 34rem; border-collapse: collapse; }
+.conjugation th, .conjugation td { text-align: left; padding: .3rem .8rem .3rem 0; vertical-align: baseline; }
+.conjugation tbody tr { border-top: 1px dashed var(--line); }
+.conjugation th { font-weight: 500; color: var(--ink-2); white-space: nowrap; }
+.conjugation tbody td { font-weight: 600; }
+.conjugation tbody td { overflow-wrap: anywhere; }
+.conjugation p { margin: .5rem 0 0; }
+.side .details { display: grid; grid-template-columns: minmax(0, 1fr); gap: .7rem; }
 .side .details + .details { margin-top: 1rem; }
 .scores { margin: 0; }
 .scores > div { display: flex; justify-content: space-between; gap: 1rem; padding: .45rem .5rem; margin-inline: -.5rem; border-top: 1px dashed var(--line); }

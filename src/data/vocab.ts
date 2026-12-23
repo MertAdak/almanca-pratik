@@ -58,7 +58,8 @@ export interface Word {
  */
 export function modernizeVerb(w: Word): Word {
   if (w.p !== "verb" || !w.v) return w;
-  const ss = w.l.includes("ss");
+  // "aus" + "schließen" gibi birleşimlerdeki ss sayılmaz (schließt aus, stößt aus).
+  const ss = w.l.replace(/aus(?=s)/, "").includes("ss");
   // Kelime sonunda kısa o/u/i'den sonra ß → ss (schloß → schloss, muß → muss, riß → riss);
   // ie/ei sonrası (ließ, weiß) ve a sonrası (aß, saß) uzun ünlüdür, ß kalır.
   const word = (t: string) =>

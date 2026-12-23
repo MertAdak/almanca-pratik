@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { WORDS, type Word } from "../../data/vocab";
-import { AUX_VERBS, buildVerbQueue, checkPreterite, presentSentence, checkVerbForms, isIrregular, perfectForms, preteriteFor, regularPreterite, VERBS, type Person } from "../verbs";
+import { AUX_VERBS, buildVerbQueue, checkPreterite, presentSentence, checkVerbForms, isIrregular, perfectForms, personsOf, presentForms, preteriteFor, regularPreterite, VERBS, type Person } from "../verbs";
 import { cardKey, EMPTY_STATE, grade, Rating } from "../srs";
 
 const byLemma = (l: string) => WORDS.find((w) => w.l === l && w.p === "verb")!;
@@ -98,6 +98,38 @@ describe("kişiye göre Präteritum", () => {
   it("du fandst da kabul", () => {
     expect(checkPreterite(byLemma("finden"), 1, "du fandst").ok).toBe(true);
     expect(checkPreterite(byLemma("gehen"), 1, "ging").ok).toBe(false);
+  });
+});
+
+describe("Präsens çekimi", () => {
+  it.each([
+    ["gehen", ["gehe", "gehst", "geht", "gehen", "geht", "gehen"]],
+    ["sein", ["bin", "bist", "ist", "sind", "seid", "sind"]],
+    ["haben", ["habe", "hast", "hat", "haben", "habt", "haben"]],
+    ["werden", ["werde", "wirst", "wird", "werden", "werdet", "werden"]],
+    ["müssen", ["muss", "musst", "muss", "müssen", "müsst", "müssen"]],
+    ["wissen", ["weiß", "weißt", "weiß", "wissen", "wisst", "wissen"]],
+    ["abfahren", ["fahre ab", "fährst ab", "fährt ab", "fahren ab", "fahrt ab", "fahren ab"]],
+    ["halten", ["halte", "hältst", "hält", "halten", "haltet", "halten"]],
+    ["lesen", ["lese", "liest", "liest", "lesen", "lest", "lesen"]],
+    ["arbeiten", ["arbeite", "arbeitest", "arbeitet", "arbeiten", "arbeitet", "arbeiten"]],
+    ["rechnen", ["rechne", "rechnest", "rechnet", "rechnen", "rechnet", "rechnen"]],
+    ["sammeln", ["sammle", "sammelst", "sammelt", "sammeln", "sammelt", "sammeln"]],
+    ["dabei", ["bin dabei", "bist dabei", "ist dabei", "sind dabei", "seid dabei", "sind dabei"]],
+    ["radfahren", ["fahre Rad", "fährst Rad", "fährt Rad", "fahren Rad", "fahrt Rad", "fahren Rad"]],
+    ["tun", ["tue", "tust", "tut", "tun", "tut", "tun"]],
+    ["wiederherstellen", ["stelle wieder her", "stellst wieder her", "stellt wieder her", "stellen wieder her", "stellt wieder her", "stellen wieder her"]],
+    ["ausschließen", ["schließe aus", "schließt aus", "schließt aus", "schließen aus", "schließt aus", "schließen aus"]],
+  ])("%s", (l, forms) => expect(presentForms(byLemma(l))).toEqual(forms));
+  it("yalnızca 3. kişide kullanılan fiiller", () => {
+    expect(personsOf(byLemma("regnen"))).toEqual([2]);
+    expect(personsOf(byLemma("geschehen"))).toEqual([2, 5]);
+  });
+  it("ayrılan ön ek çekimde ayrılır (veri düzeltmeleri)", () => {
+    for (const [l, pr, pt] of [["kaputtgehen", "geht kaputt", "ging kaputt"], ["vorbereiten", "bereitet vor", "bereitete vor"], ["vorbeikommen", "kommt vorbei", "kam vorbei"]]) {
+      expect(byLemma(l).v).toMatchObject({ pr, pt });
+    }
+    expect(isIrregular(byLemma("rechnen"))).toBe(false);
   });
 });
 
