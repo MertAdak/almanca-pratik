@@ -37,6 +37,7 @@ src/
   data/vocab.ts           Word tipi, LEVELS, WORDS, WORDS_BY_ID
   data/examples*.json     Claude ile üretilen örnek cümleler ve çeviriler (scripts/*.mjs)
   data/verb_fixes.json    veri setinde eksik fiil formları
+  data/article_fixes.json veri setinde yanlış olan artikeller
   data/wiktionary_fixes.json, meaning_review.json  Wiktionary doğrulaması ve anlam incelemesi (scripts/verify_wiktionary.mjs, review_meanings.mjs, audit_meanings.mjs)
   data/grammar.json       gramer konuları ve soruları
   grammar/, progress/     Gramer ve İlerleme sekmeleri

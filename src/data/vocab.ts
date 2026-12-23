@@ -7,6 +7,8 @@ import relations from "./relations.json";
 import relationGlosses from "./relation_glosses.json";
 // Veri setinde eksik olan fiil formları; vocab.json yeniden üretilse de korunur.
 import verbFixes from "./verb_fixes.json";
+// Kaynakta yanlış olan artikeller (der Friseurin, der Rentier): Almanca Wiktionary ve kelimenin anlamıyla karşılaştırıldı.
+import articleFixes from "./article_fixes.json";
 // Wiktionary ile doğrulanan anlamlar ve haben/sein: scripts/verify_wiktionary.mjs (CC BY-SA).
 import wiktionary from "./wiktionary_fixes.json";
 // Wiktionary ile uyuşmayan anlamların Claude ile yapılan incelemesi: scripts/review_meanings.mjs.
@@ -85,6 +87,13 @@ export function withExamples(
 const VERB_FIXES = verbFixes as Record<string, VerbForms>;
 const fixVerb = (w: Word): Word => (VERB_FIXES[w.id] ? { ...w, v: VERB_FIXES[w.id] } : w);
 
+const ARTICLE_FIXES = articleFixes as Record<string, { a: string | null; l?: string; pl?: string }>;
+/** a null: kelime artikelsiz kullanılır (Jura). */
+const fixArticle = (w: Word): Word => {
+  const fix = ARTICLE_FIXES[w.id];
+  return fix ? { ...w, l: fix.l ?? w.l, pl: fix.pl ?? w.pl, a: fix.a ?? undefined } : w;
+};
+
 const WIKTIONARY = wiktionary as Record<string, { tr?: string[]; v?: Pick<VerbForms, "aux" | "pf"> }>;
 const REVIEWED = reviewed as Record<string, string[]>;
 /** Anlamı yazar ve "doğrulanmadı" işaretini kaldırır; doğrulanan yardımcı fiil artık tahmin sayılmaz. */
@@ -112,7 +121,7 @@ export function mergeByLevel(base: Word[], extra: Word[]): Word[] {
 /** Listeden çıkarılan kelimeler (aşağılayıcı kullanım); vocab.json yeniden üretilse de geri gelmez. */
 const EXCLUDED = new Set(["türken"]);
 
-export const WORDS = mergeByLevel(raw as Word[], extraWords as Word[]).filter((w) => !EXCLUDED.has(w.l)).map(fixVerb).map((w) => applyWiktionary(w))
+export const WORDS = mergeByLevel(raw as Word[], extraWords as Word[]).filter((w) => !EXCLUDED.has(w.l)).map(fixVerb).map(fixArticle).map((w) => applyWiktionary(w))
   .map((w) => applyWiktionary(w, REVIEWED[w.id] ? { tr: REVIEWED[w.id] } : undefined)).map(modernizeVerb).map((w) => withExamples(w));
 export const WORDS_BY_ID = new Map(WORDS.map((w) => [w.id, w]));
 
